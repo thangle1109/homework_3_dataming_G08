@@ -1,0 +1,2650 @@
+{
+  "protocol": {
+    "data": "MIND-small native TSV",
+    "train_fit": "official train only",
+    "validation": "chronologically earlier half of official dev",
+    "test": "chronologically later half of official dev",
+    "debug_not_for_paper": false,
+    "bootstrap_cluster": "user",
+    "bootstrap": 500,
+    "seed": 42,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 50000,
+    "score": "mean-pooled TF-IDF history dot candidate"
+  },
+  "counts": {
+    "train_news": 51282,
+    "all_news": 65238,
+    "train_impressions": 156965,
+    "validation_impressions": 36576,
+    "test_impressions": 36576
+  },
+  "metrics": {
+    "category_only": {
+      "validation": {
+        "AUC": 0.5980312,
+        "MRR": 0.2831338,
+        "nDCG@5": 0.3045348,
+        "nDCG@10": 0.3665959
+      },
+      "test": {
+        "AUC": 0.5969668,
+        "MRR": 0.2607887,
+        "nDCG@5": 0.2784061,
+        "nDCG@10": 0.3415512
+      }
+    },
+    "subcategory_only": {
+      "validation": {
+        "AUC": 0.6044811,
+        "MRR": 0.3012102,
+        "nDCG@5": 0.3291838,
+        "nDCG@10": 0.3880933
+      },
+      "test": {
+        "AUC": 0.6030092,
+        "MRR": 0.2845184,
+        "nDCG@5": 0.3068447,
+        "nDCG@10": 0.3664504
+      }
+    },
+    "title": {
+      "validation": {
+        "AUC": 0.5636102,
+        "MRR": 0.2802661,
+        "nDCG@5": 0.2961711,
+        "nDCG@10": 0.3590478
+      },
+      "test": {
+        "AUC": 0.554055,
+        "MRR": 0.2555241,
+        "nDCG@5": 0.2701351,
+        "nDCG@10": 0.3311232
+      }
+    },
+    "title_category": {
+      "validation": {
+        "AUC": 0.5992406,
+        "MRR": 0.29524,
+        "nDCG@5": 0.3156609,
+        "nDCG@10": 0.3780626
+      },
+      "test": {
+        "AUC": 0.5899358,
+        "MRR": 0.2714559,
+        "nDCG@5": 0.2898107,
+        "nDCG@10": 0.3522816
+      }
+    },
+    "title_subcategory": {
+      "validation": {
+        "AUC": 0.6006459,
+        "MRR": 0.296249,
+        "nDCG@5": 0.3188694,
+        "nDCG@10": 0.3804558
+      },
+      "test": {
+        "AUC": 0.5970804,
+        "MRR": 0.276513,
+        "nDCG@5": 0.2975302,
+        "nDCG@10": 0.3577709
+      }
+    },
+    "full": {
+      "validation": {
+        "AUC": 0.6155641,
+        "MRR": 0.3048455,
+        "nDCG@5": 0.3296175,
+        "nDCG@10": 0.3911682
+      },
+      "test": {
+        "AUC": 0.6142723,
+        "MRR": 0.2868681,
+        "nDCG@5": 0.309622,
+        "nDCG@10": 0.3700091
+      }
+    },
+    "category_only_cap1000": {
+      "validation": {
+        "AUC": 0.5980312,
+        "MRR": 0.2831338,
+        "nDCG@5": 0.3045348,
+        "nDCG@10": 0.3665959
+      },
+      "test": {
+        "AUC": 0.5969668,
+        "MRR": 0.2607887,
+        "nDCG@5": 0.2784061,
+        "nDCG@10": 0.3415512
+      }
+    },
+    "subcategory_only_cap1000": {
+      "validation": {
+        "AUC": 0.6044811,
+        "MRR": 0.3012102,
+        "nDCG@5": 0.3291838,
+        "nDCG@10": 0.3880933
+      },
+      "test": {
+        "AUC": 0.6030092,
+        "MRR": 0.2845184,
+        "nDCG@5": 0.3068447,
+        "nDCG@10": 0.3664504
+      }
+    },
+    "title_cap1000": {
+      "validation": {
+        "AUC": 0.552476,
+        "MRR": 0.2723312,
+        "nDCG@5": 0.28586,
+        "nDCG@10": 0.3498914
+      },
+      "test": {
+        "AUC": 0.5448712,
+        "MRR": 0.248308,
+        "nDCG@5": 0.2613054,
+        "nDCG@10": 0.3227919
+      }
+    },
+    "title_category_cap1000": {
+      "validation": {
+        "AUC": 0.5957544,
+        "MRR": 0.2892579,
+        "nDCG@5": 0.3085183,
+        "nDCG@10": 0.3712066
+      },
+      "test": {
+        "AUC": 0.5900682,
+        "MRR": 0.2684674,
+        "nDCG@5": 0.2855168,
+        "nDCG@10": 0.3481559
+      }
+    },
+    "title_subcategory_cap1000": {
+      "validation": {
+        "AUC": 0.6022748,
+        "MRR": 0.2981257,
+        "nDCG@5": 0.3218152,
+        "nDCG@10": 0.3831934
+      },
+      "test": {
+        "AUC": 0.5979765,
+        "MRR": 0.2768594,
+        "nDCG@5": 0.2981556,
+        "nDCG@10": 0.3578459
+      }
+    },
+    "full_cap1000": {
+      "validation": {
+        "AUC": 0.6188376,
+        "MRR": 0.3082521,
+        "nDCG@5": 0.3347403,
+        "nDCG@10": 0.3951319
+      },
+      "test": {
+        "AUC": 0.6160771,
+        "MRR": 0.2882858,
+        "nDCG@5": 0.3123167,
+        "nDCG@10": 0.3719221
+      }
+    },
+    "category_only_cap5000": {
+      "validation": {
+        "AUC": 0.5980312,
+        "MRR": 0.2831338,
+        "nDCG@5": 0.3045348,
+        "nDCG@10": 0.3665959
+      },
+      "test": {
+        "AUC": 0.5969668,
+        "MRR": 0.2607887,
+        "nDCG@5": 0.2784061,
+        "nDCG@10": 0.3415512
+      }
+    },
+    "subcategory_only_cap5000": {
+      "validation": {
+        "AUC": 0.6044811,
+        "MRR": 0.3012102,
+        "nDCG@5": 0.3291838,
+        "nDCG@10": 0.3880933
+      },
+      "test": {
+        "AUC": 0.6030092,
+        "MRR": 0.2845184,
+        "nDCG@5": 0.3068447,
+        "nDCG@10": 0.3664504
+      }
+    },
+    "title_cap5000": {
+      "validation": {
+        "AUC": 0.5621556,
+        "MRR": 0.2781718,
+        "nDCG@5": 0.2938148,
+        "nDCG@10": 0.3568893
+      },
+      "test": {
+        "AUC": 0.5513286,
+        "MRR": 0.2538637,
+        "nDCG@5": 0.2681597,
+        "nDCG@10": 0.3291964
+      }
+    },
+    "title_category_cap5000": {
+      "validation": {
+        "AUC": 0.5940717,
+        "MRR": 0.2890589,
+        "nDCG@5": 0.3083715,
+        "nDCG@10": 0.3715519
+      },
+      "test": {
+        "AUC": 0.5912068,
+        "MRR": 0.2709438,
+        "nDCG@5": 0.2894961,
+        "nDCG@10": 0.3514698
+      }
+    },
+    "title_subcategory_cap5000": {
+      "validation": {
+        "AUC": 0.6002223,
+        "MRR": 0.2950473,
+        "nDCG@5": 0.317423,
+        "nDCG@10": 0.3792212
+      },
+      "test": {
+        "AUC": 0.5957829,
+        "MRR": 0.2744083,
+        "nDCG@5": 0.295393,
+        "nDCG@10": 0.3561331
+      }
+    },
+    "full_cap5000": {
+      "validation": {
+        "AUC": 0.6132944,
+        "MRR": 0.3023727,
+        "nDCG@5": 0.3264129,
+        "nDCG@10": 0.3882753
+      },
+      "test": {
+        "AUC": 0.6139588,
+        "MRR": 0.2861546,
+        "nDCG@5": 0.3088734,
+        "nDCG@10": 0.3695248
+      }
+    }
+  },
+  "costs": {
+    "category_only": {
+      "fit_seconds": 0.107,
+      "transform_all_news_seconds": 0.145,
+      "score_and_metric_both_dev_halves_seconds": 22.235,
+      "score_and_metric_ms_per_impression": 0.30396,
+      "vocab_size": 17,
+      "matrix_nonzeros": 65237,
+      "matrix_megabytes": 1.044,
+      "process_peak_rss_mb_since_start": 2005.5,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.18192,
+        0.19087,
+        0.18002
+      ],
+      "inference_only_ms_per_impression_median": 0.18192,
+      "inference_timing_sample_impressions": 300
+    },
+    "subcategory_only": {
+      "fit_seconds": 0.109,
+      "transform_all_news_seconds": 0.148,
+      "score_and_metric_both_dev_halves_seconds": 22.247,
+      "score_and_metric_ms_per_impression": 0.30412,
+      "vocab_size": 354,
+      "matrix_nonzeros": 76585,
+      "matrix_megabytes": 1.18,
+      "process_peak_rss_mb_since_start": 2015.4,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.20041,
+        0.19123,
+        0.19061
+      ],
+      "inference_only_ms_per_impression_median": 0.19123,
+      "inference_timing_sample_impressions": 300
+    },
+    "title": {
+      "fit_seconds": 0.914,
+      "transform_all_news_seconds": 0.549,
+      "score_and_metric_both_dev_halves_seconds": 41.27,
+      "score_and_metric_ms_per_impression": 0.56416,
+      "vocab_size": 50000,
+      "matrix_nonzeros": 621748,
+      "matrix_megabytes": 7.722,
+      "process_peak_rss_mb_since_start": 2094.0,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.43266,
+        0.43339,
+        0.43295
+      ],
+      "inference_only_ms_per_impression_median": 0.43295,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_category": {
+      "fit_seconds": 0.977,
+      "transform_all_news_seconds": 0.564,
+      "score_and_metric_both_dev_halves_seconds": 41.395,
+      "score_and_metric_ms_per_impression": 0.56588,
+      "vocab_size": 50000,
+      "matrix_nonzeros": 717215,
+      "matrix_megabytes": 8.868,
+      "process_peak_rss_mb_since_start": 2120.4,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.4668,
+        0.4398,
+        0.43417
+      ],
+      "inference_only_ms_per_impression_median": 0.4398,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_subcategory": {
+      "fit_seconds": 0.972,
+      "transform_all_news_seconds": 0.547,
+      "score_and_metric_both_dev_halves_seconds": 41.373,
+      "score_and_metric_ms_per_impression": 0.56558,
+      "vocab_size": 50000,
+      "matrix_nonzeros": 716892,
+      "matrix_megabytes": 8.864,
+      "process_peak_rss_mb_since_start": 2130.4,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.45217,
+        0.48859,
+        0.45416
+      ],
+      "inference_only_ms_per_impression_median": 0.45416,
+      "inference_timing_sample_impressions": 300
+    },
+    "full": {
+      "fit_seconds": 1.16,
+      "transform_all_news_seconds": 0.582,
+      "score_and_metric_both_dev_halves_seconds": 41.225,
+      "score_and_metric_ms_per_impression": 0.56356,
+      "vocab_size": 50000,
+      "matrix_nonzeros": 857577,
+      "matrix_megabytes": 10.552,
+      "process_peak_rss_mb_since_start": 2144.3,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.44333,
+        0.44864,
+        0.43273
+      ],
+      "inference_only_ms_per_impression_median": 0.44333,
+      "inference_timing_sample_impressions": 300
+    },
+    "category_only_cap1000": {
+      "fit_seconds": 0.119,
+      "transform_all_news_seconds": 0.158,
+      "score_and_metric_both_dev_halves_seconds": 21.78,
+      "score_and_metric_ms_per_impression": 0.29774,
+      "vocab_size": 17,
+      "matrix_nonzeros": 65237,
+      "matrix_megabytes": 1.044,
+      "process_peak_rss_mb_since_start": 2144.3,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.18605,
+        0.17907,
+        0.17546
+      ],
+      "inference_only_ms_per_impression_median": 0.17907,
+      "inference_timing_sample_impressions": 300
+    },
+    "subcategory_only_cap1000": {
+      "fit_seconds": 0.114,
+      "transform_all_news_seconds": 0.151,
+      "score_and_metric_both_dev_halves_seconds": 21.937,
+      "score_and_metric_ms_per_impression": 0.29988,
+      "vocab_size": 354,
+      "matrix_nonzeros": 76585,
+      "matrix_megabytes": 1.18,
+      "process_peak_rss_mb_since_start": 2144.3,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.18684,
+        0.20241,
+        0.20277
+      ],
+      "inference_only_ms_per_impression_median": 0.20241,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_cap1000": {
+      "fit_seconds": 0.995,
+      "transform_all_news_seconds": 0.463,
+      "score_and_metric_both_dev_halves_seconds": 22.741,
+      "score_and_metric_ms_per_impression": 0.31088,
+      "vocab_size": 1000,
+      "matrix_nonzeros": 244782,
+      "matrix_megabytes": 3.198,
+      "process_peak_rss_mb_since_start": 2144.3,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.19296,
+        0.18992,
+        0.18647
+      ],
+      "inference_only_ms_per_impression_median": 0.18992,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_category_cap1000": {
+      "fit_seconds": 1.087,
+      "transform_all_news_seconds": 0.487,
+      "score_and_metric_both_dev_halves_seconds": 22.609,
+      "score_and_metric_ms_per_impression": 0.30906,
+      "vocab_size": 1000,
+      "matrix_nonzeros": 310339,
+      "matrix_megabytes": 3.985,
+      "process_peak_rss_mb_since_start": 2155.1,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.24033,
+        0.21031,
+        0.21284
+      ],
+      "inference_only_ms_per_impression_median": 0.21284,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_subcategory_cap1000": {
+      "fit_seconds": 1.03,
+      "transform_all_news_seconds": 0.526,
+      "score_and_metric_both_dev_halves_seconds": 22.552,
+      "score_and_metric_ms_per_impression": 0.30829,
+      "vocab_size": 1000,
+      "matrix_nonzeros": 308175,
+      "matrix_megabytes": 3.959,
+      "process_peak_rss_mb_since_start": 2161.2,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.19289,
+        0.1881,
+        0.18707
+      ],
+      "inference_only_ms_per_impression_median": 0.1881,
+      "inference_timing_sample_impressions": 300
+    },
+    "full_cap1000": {
+      "fit_seconds": 1.032,
+      "transform_all_news_seconds": 0.529,
+      "score_and_metric_both_dev_halves_seconds": 22.841,
+      "score_and_metric_ms_per_impression": 0.31224,
+      "vocab_size": 1000,
+      "matrix_nonzeros": 427575,
+      "matrix_megabytes": 5.392,
+      "process_peak_rss_mb_since_start": 2161.5,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.21107,
+        0.19782,
+        0.19137
+      ],
+      "inference_only_ms_per_impression_median": 0.19782,
+      "inference_timing_sample_impressions": 300
+    },
+    "category_only_cap5000": {
+      "fit_seconds": 0.105,
+      "transform_all_news_seconds": 0.14,
+      "score_and_metric_both_dev_halves_seconds": 21.697,
+      "score_and_metric_ms_per_impression": 0.2966,
+      "vocab_size": 17,
+      "matrix_nonzeros": 65237,
+      "matrix_megabytes": 1.044,
+      "process_peak_rss_mb_since_start": 2161.5,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.19236,
+        0.18481,
+        0.19496
+      ],
+      "inference_only_ms_per_impression_median": 0.19236,
+      "inference_timing_sample_impressions": 300
+    },
+    "subcategory_only_cap5000": {
+      "fit_seconds": 0.119,
+      "transform_all_news_seconds": 0.169,
+      "score_and_metric_both_dev_halves_seconds": 21.746,
+      "score_and_metric_ms_per_impression": 0.29727,
+      "vocab_size": 354,
+      "matrix_nonzeros": 76585,
+      "matrix_megabytes": 1.18,
+      "process_peak_rss_mb_since_start": 2161.5,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.18929,
+        0.18673,
+        0.18912
+      ],
+      "inference_only_ms_per_impression_median": 0.18912,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_cap5000": {
+      "fit_seconds": 0.878,
+      "transform_all_news_seconds": 0.467,
+      "score_and_metric_both_dev_halves_seconds": 24.156,
+      "score_and_metric_ms_per_impression": 0.33021,
+      "vocab_size": 5000,
+      "matrix_nonzeros": 416037,
+      "matrix_megabytes": 5.253,
+      "process_peak_rss_mb_since_start": 2161.5,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.22008,
+        0.21485,
+        0.23045
+      ],
+      "inference_only_ms_per_impression_median": 0.22008,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_category_cap5000": {
+      "fit_seconds": 0.987,
+      "transform_all_news_seconds": 0.469,
+      "score_and_metric_both_dev_halves_seconds": 24.44,
+      "score_and_metric_ms_per_impression": 0.33409,
+      "vocab_size": 5000,
+      "matrix_nonzeros": 488904,
+      "matrix_megabytes": 6.128,
+      "process_peak_rss_mb_since_start": 2167.3,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.21511,
+        0.21707,
+        0.23081
+      ],
+      "inference_only_ms_per_impression_median": 0.21707,
+      "inference_timing_sample_impressions": 300
+    },
+    "title_subcategory_cap5000": {
+      "fit_seconds": 1.035,
+      "transform_all_news_seconds": 0.543,
+      "score_and_metric_both_dev_halves_seconds": 24.208,
+      "score_and_metric_ms_per_impression": 0.33092,
+      "vocab_size": 5000,
+      "matrix_nonzeros": 492027,
+      "matrix_megabytes": 6.165,
+      "process_peak_rss_mb_since_start": 2174.1,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.23426,
+        0.23499,
+        0.21547
+      ],
+      "inference_only_ms_per_impression_median": 0.23426,
+      "inference_timing_sample_impressions": 300
+    },
+    "full_cap5000": {
+      "fit_seconds": 1.199,
+      "transform_all_news_seconds": 0.518,
+      "score_and_metric_both_dev_halves_seconds": 24.445,
+      "score_and_metric_ms_per_impression": 0.33417,
+      "vocab_size": 5000,
+      "matrix_nonzeros": 623104,
+      "matrix_megabytes": 7.738,
+      "process_peak_rss_mb_since_start": 2178.1,
+      "note": "RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison",
+      "inference_only_ms_per_impression_repeated": [
+        0.21571,
+        0.21331,
+        0.21161
+      ],
+      "inference_only_ms_per_impression_median": 0.21331,
+      "inference_timing_sample_impressions": 300
+    }
+  },
+  "slices": {
+    "history_0": {
+      "n_impressions": 1134,
+      "definition": "",
+      "metrics": {
+        "category_only": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "subcategory_only": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_category": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_subcategory": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "full": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "category_only_cap1000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "subcategory_only_cap1000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_cap1000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_category_cap1000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_subcategory_cap1000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "full_cap1000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "category_only_cap5000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "subcategory_only_cap5000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_cap5000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_category_cap5000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "title_subcategory_cap5000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        },
+        "full_cap5000": {
+          "AUC": 0.5,
+          "MRR": 0.2335728,
+          "nDCG@5": 0.2366822,
+          "nDCG@10": 0.2988413
+        }
+      }
+    },
+    "history_1_5": {
+      "n_impressions": 5372,
+      "definition": "",
+      "metrics": {
+        "category_only": {
+          "AUC": 0.5557867,
+          "MRR": 0.2770495,
+          "nDCG@5": 0.292433,
+          "nDCG@10": 0.3512199
+        },
+        "subcategory_only": {
+          "AUC": 0.5512602,
+          "MRR": 0.2869896,
+          "nDCG@5": 0.3009604,
+          "nDCG@10": 0.3586663
+        },
+        "title": {
+          "AUC": 0.5182072,
+          "MRR": 0.2610312,
+          "nDCG@5": 0.2690178,
+          "nDCG@10": 0.3289858
+        },
+        "title_category": {
+          "AUC": 0.5508451,
+          "MRR": 0.2748689,
+          "nDCG@5": 0.2877951,
+          "nDCG@10": 0.3481224
+        },
+        "title_subcategory": {
+          "AUC": 0.5504522,
+          "MRR": 0.2812614,
+          "nDCG@5": 0.2958115,
+          "nDCG@10": 0.3535467
+        },
+        "full": {
+          "AUC": 0.5635336,
+          "MRR": 0.290297,
+          "nDCG@5": 0.3072913,
+          "nDCG@10": 0.363738
+        },
+        "category_only_cap1000": {
+          "AUC": 0.5557867,
+          "MRR": 0.2770495,
+          "nDCG@5": 0.292433,
+          "nDCG@10": 0.3512199
+        },
+        "subcategory_only_cap1000": {
+          "AUC": 0.5512602,
+          "MRR": 0.2869896,
+          "nDCG@5": 0.3009604,
+          "nDCG@10": 0.3586663
+        },
+        "title_cap1000": {
+          "AUC": 0.5160588,
+          "MRR": 0.2585828,
+          "nDCG@5": 0.2658947,
+          "nDCG@10": 0.3260168
+        },
+        "title_category_cap1000": {
+          "AUC": 0.5542485,
+          "MRR": 0.2773619,
+          "nDCG@5": 0.2898889,
+          "nDCG@10": 0.3493365
+        },
+        "title_subcategory_cap1000": {
+          "AUC": 0.5504784,
+          "MRR": 0.2805472,
+          "nDCG@5": 0.2949025,
+          "nDCG@10": 0.352434
+        },
+        "full_cap1000": {
+          "AUC": 0.5634569,
+          "MRR": 0.2876276,
+          "nDCG@5": 0.3057818,
+          "nDCG@10": 0.3615852
+        },
+        "category_only_cap5000": {
+          "AUC": 0.5557867,
+          "MRR": 0.2770495,
+          "nDCG@5": 0.292433,
+          "nDCG@10": 0.3512199
+        },
+        "subcategory_only_cap5000": {
+          "AUC": 0.5512602,
+          "MRR": 0.2869896,
+          "nDCG@5": 0.3009604,
+          "nDCG@10": 0.3586663
+        },
+        "title_cap5000": {
+          "AUC": 0.5182094,
+          "MRR": 0.2614627,
+          "nDCG@5": 0.2695419,
+          "nDCG@10": 0.3293896
+        },
+        "title_category_cap5000": {
+          "AUC": 0.5539123,
+          "MRR": 0.2786756,
+          "nDCG@5": 0.2915579,
+          "nDCG@10": 0.3510559
+        },
+        "title_subcategory_cap5000": {
+          "AUC": 0.5503026,
+          "MRR": 0.2812466,
+          "nDCG@5": 0.2957516,
+          "nDCG@10": 0.3539342
+        },
+        "full_cap5000": {
+          "AUC": 0.5622899,
+          "MRR": 0.2882576,
+          "nDCG@5": 0.3048683,
+          "nDCG@10": 0.3624135
+        }
+      }
+    },
+    "history_6_20": {
+      "n_impressions": 12650,
+      "definition": "",
+      "metrics": {
+        "category_only": {
+          "AUC": 0.5950326,
+          "MRR": 0.2690146,
+          "nDCG@5": 0.2849675,
+          "nDCG@10": 0.3487784
+        },
+        "subcategory_only": {
+          "AUC": 0.5932081,
+          "MRR": 0.2893574,
+          "nDCG@5": 0.3108146,
+          "nDCG@10": 0.3686363
+        },
+        "title": {
+          "AUC": 0.539153,
+          "MRR": 0.2546211,
+          "nDCG@5": 0.2645267,
+          "nDCG@10": 0.3277949
+        },
+        "title_category": {
+          "AUC": 0.5814992,
+          "MRR": 0.2729641,
+          "nDCG@5": 0.2871299,
+          "nDCG@10": 0.3511691
+        },
+        "title_subcategory": {
+          "AUC": 0.5877964,
+          "MRR": 0.2792868,
+          "nDCG@5": 0.2981616,
+          "nDCG@10": 0.357651
+        },
+        "full": {
+          "AUC": 0.6073692,
+          "MRR": 0.2893037,
+          "nDCG@5": 0.3096626,
+          "nDCG@10": 0.3699147
+        },
+        "category_only_cap1000": {
+          "AUC": 0.5950326,
+          "MRR": 0.2690146,
+          "nDCG@5": 0.2849675,
+          "nDCG@10": 0.3487784
+        },
+        "subcategory_only_cap1000": {
+          "AUC": 0.5932081,
+          "MRR": 0.2893574,
+          "nDCG@5": 0.3108146,
+          "nDCG@10": 0.3686363
+        },
+        "title_cap1000": {
+          "AUC": 0.5326932,
+          "MRR": 0.2472237,
+          "nDCG@5": 0.2556041,
+          "nDCG@10": 0.3202603
+        },
+        "title_category_cap1000": {
+          "AUC": 0.5837818,
+          "MRR": 0.2725761,
+          "nDCG@5": 0.2867979,
+          "nDCG@10": 0.3507607
+        },
+        "title_subcategory_cap1000": {
+          "AUC": 0.5884649,
+          "MRR": 0.2823008,
+          "nDCG@5": 0.3001621,
+          "nDCG@10": 0.3594926
+        },
+        "full_cap1000": {
+          "AUC": 0.6108935,
+          "MRR": 0.2940409,
+          "nDCG@5": 0.3156663,
+          "nDCG@10": 0.3748007
+        },
+        "category_only_cap5000": {
+          "AUC": 0.5950326,
+          "MRR": 0.2690146,
+          "nDCG@5": 0.2849675,
+          "nDCG@10": 0.3487784
+        },
+        "subcategory_only_cap5000": {
+          "AUC": 0.5932081,
+          "MRR": 0.2893574,
+          "nDCG@5": 0.3108146,
+          "nDCG@10": 0.3686363
+        },
+        "title_cap5000": {
+          "AUC": 0.5370021,
+          "MRR": 0.2529079,
+          "nDCG@5": 0.2626881,
+          "nDCG@10": 0.3259707
+        },
+        "title_category_cap5000": {
+          "AUC": 0.5844558,
+          "MRR": 0.2736283,
+          "nDCG@5": 0.288404,
+          "nDCG@10": 0.3514476
+        },
+        "title_subcategory_cap5000": {
+          "AUC": 0.5862239,
+          "MRR": 0.276749,
+          "nDCG@5": 0.2946001,
+          "nDCG@10": 0.3556329
+        },
+        "full_cap5000": {
+          "AUC": 0.6069856,
+          "MRR": 0.2882918,
+          "nDCG@5": 0.3083203,
+          "nDCG@10": 0.3693464
+        }
+      }
+    },
+    "history_21plus": {
+      "n_impressions": 17420,
+      "definition": "",
+      "metrics": {
+        "category_only": {
+          "AUC": 0.6173829,
+          "MRR": 0.2515725,
+          "nDCG@5": 0.2720319,
+          "nDCG@10": 0.3361015
+        },
+        "subcategory_only": {
+          "AUC": 0.6327906,
+          "MRR": 0.2835587,
+          "nDCG@5": 0.3103438,
+          "nDCG@10": 0.3716647
+        },
+        "title": {
+          "AUC": 0.5794501,
+          "MRR": 0.2559105,
+          "nDCG@5": 0.2767301,
+          "nDCG@10": 0.3363006
+        },
+        "title_category": {
+          "AUC": 0.6139717,
+          "MRR": 0.2717743,
+          "nDCG@5": 0.2958375,
+          "nDCG@10": 0.3578509
+        },
+        "title_subcategory": {
+          "AUC": 0.6245213,
+          "MRR": 0.2758298,
+          "nDCG@5": 0.3015629,
+          "nDCG@10": 0.3629968
+        },
+        "full": {
+          "AUC": 0.642371,
+          "MRR": 0.2875113,
+          "nDCG@5": 0.3150594,
+          "nDCG@10": 0.3766445
+        },
+        "category_only_cap1000": {
+          "AUC": 0.6173829,
+          "MRR": 0.2515725,
+          "nDCG@5": 0.2720319,
+          "nDCG@10": 0.3361015
+        },
+        "subcategory_only_cap1000": {
+          "AUC": 0.6327906,
+          "MRR": 0.2835587,
+          "nDCG@5": 0.3103438,
+          "nDCG@10": 0.3716647
+        },
+        "title_cap1000": {
+          "AUC": 0.5655208,
+          "MRR": 0.2468861,
+          "nDCG@5": 0.2656333,
+          "nDCG@10": 0.3251948
+        },
+        "title_category_cap1000": {
+          "AUC": 0.6115426,
+          "MRR": 0.2650125,
+          "nDCG@5": 0.2864173,
+          "nDCG@10": 0.3491106
+        },
+        "title_subcategory_cap1000": {
+          "AUC": 0.6259092,
+          "MRR": 0.2745885,
+          "nDCG@5": 0.3017034,
+          "nDCG@10": 0.3621601
+        },
+        "full_cap1000": {
+          "AUC": 0.6436248,
+          "MRR": 0.2878713,
+          "nDCG@5": 0.3168231,
+          "nDCG@10": 0.3777769
+        },
+        "category_only_cap5000": {
+          "AUC": 0.6173829,
+          "MRR": 0.2515725,
+          "nDCG@5": 0.2720319,
+          "nDCG@10": 0.3361015
+        },
+        "subcategory_only_cap5000": {
+          "AUC": 0.6327906,
+          "MRR": 0.2835587,
+          "nDCG@5": 0.3103438,
+          "nDCG@10": 0.3716647
+        },
+        "title_cap5000": {
+          "AUC": 0.575287,
+          "MRR": 0.2535353,
+          "nDCG@5": 0.2737559,
+          "nDCG@10": 0.3334553
+        },
+        "title_category_cap5000": {
+          "AUC": 0.6135475,
+          "MRR": 0.2690427,
+          "nDCG@5": 0.2930913,
+          "nDCG@10": 0.3550397
+        },
+        "title_subcategory_cap5000": {
+          "AUC": 0.6229848,
+          "MRR": 0.273258,
+          "nDCG@5": 0.2996801,
+          "nDCG@10": 0.360904
+        },
+        "full_cap5000": {
+          "AUC": 0.6423747,
+          "MRR": 0.287377,
+          "nDCG@5": 0.3152096,
+          "nDCG@10": 0.3764488
+        }
+      }
+    },
+    "rare_positive_subcategory": {
+      "n_impressions": 562,
+      "definition": "Rare means train positive-count <= train subcategory median",
+      "metrics": {
+        "category_only": {
+          "AUC": 0.4701404,
+          "MRR": 0.1265793,
+          "nDCG@5": 0.1142344,
+          "nDCG@10": 0.1593912
+        },
+        "subcategory_only": {
+          "AUC": 0.4410303,
+          "MRR": 0.1076794,
+          "nDCG@5": 0.0966737,
+          "nDCG@10": 0.1408632
+        },
+        "title": {
+          "AUC": 0.5520224,
+          "MRR": 0.1644078,
+          "nDCG@5": 0.1717854,
+          "nDCG@10": 0.2173613
+        },
+        "title_category": {
+          "AUC": 0.5463393,
+          "MRR": 0.1791987,
+          "nDCG@5": 0.190647,
+          "nDCG@10": 0.2331775
+        },
+        "title_subcategory": {
+          "AUC": 0.5251795,
+          "MRR": 0.1601312,
+          "nDCG@5": 0.1619577,
+          "nDCG@10": 0.2047493
+        },
+        "full": {
+          "AUC": 0.5156136,
+          "MRR": 0.1540555,
+          "nDCG@5": 0.1579379,
+          "nDCG@10": 0.1987156
+        },
+        "category_only_cap1000": {
+          "AUC": 0.4701404,
+          "MRR": 0.1265793,
+          "nDCG@5": 0.1142344,
+          "nDCG@10": 0.1593912
+        },
+        "subcategory_only_cap1000": {
+          "AUC": 0.4410303,
+          "MRR": 0.1076794,
+          "nDCG@5": 0.0966737,
+          "nDCG@10": 0.1408632
+        },
+        "title_cap1000": {
+          "AUC": 0.5449444,
+          "MRR": 0.1642416,
+          "nDCG@5": 0.1635126,
+          "nDCG@10": 0.2162602
+        },
+        "title_category_cap1000": {
+          "AUC": 0.5399646,
+          "MRR": 0.176469,
+          "nDCG@5": 0.1782586,
+          "nDCG@10": 0.2261511
+        },
+        "title_subcategory_cap1000": {
+          "AUC": 0.4989136,
+          "MRR": 0.1387403,
+          "nDCG@5": 0.1349711,
+          "nDCG@10": 0.1816933
+        },
+        "full_cap1000": {
+          "AUC": 0.5072803,
+          "MRR": 0.1512986,
+          "nDCG@5": 0.1497782,
+          "nDCG@10": 0.1953254
+        },
+        "category_only_cap5000": {
+          "AUC": 0.4701404,
+          "MRR": 0.1265793,
+          "nDCG@5": 0.1142344,
+          "nDCG@10": 0.1593912
+        },
+        "subcategory_only_cap5000": {
+          "AUC": 0.4410303,
+          "MRR": 0.1076794,
+          "nDCG@5": 0.0966737,
+          "nDCG@10": 0.1408632
+        },
+        "title_cap5000": {
+          "AUC": 0.5496162,
+          "MRR": 0.1631573,
+          "nDCG@5": 0.1671455,
+          "nDCG@10": 0.2146978
+        },
+        "title_category_cap5000": {
+          "AUC": 0.5429514,
+          "MRR": 0.1677794,
+          "nDCG@5": 0.174485,
+          "nDCG@10": 0.2218353
+        },
+        "title_subcategory_cap5000": {
+          "AUC": 0.5177883,
+          "MRR": 0.1477989,
+          "nDCG@5": 0.1471833,
+          "nDCG@10": 0.1940117
+        },
+        "full_cap5000": {
+          "AUC": 0.5122996,
+          "MRR": 0.1475708,
+          "nDCG@5": 0.1456145,
+          "nDCG@10": 0.1898863
+        }
+      }
+    },
+    "frequent_positive_subcategory": {
+      "n_impressions": 36014,
+      "definition": "",
+      "metrics": {
+        "category_only": {
+          "AUC": 0.5989459,
+          "MRR": 0.2628831,
+          "nDCG@5": 0.280968,
+          "nDCG@10": 0.3443938
+        },
+        "subcategory_only": {
+          "AUC": 0.6055369,
+          "MRR": 0.2872779,
+          "nDCG@5": 0.3101244,
+          "nDCG@10": 0.3699707
+        },
+        "title": {
+          "AUC": 0.5540867,
+          "MRR": 0.256946,
+          "nDCG@5": 0.2716699,
+          "nDCG@10": 0.3328984
+        },
+        "title_category": {
+          "AUC": 0.5906161,
+          "MRR": 0.2728956,
+          "nDCG@5": 0.2913581,
+          "nDCG@10": 0.3541402
+        },
+        "title_subcategory": {
+          "AUC": 0.5982025,
+          "MRR": 0.2783292,
+          "nDCG@5": 0.2996459,
+          "nDCG@10": 0.3601588
+        },
+        "full": {
+          "AUC": 0.6158119,
+          "MRR": 0.2889406,
+          "nDCG@5": 0.311989,
+          "nDCG@10": 0.3726822
+        },
+        "category_only_cap1000": {
+          "AUC": 0.5989459,
+          "MRR": 0.2628831,
+          "nDCG@5": 0.280968,
+          "nDCG@10": 0.3443938
+        },
+        "subcategory_only_cap1000": {
+          "AUC": 0.6055369,
+          "MRR": 0.2872779,
+          "nDCG@5": 0.3101244,
+          "nDCG@10": 0.3699707
+        },
+        "title_cap1000": {
+          "AUC": 0.5448701,
+          "MRR": 0.2496199,
+          "nDCG@5": 0.2628315,
+          "nDCG@10": 0.3244543
+        },
+        "title_category_cap1000": {
+          "AUC": 0.5908501,
+          "MRR": 0.269903,
+          "nDCG@5": 0.2871906,
+          "nDCG@10": 0.3500598
+        },
+        "title_subcategory_cap1000": {
+          "AUC": 0.5995224,
+          "MRR": 0.2790147,
+          "nDCG@5": 0.3007021,
+          "nDCG@10": 0.3605948
+        },
+        "full_cap1000": {
+          "AUC": 0.6177749,
+          "MRR": 0.2904235,
+          "nDCG@5": 0.3148531,
+          "nDCG@10": 0.3746779
+        },
+        "category_only_cap5000": {
+          "AUC": 0.5989459,
+          "MRR": 0.2628831,
+          "nDCG@5": 0.280968,
+          "nDCG@10": 0.3443938
+        },
+        "subcategory_only_cap5000": {
+          "AUC": 0.6055369,
+          "MRR": 0.2872779,
+          "nDCG@5": 0.3101244,
+          "nDCG@10": 0.3699707
+        },
+        "title_cap5000": {
+          "AUC": 0.5513554,
+          "MRR": 0.2552792,
+          "nDCG@5": 0.269736,
+          "nDCG@10": 0.3309832
+        },
+        "title_category_cap5000": {
+          "AUC": 0.5919598,
+          "MRR": 0.2725537,
+          "nDCG@5": 0.2912908,
+          "nDCG@10": 0.3534928
+        },
+        "title_subcategory_cap5000": {
+          "AUC": 0.597,
+          "MRR": 0.276384,
+          "nDCG@5": 0.2977058,
+          "nDCG@10": 0.358663
+        },
+        "full_cap5000": {
+          "AUC": 0.6155452,
+          "MRR": 0.2883172,
+          "nDCG@5": 0.3114211,
+          "nDCG@10": 0.3723281
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "full_minus_subcategory_only": {
+      "users": 28445,
+      "paired_impressions": 36576,
+      "metrics": {
+        "AUC": {
+          "delta": 0.01126314,
+          "95CI": [
+            0.009063,
+            0.01353854
+          ]
+        },
+        "MRR": {
+          "delta": 0.00234972,
+          "95CI": [
+            0.00014309,
+            0.00478719
+          ]
+        },
+        "nDCG@5": {
+          "delta": 0.00277729,
+          "95CI": [
+            0.00014546,
+            0.00545715
+          ]
+        },
+        "nDCG@10": {
+          "delta": 0.00355873,
+          "95CI": [
+            0.00130397,
+            0.00585306
+          ]
+        }
+      }
+    },
+    "full_minus_title": {
+      "users": 28445,
+      "paired_impressions": 36576,
+      "metrics": {
+        "AUC": {
+          "delta": 0.06021735,
+          "95CI": [
+            0.05747411,
+            0.06305052
+          ]
+        },
+        "MRR": {
+          "delta": 0.03134396,
+          "95CI": [
+            0.02891599,
+            0.03390871
+          ]
+        },
+        "nDCG@5": {
+          "delta": 0.03948684,
+          "95CI": [
+            0.03660611,
+            0.04241495
+          ]
+        },
+        "nDCG@10": {
+          "delta": 0.03888598,
+          "95CI": [
+            0.03630026,
+            0.0416542
+          ]
+        }
+      }
+    },
+    "full_minus_category_only": {
+      "users": 28445,
+      "paired_impressions": 36576,
+      "metrics": {
+        "AUC": {
+          "delta": 0.01730554,
+          "95CI": [
+            0.01483489,
+            0.0199188
+          ]
+        },
+        "MRR": {
+          "delta": 0.02607934,
+          "95CI": [
+            0.02323835,
+            0.02887242
+          ]
+        },
+        "nDCG@5": {
+          "delta": 0.03121586,
+          "95CI": [
+            0.02791185,
+            0.03435018
+          ]
+        },
+        "nDCG@10": {
+          "delta": 0.02845799,
+          "95CI": [
+            0.0257219,
+            0.03130617
+          ]
+        }
+      }
+    },
+    "subcategory_only_minus_category_only": {
+      "users": 28445,
+      "paired_impressions": 36576,
+      "metrics": {
+        "AUC": {
+          "delta": 0.0060424,
+          "95CI": [
+            0.00328461,
+            0.00875833
+          ]
+        },
+        "MRR": {
+          "delta": 0.02372962,
+          "95CI": [
+            0.0213119,
+            0.02611419
+          ]
+        },
+        "nDCG@5": {
+          "delta": 0.02843857,
+          "95CI": [
+            0.02552239,
+            0.03120289
+          ]
+        },
+        "nDCG@10": {
+          "delta": 0.02489926,
+          "95CI": [
+            0.02215656,
+            0.02726267
+          ]
+        }
+      }
+    }
+  },
+  "cases": {
+    "62851/N34130": {
+      "impression_id": "62851",
+      "clicked_id": "N34130",
+      "clicked_title": "The Kardashians Face Backlash Over 'Insensitive' Family Food Fight in KUWTK Clip",
+      "user_id": "U10255",
+      "timestamp": "2019-11-15T10:56:12",
+      "candidate_count": 270,
+      "history_recent_titles": [
+        "Your home may not be a mansion. But you might still have to pay a 'mansion' tax",
+        "John Legend clarifies his recent Kanye West comments, plus more news",
+        "'Yabba Dabba Doo!' Kimye and Kids Rock Flintstone Halloween Costumes",
+        "Texas officer who shot woman in her home sometimes had 'tunnel vision,' review says",
+        "'Beautiful boys': Victims in Mexico ambush remembered at funerals"
+      ],
+      "views": {
+        "category_only": {
+          "rank": 135,
+          "score": 0.086956522,
+          "top_positive_contributions": [
+            {
+              "term": "tv",
+              "contribution": 0.086956522,
+              "history_weight": 0.0869565,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only": {
+          "rank": 34,
+          "score": 0.108976723,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.06389736,
+              "history_weight": 0.1255323,
+              "item_weight": 0.5090115
+            },
+            {
+              "term": "tv",
+              "contribution": 0.02826785,
+              "history_weight": 0.0474944,
+              "item_weight": 0.5951828
+            },
+            {
+              "term": "tv celebrity",
+              "contribution": 0.016811513,
+              "history_weight": 0.0270358,
+              "item_weight": 0.6218238
+            }
+          ]
+        },
+        "title": {
+          "rank": 85,
+          "score": 0.001626756,
+          "top_positive_contributions": [
+            {
+              "term": "fight",
+              "contribution": 0.001626756,
+              "history_weight": 0.0075676,
+              "item_weight": 0.2149624
+            }
+          ]
+        },
+        "title_category": {
+          "rank": 63,
+          "score": 0.00521087,
+          "top_positive_contributions": [
+            {
+              "term": "category_tv",
+              "contribution": 0.0035072,
+              "history_weight": 0.0191257,
+              "item_weight": 0.1833761
+            },
+            {
+              "term": "fight",
+              "contribution": 0.00170367,
+              "history_weight": 0.0074941,
+              "item_weight": 0.227334
+            }
+          ]
+        },
+        "title_subcategory": {
+          "rank": 19,
+          "score": 0.013013721,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.006141637,
+              "history_weight": 0.0355702,
+              "item_weight": 0.1726626
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.003834341,
+              "history_weight": 0.0192882,
+              "item_weight": 0.1987924
+            },
+            {
+              "term": "fight",
+              "contribution": 0.001592831,
+              "history_weight": 0.00731,
+              "item_weight": 0.2178966
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.001444912,
+              "history_weight": 0.0069623,
+              "item_weight": 0.2075326
+            }
+          ]
+        },
+        "full": {
+          "rank": 23,
+          "score": 0.019738499,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.006161582,
+              "history_weight": 0.0344281,
+              "item_weight": 0.1789697
+            },
+            {
+              "term": "category_tv subcategory_tv",
+              "contribution": 0.003773677,
+              "history_weight": 0.018307,
+              "item_weight": 0.2061326
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.003770799,
+              "history_weight": 0.0183001,
+              "item_weight": 0.206054
+            },
+            {
+              "term": "category_tv",
+              "contribution": 0.002947754,
+              "history_weight": 0.0161801,
+              "item_weight": 0.1821839
+            },
+            {
+              "term": "fight",
+              "contribution": 0.001617445,
+              "history_weight": 0.0071614,
+              "item_weight": 0.225856
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.001467241,
+              "history_weight": 0.0068208,
+              "item_weight": 0.2151134
+            }
+          ]
+        },
+        "category_only_cap1000": {
+          "rank": 135,
+          "score": 0.086956522,
+          "top_positive_contributions": [
+            {
+              "term": "tv",
+              "contribution": 0.086956522,
+              "history_weight": 0.0869565,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap1000": {
+          "rank": 34,
+          "score": 0.108976723,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.06389736,
+              "history_weight": 0.1255323,
+              "item_weight": 0.5090115
+            },
+            {
+              "term": "tv",
+              "contribution": 0.02826785,
+              "history_weight": 0.0474944,
+              "item_weight": 0.5951828
+            },
+            {
+              "term": "tv celebrity",
+              "contribution": 0.016811513,
+              "history_weight": 0.0270358,
+              "item_weight": 0.6218238
+            }
+          ]
+        },
+        "title_cap1000": {
+          "rank": 40,
+          "score": 0.011465192,
+          "top_positive_contributions": [
+            {
+              "term": "fight",
+              "contribution": 0.011465192,
+              "history_weight": 0.0225292,
+              "item_weight": 0.5089045
+            }
+          ]
+        },
+        "title_category_cap1000": {
+          "rank": 55,
+          "score": 0.022973963,
+          "top_positive_contributions": [
+            {
+              "term": "category_tv",
+              "contribution": 0.013188065,
+              "history_weight": 0.0347283,
+              "item_weight": 0.3797503
+            },
+            {
+              "term": "fight",
+              "contribution": 0.009785898,
+              "history_weight": 0.0207865,
+              "item_weight": 0.470782
+            }
+          ]
+        },
+        "title_subcategory_cap1000": {
+          "rank": 15,
+          "score": 0.046627065,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.020849318,
+              "history_weight": 0.0656432,
+              "item_weight": 0.3176157
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.012311822,
+              "history_weight": 0.0336681,
+              "item_weight": 0.3656819
+            },
+            {
+              "term": "fight",
+              "contribution": 0.007060815,
+              "history_weight": 0.0176157,
+              "item_weight": 0.4008243
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.00640511,
+              "history_weight": 0.0167779,
+              "item_weight": 0.3817596
+            }
+          ]
+        },
+        "full_cap1000": {
+          "rank": 16,
+          "score": 0.06176707,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.017584258,
+              "history_weight": 0.0616092,
+              "item_weight": 0.285416
+            },
+            {
+              "term": "category_tv subcategory_tv",
+              "contribution": 0.011013832,
+              "history_weight": 0.0335037,
+              "item_weight": 0.3287347
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.011005432,
+              "history_weight": 0.0334909,
+              "item_weight": 0.3286093
+            },
+            {
+              "term": "category_tv",
+              "contribution": 0.008603298,
+              "history_weight": 0.0296112,
+              "item_weight": 0.2905419
+            },
+            {
+              "term": "fight",
+              "contribution": 0.007110275,
+              "history_weight": 0.0197404,
+              "item_weight": 0.360189
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.006449976,
+              "history_weight": 0.0188015,
+              "item_weight": 0.343057
+            }
+          ]
+        },
+        "category_only_cap5000": {
+          "rank": 135,
+          "score": 0.086956522,
+          "top_positive_contributions": [
+            {
+              "term": "tv",
+              "contribution": 0.086956522,
+              "history_weight": 0.0869565,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap5000": {
+          "rank": 34,
+          "score": 0.108976723,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.06389736,
+              "history_weight": 0.1255323,
+              "item_weight": 0.5090115
+            },
+            {
+              "term": "tv",
+              "contribution": 0.02826785,
+              "history_weight": 0.0474944,
+              "item_weight": 0.5951828
+            },
+            {
+              "term": "tv celebrity",
+              "contribution": 0.016811513,
+              "history_weight": 0.0270358,
+              "item_weight": 0.6218238
+            }
+          ]
+        },
+        "title_cap5000": {
+          "rank": 56,
+          "score": 0.005643546,
+          "top_positive_contributions": [
+            {
+              "term": "fight",
+              "contribution": 0.005643546,
+              "history_weight": 0.013355,
+              "item_weight": 0.422578
+            }
+          ]
+        },
+        "title_category_cap5000": {
+          "rank": 48,
+          "score": 0.012778952,
+          "top_positive_contributions": [
+            {
+              "term": "category_tv",
+              "contribution": 0.007593994,
+              "history_weight": 0.0235372,
+              "item_weight": 0.3226384
+            },
+            {
+              "term": "fight",
+              "contribution": 0.005184958,
+              "history_weight": 0.0129631,
+              "item_weight": 0.3999795
+            }
+          ]
+        },
+        "title_subcategory_cap5000": {
+          "rank": 13,
+          "score": 0.029022119,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.013220547,
+              "history_weight": 0.0470805,
+              "item_weight": 0.2808072
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.007641221,
+              "history_weight": 0.0236349,
+              "item_weight": 0.3233029
+            },
+            {
+              "term": "fight",
+              "contribution": 0.004278855,
+              "history_weight": 0.0120744,
+              "item_weight": 0.3543727
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.003881497,
+              "history_weight": 0.0115001,
+              "item_weight": 0.3375174
+            }
+          ]
+        },
+        "full_cap5000": {
+          "rank": 14,
+          "score": 0.03654738,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.011113308,
+              "history_weight": 0.0431057,
+              "item_weight": 0.257815
+            },
+            {
+              "term": "category_tv subcategory_tv",
+              "contribution": 0.006595132,
+              "history_weight": 0.02221,
+              "item_weight": 0.2969445
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.006590102,
+              "history_weight": 0.0222015,
+              "item_weight": 0.2968313
+            },
+            {
+              "term": "category_tv",
+              "contribution": 0.005151694,
+              "history_weight": 0.0196296,
+              "item_weight": 0.2624452
+            },
+            {
+              "term": "fight",
+              "contribution": 0.003721365,
+              "history_weight": 0.0114378,
+              "item_weight": 0.3253571
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.003375779,
+              "history_weight": 0.0108938,
+              "item_weight": 0.3098819
+            }
+          ]
+        }
+      }
+    },
+    "57964/N57560": {
+      "impression_id": "57964",
+      "clicked_id": "N57560",
+      "clicked_title": "Kate Middleton Shows Off Motherly Side as She Bonds with Families at Opening of Children's Hospice",
+      "user_id": "U956",
+      "timestamp": "2019-11-15T10:50:45",
+      "candidate_count": 281,
+      "history_recent_titles": [
+        "Prince Harry acknowledges tensions with William in ITV interview",
+        "Which Royal Wore It Best?",
+        "Cause determined in Jessi Combs' fatal speed record crash",
+        "The Queen just made history by officially ditching the use of real fur for the first time in her 67-year reign",
+        "Princess Charlotte Looks Identical to Her Cousin Lady Kitty Spencer as a Kid"
+      ],
+      "views": {
+        "category_only": {
+          "rank": 6,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyle",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only": {
+          "rank": 2,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyleroyals",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title": {
+          "rank": 11,
+          "score": 0.032250926,
+          "top_positive_contributions": [
+            {
+              "term": "kate",
+              "contribution": 0.012042926,
+              "history_weight": 0.0422037,
+              "item_weight": 0.2853522
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.006938887,
+              "history_weight": 0.0227865,
+              "item_weight": 0.3045176
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.006693351,
+              "history_weight": 0.0223797,
+              "item_weight": 0.2990813
+            },
+            {
+              "term": "opening",
+              "contribution": 0.006575762,
+              "history_weight": 0.025095,
+              "item_weight": 0.2620345
+            }
+          ]
+        },
+        "title_category": {
+          "rank": 9,
+          "score": 0.052032347,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.018192684,
+              "history_weight": 0.1077532,
+              "item_weight": 0.1688366
+            },
+            {
+              "term": "kate",
+              "contribution": 0.012686365,
+              "history_weight": 0.0410269,
+              "item_weight": 0.3092205
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.007458209,
+              "history_weight": 0.0226014,
+              "item_weight": 0.3299889
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.007194297,
+              "history_weight": 0.0221979,
+              "item_weight": 0.3240979
+            },
+            {
+              "term": "opening",
+              "contribution": 0.006500792,
+              "history_weight": 0.022894,
+              "item_weight": 0.2839523
+            }
+          ]
+        },
+        "title_subcategory": {
+          "rank": 9,
+          "score": 0.079842742,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.046688313,
+              "history_weight": 0.1787518,
+              "item_weight": 0.2611907
+            },
+            {
+              "term": "kate",
+              "contribution": 0.012285288,
+              "history_weight": 0.0405677,
+              "item_weight": 0.302834
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.007217388,
+              "history_weight": 0.0223329,
+              "item_weight": 0.3231736
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.006961997,
+              "history_weight": 0.0219342,
+              "item_weight": 0.3174042
+            },
+            {
+              "term": "opening",
+              "contribution": 0.006689757,
+              "history_weight": 0.0240563,
+              "item_weight": 0.2780878
+            }
+          ]
+        },
+        "full": {
+          "rank": 7,
+          "score": 0.125736139,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle subcategory_lifestyleroyals",
+              "contribution": 0.039761226,
+              "history_weight": 0.1593384,
+              "item_weight": 0.2495395
+            },
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.039761226,
+              "history_weight": 0.1593384,
+              "item_weight": 0.2495395
+            },
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.015934952,
+              "history_weight": 0.1008709,
+              "item_weight": 0.1579737
+            },
+            {
+              "term": "kate",
+              "contribution": 0.011443378,
+              "history_weight": 0.0395519,
+              "item_weight": 0.2893253
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.006712597,
+              "history_weight": 0.0217407,
+              "item_weight": 0.3087575
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.006475069,
+              "history_weight": 0.0213526,
+              "item_weight": 0.3032455
+            }
+          ]
+        },
+        "category_only_cap1000": {
+          "rank": 6,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyle",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap1000": {
+          "rank": 2,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyleroyals",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap1000": {
+          "rank": 11,
+          "score": 0.062624181,
+          "top_positive_contributions": [
+            {
+              "term": "kate",
+              "contribution": 0.04634613,
+              "history_weight": 0.0962768,
+              "item_weight": 0.4813843
+            },
+            {
+              "term": "opening",
+              "contribution": 0.016278052,
+              "history_weight": 0.0368242,
+              "item_weight": 0.4420477
+            }
+          ]
+        },
+        "title_category_cap1000": {
+          "rank": 12,
+          "score": 0.114659956,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.056398329,
+              "history_weight": 0.2218615,
+              "item_weight": 0.2542052
+            },
+            {
+              "term": "kate",
+              "contribution": 0.042967165,
+              "history_weight": 0.0922892,
+              "item_weight": 0.465571
+            },
+            {
+              "term": "opening",
+              "contribution": 0.015294462,
+              "history_weight": 0.0357743,
+              "item_weight": 0.4275266
+            }
+          ]
+        },
+        "title_subcategory_cap1000": {
+          "rank": 10,
+          "score": 0.165606912,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.150221091,
+              "history_weight": 0.3509135,
+              "item_weight": 0.4280858
+            },
+            {
+              "term": "opening",
+              "contribution": 0.015385821,
+              "history_weight": 0.0337571,
+              "item_weight": 0.4557798
+            }
+          ]
+        },
+        "full_cap1000": {
+          "rank": 9,
+          "score": 0.292138245,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle subcategory_lifestyleroyals",
+              "contribution": 0.115626992,
+              "history_weight": 0.302792,
+              "item_weight": 0.3818694
+            },
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.115626992,
+              "history_weight": 0.302792,
+              "item_weight": 0.3818694
+            },
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.04633938,
+              "history_weight": 0.1916858,
+              "item_weight": 0.2417466
+            },
+            {
+              "term": "opening",
+              "contribution": 0.014544881,
+              "history_weight": 0.0357743,
+              "item_weight": 0.4065735
+            }
+          ]
+        },
+        "category_only_cap5000": {
+          "rank": 6,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyle",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap5000": {
+          "rank": 2,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyleroyals",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap5000": {
+          "rank": 11,
+          "score": 0.054094271,
+          "top_positive_contributions": [
+            {
+              "term": "kate",
+              "contribution": 0.021047865,
+              "history_weight": 0.053879,
+              "item_weight": 0.3906509
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.011267042,
+              "history_weight": 0.0270265,
+              "item_weight": 0.4168886
+            },
+            {
+              "term": "opening",
+              "contribution": 0.010911012,
+              "history_weight": 0.0304158,
+              "item_weight": 0.3587287
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.010868352,
+              "history_weight": 0.026544,
+              "item_weight": 0.4094462
+            }
+          ]
+        },
+        "title_category_cap5000": {
+          "rank": 8,
+          "score": 0.084331527,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.031301137,
+              "history_weight": 0.1500493,
+              "item_weight": 0.2086057
+            },
+            {
+              "term": "kate",
+              "contribution": 0.021167583,
+              "history_weight": 0.0554043,
+              "item_weight": 0.3820565
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.010893862,
+              "history_weight": 0.0267192,
+              "item_weight": 0.4077169
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.010508378,
+              "history_weight": 0.0262422,
+              "item_weight": 0.4004384
+            },
+            {
+              "term": "opening",
+              "contribution": 0.010460568,
+              "history_weight": 0.0298161,
+              "item_weight": 0.3508366
+            }
+          ]
+        },
+        "title_subcategory_cap5000": {
+          "rank": 8,
+          "score": 0.123379431,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.073166119,
+              "history_weight": 0.2291489,
+              "item_weight": 0.3192951
+            },
+            {
+              "term": "kate",
+              "contribution": 0.020088422,
+              "history_weight": 0.0542633,
+              "item_weight": 0.3702024
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.010381801,
+              "history_weight": 0.0262786,
+              "item_weight": 0.3950667
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.010014436,
+              "history_weight": 0.0258095,
+              "item_weight": 0.3880139
+            },
+            {
+              "term": "opening",
+              "contribution": 0.009728652,
+              "history_weight": 0.0286178,
+              "item_weight": 0.3399511
+            }
+          ]
+        },
+        "full_cap5000": {
+          "rank": 7,
+          "score": 0.199214487,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle subcategory_lifestyleroyals",
+              "contribution": 0.064336915,
+              "history_weight": 0.2154044,
+              "item_weight": 0.2986797
+            },
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.064336915,
+              "history_weight": 0.2154044,
+              "item_weight": 0.2986797
+            },
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.025784055,
+              "history_weight": 0.1363641,
+              "item_weight": 0.1890825
+            },
+            {
+              "term": "kate",
+              "contribution": 0.017957845,
+              "history_weight": 0.0518563,
+              "item_weight": 0.3463002
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.009360273,
+              "history_weight": 0.0253282,
+              "item_weight": 0.3695591
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.009029055,
+              "history_weight": 0.0248761,
+              "item_weight": 0.3629617
+            }
+          ]
+        }
+      }
+    },
+    "20779/N28682": {
+      "impression_id": "20779",
+      "clicked_id": "N28682",
+      "clicked_title": "Browns apologize to Mason Rudolph, call Myles Garrett's actions 'unacceptable'",
+      "user_id": "U33647",
+      "timestamp": "2019-11-15T10:57:59",
+      "candidate_count": 274,
+      "history_recent_titles": [
+        "Terrifying moment wild elephant CRUSHES passing car on mountain road in Thailand",
+        "Woman wins $35,000 for saving hundreds of animals by turning her local shelter into a no-kill zone",
+        "The 'Stranger Things' BLOOPER REEL Is a Must-Watch!",
+        "Ashley Graham Says She Has a Major Case of Pregnancy Brain But What Is That?",
+        "Meghan Markle Smudged Makeup on a Fan's Coat & He Reacted Perfectly"
+      ],
+      "views": {
+        "category_only": {
+          "rank": 186,
+          "score": 0.044776119,
+          "top_positive_contributions": [
+            {
+              "term": "sports",
+              "contribution": 0.044776119,
+              "history_weight": 0.0447761,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only": {
+          "rank": 135,
+          "score": 0.019900498,
+          "top_positive_contributions": [
+            {
+              "term": "football_nfl",
+              "contribution": 0.019900498,
+              "history_weight": 0.0199005,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title": {
+          "rank": 271,
+          "score": 0.0,
+          "top_positive_contributions": []
+        },
+        "title_category": {
+          "rank": 271,
+          "score": 0.000291471,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.000291471,
+              "history_weight": 0.0035327,
+              "item_weight": 0.0825074
+            }
+          ]
+        },
+        "title_subcategory": {
+          "rank": 258,
+          "score": 0.000265638,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000265638,
+              "history_weight": 0.0022514,
+              "item_weight": 0.1179901
+            }
+          ]
+        },
+        "full": {
+          "rank": 263,
+          "score": 0.00079437,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.000278444,
+              "history_weight": 0.0034218,
+              "item_weight": 0.0813743
+            },
+            {
+              "term": "category_sports subcategory_football_nfl",
+              "contribution": 0.000257963,
+              "history_weight": 0.0022088,
+              "item_weight": 0.1167887
+            },
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000257963,
+              "history_weight": 0.0022088,
+              "item_weight": 0.1167887
+            }
+          ]
+        },
+        "category_only_cap1000": {
+          "rank": 186,
+          "score": 0.044776119,
+          "top_positive_contributions": [
+            {
+              "term": "sports",
+              "contribution": 0.044776119,
+              "history_weight": 0.0447761,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap1000": {
+          "rank": 135,
+          "score": 0.019900498,
+          "top_positive_contributions": [
+            {
+              "term": "football_nfl",
+              "contribution": 0.019900498,
+              "history_weight": 0.0199005,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap1000": {
+          "rank": 271,
+          "score": 0.0,
+          "top_positive_contributions": []
+        },
+        "title_category_cap1000": {
+          "rank": 258,
+          "score": 0.003232913,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.003232913,
+              "history_weight": 0.0094837,
+              "item_weight": 0.3408927
+            }
+          ]
+        },
+        "title_subcategory_cap1000": {
+          "rank": 220,
+          "score": 0.003018409,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.003018409,
+              "history_weight": 0.0065383,
+              "item_weight": 0.4616478
+            }
+          ]
+        },
+        "full_cap1000": {
+          "rank": 217,
+          "score": 0.00719984,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports subcategory_football_nfl",
+              "contribution": 0.002407145,
+              "history_weight": 0.005983,
+              "item_weight": 0.4023337
+            },
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.002407145,
+              "history_weight": 0.005983,
+              "item_weight": 0.4023337
+            },
+            {
+              "term": "category_sports",
+              "contribution": 0.002385549,
+              "history_weight": 0.0085097,
+              "item_weight": 0.2803322
+            }
+          ]
+        },
+        "category_only_cap5000": {
+          "rank": 186,
+          "score": 0.044776119,
+          "top_positive_contributions": [
+            {
+              "term": "sports",
+              "contribution": 0.044776119,
+              "history_weight": 0.0447761,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap5000": {
+          "rank": 135,
+          "score": 0.019900498,
+          "top_positive_contributions": [
+            {
+              "term": "football_nfl",
+              "contribution": 0.019900498,
+              "history_weight": 0.0199005,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap5000": {
+          "rank": 271,
+          "score": 0.0,
+          "top_positive_contributions": []
+        },
+        "title_category_cap5000": {
+          "rank": 272,
+          "score": 0.000678359,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.000678359,
+              "history_weight": 0.00705,
+              "item_weight": 0.0962217
+            }
+          ]
+        },
+        "title_subcategory_cap5000": {
+          "rank": 254,
+          "score": 0.000661576,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000661576,
+              "history_weight": 0.0048141,
+              "item_weight": 0.1374251
+            }
+          ]
+        },
+        "full_cap5000": {
+          "rank": 260,
+          "score": 0.001802765,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports subcategory_football_nfl",
+              "contribution": 0.000603757,
+              "history_weight": 0.0044546,
+              "item_weight": 0.135537
+            },
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000603757,
+              "history_weight": 0.0044546,
+              "item_weight": 0.135537
+            },
+            {
+              "term": "category_sports",
+              "contribution": 0.000595251,
+              "history_weight": 0.0063031,
+              "item_weight": 0.0944375
+            }
+          ]
+        }
+      }
+    }
+  },
+  "availability_audit": {
+    "status": "NOT verifiable from standard MIND news.tsv: publication and metadata creation timestamps absent",
+    "impression_timestamps_present": true,
+    "url_field_present": true,
+    "claim": "Do not assert article publication-time availability or full absence of temporal leakage."
+  },
+  "processed_example": {
+    "item_id": "N34130",
+    "raw_title": "The Kardashians Face Backlash Over 'Insensitive' Family Food Fight in KUWTK Clip",
+    "fitted_nonzero_terms": [
+      {
+        "term": "celebrity",
+        "contribution": 0.006161582,
+        "history_weight": 0.0344281,
+        "item_weight": 0.1789697
+      },
+      {
+        "term": "category_tv subcategory_tv",
+        "contribution": 0.003773677,
+        "history_weight": 0.018307,
+        "item_weight": 0.2061326
+      },
+      {
+        "term": "subcategory_tv",
+        "contribution": 0.003770799,
+        "history_weight": 0.0183001,
+        "item_weight": 0.206054
+      },
+      {
+        "term": "category_tv",
+        "contribution": 0.002947754,
+        "history_weight": 0.0161801,
+        "item_weight": 0.1821839
+      },
+      {
+        "term": "fight",
+        "contribution": 0.001617445,
+        "history_weight": 0.0071614,
+        "item_weight": 0.225856
+      },
+      {
+        "term": "subcategory_tv celebrity",
+        "contribution": 0.001467241,
+        "history_weight": 0.0068208,
+        "item_weight": 0.2151134
+      }
+    ],
+    "interpretation": "terms are nonzero *score contributions* (candidate TF-IDF weight \u00d7 mean history TF-IDF weight)"
+  },
+  "r2_candidate": {
+    "test_index": 26047,
+    "impression_id": "3826",
+    "clicked_id": "N20477",
+    "clicked_title": "Bold predictions for Week 12 in college football",
+    "timestamp": "2019-11-15T14:18:16",
+    "history_recent_titles": [
+      "Halloween tales from the ER: Doctors share their spooky stories",
+      "Flight attendants reveal the wildest things they've seen at work",
+      "What to Cook This Weekend: November 1 3, 2019",
+      "Meet the 2 Americans who were chosen from a pool of 140,000 people to spend 10 days on a mini-sabbatical in Antarctica with Airbnb this winter",
+      "5 bold predictions for MLB's offseason"
+    ],
+    "positive_item_ranks": {
+      "category_only": 19,
+      "subcategory_only": 230,
+      "title": 2,
+      "title_category": 2,
+      "title_subcategory": 3,
+      "full": 4
+    },
+    "note": "R2 candidate selected post hoc by rank difference: exploratory example, not confirmatory causal test"
+  },
+  "runtime_total_seconds": 518.457
+}

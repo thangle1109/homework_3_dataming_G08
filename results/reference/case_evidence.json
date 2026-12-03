@@ -1,0 +1,1216 @@
+{
+  "cases": {
+    "62851/N34130": {
+      "impression_id": "62851",
+      "clicked_id": "N34130",
+      "clicked_title": "The Kardashians Face Backlash Over 'Insensitive' Family Food Fight in KUWTK Clip",
+      "user_id": "U10255",
+      "timestamp": "2019-11-15T10:56:12",
+      "candidate_count": 270,
+      "history_recent_titles": [
+        "Your home may not be a mansion. But you might still have to pay a 'mansion' tax",
+        "John Legend clarifies his recent Kanye West comments, plus more news",
+        "'Yabba Dabba Doo!' Kimye and Kids Rock Flintstone Halloween Costumes",
+        "Texas officer who shot woman in her home sometimes had 'tunnel vision,' review says",
+        "'Beautiful boys': Victims in Mexico ambush remembered at funerals"
+      ],
+      "views": {
+        "category_only": {
+          "rank": 135,
+          "score": 0.086956522,
+          "top_positive_contributions": [
+            {
+              "term": "tv",
+              "contribution": 0.086956522,
+              "history_weight": 0.0869565,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only": {
+          "rank": 34,
+          "score": 0.108976723,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.06389736,
+              "history_weight": 0.1255323,
+              "item_weight": 0.5090115
+            },
+            {
+              "term": "tv",
+              "contribution": 0.02826785,
+              "history_weight": 0.0474944,
+              "item_weight": 0.5951828
+            },
+            {
+              "term": "tv celebrity",
+              "contribution": 0.016811513,
+              "history_weight": 0.0270358,
+              "item_weight": 0.6218238
+            }
+          ]
+        },
+        "title": {
+          "rank": 85,
+          "score": 0.001626756,
+          "top_positive_contributions": [
+            {
+              "term": "fight",
+              "contribution": 0.001626756,
+              "history_weight": 0.0075676,
+              "item_weight": 0.2149624
+            }
+          ]
+        },
+        "title_category": {
+          "rank": 63,
+          "score": 0.00521087,
+          "top_positive_contributions": [
+            {
+              "term": "category_tv",
+              "contribution": 0.0035072,
+              "history_weight": 0.0191257,
+              "item_weight": 0.1833761
+            },
+            {
+              "term": "fight",
+              "contribution": 0.00170367,
+              "history_weight": 0.0074941,
+              "item_weight": 0.227334
+            }
+          ]
+        },
+        "title_subcategory": {
+          "rank": 19,
+          "score": 0.013013721,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.006141637,
+              "history_weight": 0.0355702,
+              "item_weight": 0.1726626
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.003834341,
+              "history_weight": 0.0192882,
+              "item_weight": 0.1987924
+            },
+            {
+              "term": "fight",
+              "contribution": 0.001592831,
+              "history_weight": 0.00731,
+              "item_weight": 0.2178966
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.001444912,
+              "history_weight": 0.0069623,
+              "item_weight": 0.2075326
+            }
+          ]
+        },
+        "full": {
+          "rank": 23,
+          "score": 0.019738499,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.006161582,
+              "history_weight": 0.0344281,
+              "item_weight": 0.1789697
+            },
+            {
+              "term": "category_tv subcategory_tv",
+              "contribution": 0.003773677,
+              "history_weight": 0.018307,
+              "item_weight": 0.2061326
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.003770799,
+              "history_weight": 0.0183001,
+              "item_weight": 0.206054
+            },
+            {
+              "term": "category_tv",
+              "contribution": 0.002947754,
+              "history_weight": 0.0161801,
+              "item_weight": 0.1821839
+            },
+            {
+              "term": "fight",
+              "contribution": 0.001617445,
+              "history_weight": 0.0071614,
+              "item_weight": 0.225856
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.001467241,
+              "history_weight": 0.0068208,
+              "item_weight": 0.2151134
+            }
+          ]
+        },
+        "category_only_cap1000": {
+          "rank": 135,
+          "score": 0.086956522,
+          "top_positive_contributions": [
+            {
+              "term": "tv",
+              "contribution": 0.086956522,
+              "history_weight": 0.0869565,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap1000": {
+          "rank": 34,
+          "score": 0.108976723,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.06389736,
+              "history_weight": 0.1255323,
+              "item_weight": 0.5090115
+            },
+            {
+              "term": "tv",
+              "contribution": 0.02826785,
+              "history_weight": 0.0474944,
+              "item_weight": 0.5951828
+            },
+            {
+              "term": "tv celebrity",
+              "contribution": 0.016811513,
+              "history_weight": 0.0270358,
+              "item_weight": 0.6218238
+            }
+          ]
+        },
+        "title_cap1000": {
+          "rank": 40,
+          "score": 0.011465192,
+          "top_positive_contributions": [
+            {
+              "term": "fight",
+              "contribution": 0.011465192,
+              "history_weight": 0.0225292,
+              "item_weight": 0.5089045
+            }
+          ]
+        },
+        "title_category_cap1000": {
+          "rank": 55,
+          "score": 0.022973963,
+          "top_positive_contributions": [
+            {
+              "term": "category_tv",
+              "contribution": 0.013188065,
+              "history_weight": 0.0347283,
+              "item_weight": 0.3797503
+            },
+            {
+              "term": "fight",
+              "contribution": 0.009785898,
+              "history_weight": 0.0207865,
+              "item_weight": 0.470782
+            }
+          ]
+        },
+        "title_subcategory_cap1000": {
+          "rank": 15,
+          "score": 0.046627065,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.020849318,
+              "history_weight": 0.0656432,
+              "item_weight": 0.3176157
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.012311822,
+              "history_weight": 0.0336681,
+              "item_weight": 0.3656819
+            },
+            {
+              "term": "fight",
+              "contribution": 0.007060815,
+              "history_weight": 0.0176157,
+              "item_weight": 0.4008243
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.00640511,
+              "history_weight": 0.0167779,
+              "item_weight": 0.3817596
+            }
+          ]
+        },
+        "full_cap1000": {
+          "rank": 16,
+          "score": 0.06176707,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.017584258,
+              "history_weight": 0.0616092,
+              "item_weight": 0.285416
+            },
+            {
+              "term": "category_tv subcategory_tv",
+              "contribution": 0.011013832,
+              "history_weight": 0.0335037,
+              "item_weight": 0.3287347
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.011005432,
+              "history_weight": 0.0334909,
+              "item_weight": 0.3286093
+            },
+            {
+              "term": "category_tv",
+              "contribution": 0.008603298,
+              "history_weight": 0.0296112,
+              "item_weight": 0.2905419
+            },
+            {
+              "term": "fight",
+              "contribution": 0.007110275,
+              "history_weight": 0.0197404,
+              "item_weight": 0.360189
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.006449976,
+              "history_weight": 0.0188015,
+              "item_weight": 0.343057
+            }
+          ]
+        },
+        "category_only_cap5000": {
+          "rank": 135,
+          "score": 0.086956522,
+          "top_positive_contributions": [
+            {
+              "term": "tv",
+              "contribution": 0.086956522,
+              "history_weight": 0.0869565,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap5000": {
+          "rank": 34,
+          "score": 0.108976723,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.06389736,
+              "history_weight": 0.1255323,
+              "item_weight": 0.5090115
+            },
+            {
+              "term": "tv",
+              "contribution": 0.02826785,
+              "history_weight": 0.0474944,
+              "item_weight": 0.5951828
+            },
+            {
+              "term": "tv celebrity",
+              "contribution": 0.016811513,
+              "history_weight": 0.0270358,
+              "item_weight": 0.6218238
+            }
+          ]
+        },
+        "title_cap5000": {
+          "rank": 56,
+          "score": 0.005643546,
+          "top_positive_contributions": [
+            {
+              "term": "fight",
+              "contribution": 0.005643546,
+              "history_weight": 0.013355,
+              "item_weight": 0.422578
+            }
+          ]
+        },
+        "title_category_cap5000": {
+          "rank": 48,
+          "score": 0.012778952,
+          "top_positive_contributions": [
+            {
+              "term": "category_tv",
+              "contribution": 0.007593994,
+              "history_weight": 0.0235372,
+              "item_weight": 0.3226384
+            },
+            {
+              "term": "fight",
+              "contribution": 0.005184958,
+              "history_weight": 0.0129631,
+              "item_weight": 0.3999795
+            }
+          ]
+        },
+        "title_subcategory_cap5000": {
+          "rank": 13,
+          "score": 0.029022119,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.013220547,
+              "history_weight": 0.0470805,
+              "item_weight": 0.2808072
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.007641221,
+              "history_weight": 0.0236349,
+              "item_weight": 0.3233029
+            },
+            {
+              "term": "fight",
+              "contribution": 0.004278855,
+              "history_weight": 0.0120744,
+              "item_weight": 0.3543727
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.003881497,
+              "history_weight": 0.0115001,
+              "item_weight": 0.3375174
+            }
+          ]
+        },
+        "full_cap5000": {
+          "rank": 14,
+          "score": 0.03654738,
+          "top_positive_contributions": [
+            {
+              "term": "celebrity",
+              "contribution": 0.011113308,
+              "history_weight": 0.0431057,
+              "item_weight": 0.257815
+            },
+            {
+              "term": "category_tv subcategory_tv",
+              "contribution": 0.006595132,
+              "history_weight": 0.02221,
+              "item_weight": 0.2969445
+            },
+            {
+              "term": "subcategory_tv",
+              "contribution": 0.006590102,
+              "history_weight": 0.0222015,
+              "item_weight": 0.2968313
+            },
+            {
+              "term": "category_tv",
+              "contribution": 0.005151694,
+              "history_weight": 0.0196296,
+              "item_weight": 0.2624452
+            },
+            {
+              "term": "fight",
+              "contribution": 0.003721365,
+              "history_weight": 0.0114378,
+              "item_weight": 0.3253571
+            },
+            {
+              "term": "subcategory_tv celebrity",
+              "contribution": 0.003375779,
+              "history_weight": 0.0108938,
+              "item_weight": 0.3098819
+            }
+          ]
+        }
+      }
+    },
+    "57964/N57560": {
+      "impression_id": "57964",
+      "clicked_id": "N57560",
+      "clicked_title": "Kate Middleton Shows Off Motherly Side as She Bonds with Families at Opening of Children's Hospice",
+      "user_id": "U956",
+      "timestamp": "2019-11-15T10:50:45",
+      "candidate_count": 281,
+      "history_recent_titles": [
+        "Prince Harry acknowledges tensions with William in ITV interview",
+        "Which Royal Wore It Best?",
+        "Cause determined in Jessi Combs' fatal speed record crash",
+        "The Queen just made history by officially ditching the use of real fur for the first time in her 67-year reign",
+        "Princess Charlotte Looks Identical to Her Cousin Lady Kitty Spencer as a Kid"
+      ],
+      "views": {
+        "category_only": {
+          "rank": 6,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyle",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only": {
+          "rank": 2,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyleroyals",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title": {
+          "rank": 11,
+          "score": 0.032250926,
+          "top_positive_contributions": [
+            {
+              "term": "kate",
+              "contribution": 0.012042926,
+              "history_weight": 0.0422037,
+              "item_weight": 0.2853522
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.006938887,
+              "history_weight": 0.0227865,
+              "item_weight": 0.3045176
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.006693351,
+              "history_weight": 0.0223797,
+              "item_weight": 0.2990813
+            },
+            {
+              "term": "opening",
+              "contribution": 0.006575762,
+              "history_weight": 0.025095,
+              "item_weight": 0.2620345
+            }
+          ]
+        },
+        "title_category": {
+          "rank": 9,
+          "score": 0.052032347,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.018192684,
+              "history_weight": 0.1077532,
+              "item_weight": 0.1688366
+            },
+            {
+              "term": "kate",
+              "contribution": 0.012686365,
+              "history_weight": 0.0410269,
+              "item_weight": 0.3092205
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.007458209,
+              "history_weight": 0.0226014,
+              "item_weight": 0.3299889
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.007194297,
+              "history_weight": 0.0221979,
+              "item_weight": 0.3240979
+            },
+            {
+              "term": "opening",
+              "contribution": 0.006500792,
+              "history_weight": 0.022894,
+              "item_weight": 0.2839523
+            }
+          ]
+        },
+        "title_subcategory": {
+          "rank": 9,
+          "score": 0.079842742,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.046688313,
+              "history_weight": 0.1787518,
+              "item_weight": 0.2611907
+            },
+            {
+              "term": "kate",
+              "contribution": 0.012285288,
+              "history_weight": 0.0405677,
+              "item_weight": 0.302834
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.007217388,
+              "history_weight": 0.0223329,
+              "item_weight": 0.3231736
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.006961997,
+              "history_weight": 0.0219342,
+              "item_weight": 0.3174042
+            },
+            {
+              "term": "opening",
+              "contribution": 0.006689757,
+              "history_weight": 0.0240563,
+              "item_weight": 0.2780878
+            }
+          ]
+        },
+        "full": {
+          "rank": 7,
+          "score": 0.125736139,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle subcategory_lifestyleroyals",
+              "contribution": 0.039761226,
+              "history_weight": 0.1593384,
+              "item_weight": 0.2495395
+            },
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.039761226,
+              "history_weight": 0.1593384,
+              "item_weight": 0.2495395
+            },
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.015934952,
+              "history_weight": 0.1008709,
+              "item_weight": 0.1579737
+            },
+            {
+              "term": "kate",
+              "contribution": 0.011443378,
+              "history_weight": 0.0395519,
+              "item_weight": 0.2893253
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.006712597,
+              "history_weight": 0.0217407,
+              "item_weight": 0.3087575
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.006475069,
+              "history_weight": 0.0213526,
+              "item_weight": 0.3032455
+            }
+          ]
+        },
+        "category_only_cap1000": {
+          "rank": 6,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyle",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap1000": {
+          "rank": 2,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyleroyals",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap1000": {
+          "rank": 11,
+          "score": 0.062624181,
+          "top_positive_contributions": [
+            {
+              "term": "kate",
+              "contribution": 0.04634613,
+              "history_weight": 0.0962768,
+              "item_weight": 0.4813843
+            },
+            {
+              "term": "opening",
+              "contribution": 0.016278052,
+              "history_weight": 0.0368242,
+              "item_weight": 0.4420477
+            }
+          ]
+        },
+        "title_category_cap1000": {
+          "rank": 12,
+          "score": 0.114659956,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.056398329,
+              "history_weight": 0.2218615,
+              "item_weight": 0.2542052
+            },
+            {
+              "term": "kate",
+              "contribution": 0.042967165,
+              "history_weight": 0.0922892,
+              "item_weight": 0.465571
+            },
+            {
+              "term": "opening",
+              "contribution": 0.015294462,
+              "history_weight": 0.0357743,
+              "item_weight": 0.4275266
+            }
+          ]
+        },
+        "title_subcategory_cap1000": {
+          "rank": 10,
+          "score": 0.165606912,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.150221091,
+              "history_weight": 0.3509135,
+              "item_weight": 0.4280858
+            },
+            {
+              "term": "opening",
+              "contribution": 0.015385821,
+              "history_weight": 0.0337571,
+              "item_weight": 0.4557798
+            }
+          ]
+        },
+        "full_cap1000": {
+          "rank": 9,
+          "score": 0.292138245,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle subcategory_lifestyleroyals",
+              "contribution": 0.115626992,
+              "history_weight": 0.302792,
+              "item_weight": 0.3818694
+            },
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.115626992,
+              "history_weight": 0.302792,
+              "item_weight": 0.3818694
+            },
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.04633938,
+              "history_weight": 0.1916858,
+              "item_weight": 0.2417466
+            },
+            {
+              "term": "opening",
+              "contribution": 0.014544881,
+              "history_weight": 0.0357743,
+              "item_weight": 0.4065735
+            }
+          ]
+        },
+        "category_only_cap5000": {
+          "rank": 6,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyle",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap5000": {
+          "rank": 2,
+          "score": 0.727272727,
+          "top_positive_contributions": [
+            {
+              "term": "lifestyleroyals",
+              "contribution": 0.727272727,
+              "history_weight": 0.7272727,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap5000": {
+          "rank": 11,
+          "score": 0.054094271,
+          "top_positive_contributions": [
+            {
+              "term": "kate",
+              "contribution": 0.021047865,
+              "history_weight": 0.053879,
+              "item_weight": 0.3906509
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.011267042,
+              "history_weight": 0.0270265,
+              "item_weight": 0.4168886
+            },
+            {
+              "term": "opening",
+              "contribution": 0.010911012,
+              "history_weight": 0.0304158,
+              "item_weight": 0.3587287
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.010868352,
+              "history_weight": 0.026544,
+              "item_weight": 0.4094462
+            }
+          ]
+        },
+        "title_category_cap5000": {
+          "rank": 8,
+          "score": 0.084331527,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.031301137,
+              "history_weight": 0.1500493,
+              "item_weight": 0.2086057
+            },
+            {
+              "term": "kate",
+              "contribution": 0.021167583,
+              "history_weight": 0.0554043,
+              "item_weight": 0.3820565
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.010893862,
+              "history_weight": 0.0267192,
+              "item_weight": 0.4077169
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.010508378,
+              "history_weight": 0.0262422,
+              "item_weight": 0.4004384
+            },
+            {
+              "term": "opening",
+              "contribution": 0.010460568,
+              "history_weight": 0.0298161,
+              "item_weight": 0.3508366
+            }
+          ]
+        },
+        "title_subcategory_cap5000": {
+          "rank": 8,
+          "score": 0.123379431,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.073166119,
+              "history_weight": 0.2291489,
+              "item_weight": 0.3192951
+            },
+            {
+              "term": "kate",
+              "contribution": 0.020088422,
+              "history_weight": 0.0542633,
+              "item_weight": 0.3702024
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.010381801,
+              "history_weight": 0.0262786,
+              "item_weight": 0.3950667
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.010014436,
+              "history_weight": 0.0258095,
+              "item_weight": 0.3880139
+            },
+            {
+              "term": "opening",
+              "contribution": 0.009728652,
+              "history_weight": 0.0286178,
+              "item_weight": 0.3399511
+            }
+          ]
+        },
+        "full_cap5000": {
+          "rank": 7,
+          "score": 0.199214487,
+          "top_positive_contributions": [
+            {
+              "term": "category_lifestyle subcategory_lifestyleroyals",
+              "contribution": 0.064336915,
+              "history_weight": 0.2154044,
+              "item_weight": 0.2986797
+            },
+            {
+              "term": "subcategory_lifestyleroyals",
+              "contribution": 0.064336915,
+              "history_weight": 0.2154044,
+              "item_weight": 0.2986797
+            },
+            {
+              "term": "category_lifestyle",
+              "contribution": 0.025784055,
+              "history_weight": 0.1363641,
+              "item_weight": 0.1890825
+            },
+            {
+              "term": "kate",
+              "contribution": 0.017957845,
+              "history_weight": 0.0518563,
+              "item_weight": 0.3463002
+            },
+            {
+              "term": "kate middleton",
+              "contribution": 0.009360273,
+              "history_weight": 0.0253282,
+              "item_weight": 0.3695591
+            },
+            {
+              "term": "middleton",
+              "contribution": 0.009029055,
+              "history_weight": 0.0248761,
+              "item_weight": 0.3629617
+            }
+          ]
+        }
+      }
+    },
+    "20779/N28682": {
+      "impression_id": "20779",
+      "clicked_id": "N28682",
+      "clicked_title": "Browns apologize to Mason Rudolph, call Myles Garrett's actions 'unacceptable'",
+      "user_id": "U33647",
+      "timestamp": "2019-11-15T10:57:59",
+      "candidate_count": 274,
+      "history_recent_titles": [
+        "Terrifying moment wild elephant CRUSHES passing car on mountain road in Thailand",
+        "Woman wins $35,000 for saving hundreds of animals by turning her local shelter into a no-kill zone",
+        "The 'Stranger Things' BLOOPER REEL Is a Must-Watch!",
+        "Ashley Graham Says She Has a Major Case of Pregnancy Brain But What Is That?",
+        "Meghan Markle Smudged Makeup on a Fan's Coat & He Reacted Perfectly"
+      ],
+      "views": {
+        "category_only": {
+          "rank": 186,
+          "score": 0.044776119,
+          "top_positive_contributions": [
+            {
+              "term": "sports",
+              "contribution": 0.044776119,
+              "history_weight": 0.0447761,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only": {
+          "rank": 135,
+          "score": 0.019900498,
+          "top_positive_contributions": [
+            {
+              "term": "football_nfl",
+              "contribution": 0.019900498,
+              "history_weight": 0.0199005,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title": {
+          "rank": 271,
+          "score": 0.0,
+          "top_positive_contributions": []
+        },
+        "title_category": {
+          "rank": 271,
+          "score": 0.000291471,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.000291471,
+              "history_weight": 0.0035327,
+              "item_weight": 0.0825074
+            }
+          ]
+        },
+        "title_subcategory": {
+          "rank": 258,
+          "score": 0.000265638,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000265638,
+              "history_weight": 0.0022514,
+              "item_weight": 0.1179901
+            }
+          ]
+        },
+        "full": {
+          "rank": 263,
+          "score": 0.00079437,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.000278444,
+              "history_weight": 0.0034218,
+              "item_weight": 0.0813743
+            },
+            {
+              "term": "category_sports subcategory_football_nfl",
+              "contribution": 0.000257963,
+              "history_weight": 0.0022088,
+              "item_weight": 0.1167887
+            },
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000257963,
+              "history_weight": 0.0022088,
+              "item_weight": 0.1167887
+            }
+          ]
+        },
+        "category_only_cap1000": {
+          "rank": 186,
+          "score": 0.044776119,
+          "top_positive_contributions": [
+            {
+              "term": "sports",
+              "contribution": 0.044776119,
+              "history_weight": 0.0447761,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap1000": {
+          "rank": 135,
+          "score": 0.019900498,
+          "top_positive_contributions": [
+            {
+              "term": "football_nfl",
+              "contribution": 0.019900498,
+              "history_weight": 0.0199005,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap1000": {
+          "rank": 271,
+          "score": 0.0,
+          "top_positive_contributions": []
+        },
+        "title_category_cap1000": {
+          "rank": 258,
+          "score": 0.003232913,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.003232913,
+              "history_weight": 0.0094837,
+              "item_weight": 0.3408927
+            }
+          ]
+        },
+        "title_subcategory_cap1000": {
+          "rank": 220,
+          "score": 0.003018409,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.003018409,
+              "history_weight": 0.0065383,
+              "item_weight": 0.4616478
+            }
+          ]
+        },
+        "full_cap1000": {
+          "rank": 217,
+          "score": 0.00719984,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports subcategory_football_nfl",
+              "contribution": 0.002407145,
+              "history_weight": 0.005983,
+              "item_weight": 0.4023337
+            },
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.002407145,
+              "history_weight": 0.005983,
+              "item_weight": 0.4023337
+            },
+            {
+              "term": "category_sports",
+              "contribution": 0.002385549,
+              "history_weight": 0.0085097,
+              "item_weight": 0.2803322
+            }
+          ]
+        },
+        "category_only_cap5000": {
+          "rank": 186,
+          "score": 0.044776119,
+          "top_positive_contributions": [
+            {
+              "term": "sports",
+              "contribution": 0.044776119,
+              "history_weight": 0.0447761,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "subcategory_only_cap5000": {
+          "rank": 135,
+          "score": 0.019900498,
+          "top_positive_contributions": [
+            {
+              "term": "football_nfl",
+              "contribution": 0.019900498,
+              "history_weight": 0.0199005,
+              "item_weight": 1.0
+            }
+          ]
+        },
+        "title_cap5000": {
+          "rank": 271,
+          "score": 0.0,
+          "top_positive_contributions": []
+        },
+        "title_category_cap5000": {
+          "rank": 272,
+          "score": 0.000678359,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports",
+              "contribution": 0.000678359,
+              "history_weight": 0.00705,
+              "item_weight": 0.0962217
+            }
+          ]
+        },
+        "title_subcategory_cap5000": {
+          "rank": 254,
+          "score": 0.000661576,
+          "top_positive_contributions": [
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000661576,
+              "history_weight": 0.0048141,
+              "item_weight": 0.1374251
+            }
+          ]
+        },
+        "full_cap5000": {
+          "rank": 260,
+          "score": 0.001802765,
+          "top_positive_contributions": [
+            {
+              "term": "category_sports subcategory_football_nfl",
+              "contribution": 0.000603757,
+              "history_weight": 0.0044546,
+              "item_weight": 0.135537
+            },
+            {
+              "term": "subcategory_football_nfl",
+              "contribution": 0.000603757,
+              "history_weight": 0.0044546,
+              "item_weight": 0.135537
+            },
+            {
+              "term": "category_sports",
+              "contribution": 0.000595251,
+              "history_weight": 0.0063031,
+              "item_weight": 0.0944375
+            }
+          ]
+        }
+      }
+    }
+  },
+  "r2_candidate": {
+    "test_index": 26047,
+    "impression_id": "3826",
+    "clicked_id": "N20477",
+    "clicked_title": "Bold predictions for Week 12 in college football",
+    "timestamp": "2019-11-15T14:18:16",
+    "history_recent_titles": [
+      "Halloween tales from the ER: Doctors share their spooky stories",
+      "Flight attendants reveal the wildest things they've seen at work",
+      "What to Cook This Weekend: November 1 3, 2019",
+      "Meet the 2 Americans who were chosen from a pool of 140,000 people to spend 10 days on a mini-sabbatical in Antarctica with Airbnb this winter",
+      "5 bold predictions for MLB's offseason"
+    ],
+    "positive_item_ranks": {
+      "category_only": 19,
+      "subcategory_only": 230,
+      "title": 2,
+      "title_category": 2,
+      "title_subcategory": 3,
+      "full": 4
+    },
+    "note": "R2 candidate selected post hoc by rank difference: exploratory example, not confirmatory causal test"
+  },
+  "processed_example": {
+    "item_id": "N34130",
+    "raw_title": "The Kardashians Face Backlash Over 'Insensitive' Family Food Fight in KUWTK Clip",
+    "fitted_nonzero_terms": [
+      {
+        "term": "celebrity",
+        "contribution": 0.006161582,
+        "history_weight": 0.0344281,
+        "item_weight": 0.1789697
+      },
+      {
+        "term": "category_tv subcategory_tv",
+        "contribution": 0.003773677,
+        "history_weight": 0.018307,
+        "item_weight": 0.2061326
+      },
+      {
+        "term": "subcategory_tv",
+        "contribution": 0.003770799,
+        "history_weight": 0.0183001,
+        "item_weight": 0.206054
+      },
+      {
+        "term": "category_tv",
+        "contribution": 0.002947754,
+        "history_weight": 0.0161801,
+        "item_weight": 0.1821839
+      },
+      {
+        "term": "fight",
+        "contribution": 0.001617445,
+        "history_weight": 0.0071614,
+        "item_weight": 0.225856
+      },
+      {
+        "term": "subcategory_tv celebrity",
+        "contribution": 0.001467241,
+        "history_weight": 0.0068208,
+        "item_weight": 0.2151134
+      }
+    ],
+    "interpretation": "terms are nonzero *score contributions* (candidate TF-IDF weight \u00d7 mean history TF-IDF weight)"
+  }
+}

@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this code or experimental evaluation, please cite the associated course report."
+title: "Controlled Editorial-View Ablations for MIND-small News Recommendation"
+type: software
+# Licensing of merged code requires verification; see docs/LICENSING.md
+# Authors omitted: add verified names and affiliations before public release.

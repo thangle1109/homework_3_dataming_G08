@@ -1,0 +1,17 @@
+comparison,metric,delta,ci_low,ci_high
+full_minus_subcategory_only,AUC,0.01126314,0.009063,0.01353854
+full_minus_subcategory_only,MRR,0.00234972,0.00014309,0.00478719
+full_minus_subcategory_only,nDCG@5,0.00277729,0.00014546,0.00545715
+full_minus_subcategory_only,nDCG@10,0.00355873,0.00130397,0.00585306
+full_minus_title,AUC,0.06021735,0.05747411,0.06305052
+full_minus_title,MRR,0.03134396,0.02891599,0.03390871
+full_minus_title,nDCG@5,0.03948684,0.03660611,0.04241495
+full_minus_title,nDCG@10,0.03888598,0.03630026,0.0416542
+full_minus_category_only,AUC,0.01730554,0.01483489,0.0199188
+full_minus_category_only,MRR,0.02607934,0.02323835,0.02887242
+full_minus_category_only,nDCG@5,0.03121586,0.02791185,0.03435018
+full_minus_category_only,nDCG@10,0.02845799,0.0257219,0.03130617
+subcategory_only_minus_category_only,AUC,0.0060424,0.00328461,0.00875833
+subcategory_only_minus_category_only,MRR,0.02372962,0.0213119,0.02611419
+subcategory_only_minus_category_only,nDCG@5,0.02843857,0.02552239,0.03120289
+subcategory_only_minus_category_only,nDCG@10,0.02489926,0.02215656,0.02726267

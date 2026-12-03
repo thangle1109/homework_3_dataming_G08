@@ -1,0 +1,39 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Pennington et~al.(2014)Pennington, Socher, and
+  Manning}]{pennington2014glove}
+Jeffrey Pennington, Richard Socher, and Christopher~D. Manning. 2014.
+\newblock Glove: Global vectors for word representation.
+\newblock In \emph{Proceedings of EMNLP}, pages 1532--1543.
+
+\bibitem[{Wang et~al.(2018)Wang, Zhang, Xie, and Guo}]{wang2018dkn}
+Hongwei Wang, Fuzheng Zhang, Xing Xie, and Minyi Guo. 2018.
+\newblock Dkn: Deep knowledge-aware network for news recommendation.
+\newblock In \emph{Proceedings of The Web Conference 2018}, pages 1835--1844.
+
+\bibitem[{Wu et~al.(2019{\natexlab{a}})Wu, Wu, An, Huang, Huang, and
+  Xie}]{wu2019naml}
+Chuhan Wu, Fangzhao Wu, Mingxiao An, Jianqiang Huang, Yongfeng Huang, and Xing
+  Xie. 2019{\natexlab{a}}.
+\newblock Neural news recommendation with attentive multi-view learning.
+\newblock In \emph{Proceedings of the 28th International Joint Conference on
+  Artificial Intelligence}, pages 3863--3869.
+
+\bibitem[{Wu et~al.(2019{\natexlab{b}})Wu, Wu, Ge, Qi, Huang, and
+  Xie}]{wu2019nrms}
+Chuhan Wu, Fangzhao Wu, Suyu Ge, Tao Qi, Yongfeng Huang, and Xing Xie.
+  2019{\natexlab{b}}.
+\newblock Neural news recommendation with multi-head self-attention.
+\newblock In \emph{Proceedings of EMNLP-IJCNLP}, pages 6389--6394. Association
+  for Computational Linguistics.
+
+\bibitem[{Wu et~al.(2020)Wu, Qiao, Chen, Wu, Qi, Lian, Liu, Xie, Gao, Wu, and
+  Zhou}]{wu2020mind}
+Fangzhao Wu, Ying Qiao, Jiun-Hung Chen, Chuhan Wu, Tao Qi, Jianxun Lian,
+  Danyang Liu, Xing Xie, Jianfeng Gao, Winnie Wu, and Ming Zhou. 2020.
+\newblock Mind: A large-scale dataset for news recommendation.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics}, pages 3597--3606.
+
+\end{thebibliography}

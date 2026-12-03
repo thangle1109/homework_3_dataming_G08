@@ -1,0 +1,526 @@
+{
+  "protocol": {
+    "fitted_on": "train news only",
+    "validation": "earlier dev half",
+    "heldout": "later dev half (previously examined; exploratory)",
+    "seed": 42,
+    "user_bootstrap": 500,
+    "max_features": 50000,
+    "debug": false
+  },
+  "statistics": {
+    "train_unique_users": 50000,
+    "dev_unique_users": 50000,
+    "train_unique_articles": 51282,
+    "combined_unique_articles": 65238,
+    "train_impressions": 156965,
+    "dev_impressions": 73152,
+    "train_labeled_candidate_exposures": 5843444,
+    "train_positive_candidate_exposures": 236344,
+    "train_history_click_occurrences": 5107639,
+    "observed_train_positive_rate": 0.040446010948338,
+    "user_article_matrix_density_proxy": 9.217425217425217e-05,
+    "density_warning": "Proxy is positive exposures per user*article cells, not unique user-item interaction density; repeat clicks possible."
+  },
+  "subgroup_ci": {
+    "history_0": {
+      "n_impressions": 1134,
+      "full_minus_subcategory_only": {
+        "users": 838,
+        "paired_impressions": 1134,
+        "metrics": {
+          "AUC": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "MRR": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "full_minus_title": {
+        "users": 838,
+        "paired_impressions": 1134,
+        "metrics": {
+          "AUC": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "MRR": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.0,
+            "95CI": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "history_1_5": {
+      "n_impressions": 5372,
+      "full_minus_subcategory_only": {
+        "users": 4708,
+        "paired_impressions": 5372,
+        "metrics": {
+          "AUC": {
+            "delta": 0.0122734,
+            "95CI": [
+              0.00656117,
+              0.01821619
+            ]
+          },
+          "MRR": {
+            "delta": 0.00330736,
+            "95CI": [
+              -0.00284567,
+              0.00973841
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.00633091,
+            "95CI": [
+              -0.00025521,
+              0.01344826
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.00507162,
+            "95CI": [
+              -0.00061148,
+              0.01077751
+            ]
+          }
+        }
+      },
+      "full_minus_title": {
+        "users": 4708,
+        "paired_impressions": 5372,
+        "metrics": {
+          "AUC": {
+            "delta": 0.04532643,
+            "95CI": [
+              0.03881641,
+              0.05271799
+            ]
+          },
+          "MRR": {
+            "delta": 0.02926578,
+            "95CI": [
+              0.02283576,
+              0.03566622
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.03827355,
+            "95CI": [
+              0.03120211,
+              0.04542715
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.03475214,
+            "95CI": [
+              0.0284678,
+              0.04143473
+            ]
+          }
+        }
+      }
+    },
+    "history_6_20": {
+      "n_impressions": 12650,
+      "full_minus_subcategory_only": {
+        "users": 10762,
+        "paired_impressions": 12650,
+        "metrics": {
+          "AUC": {
+            "delta": 0.01416105,
+            "95CI": [
+              0.01026082,
+              0.01843926
+            ]
+          },
+          "MRR": {
+            "delta": -5.369e-05,
+            "95CI": [
+              -0.00418016,
+              0.00433192
+            ]
+          },
+          "nDCG@5": {
+            "delta": -0.00115207,
+            "95CI": [
+              -0.00544129,
+              0.00359723
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.00127835,
+            "95CI": [
+              -0.00283178,
+              0.00548676
+            ]
+          }
+        }
+      },
+      "full_minus_title": {
+        "users": 10762,
+        "paired_impressions": 12650,
+        "metrics": {
+          "AUC": {
+            "delta": 0.06821615,
+            "95CI": [
+              0.06320596,
+              0.07262629
+            ]
+          },
+          "MRR": {
+            "delta": 0.03468257,
+            "95CI": [
+              0.03079113,
+              0.03888641
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.04513587,
+            "95CI": [
+              0.04050519,
+              0.04965441
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.04211974,
+            "95CI": [
+              0.0383814,
+              0.04646832
+            ]
+          }
+        }
+      }
+    },
+    "history_21plus": {
+      "n_impressions": 17420,
+      "full_minus_subcategory_only": {
+        "users": 12137,
+        "paired_impressions": 17420,
+        "metrics": {
+          "AUC": {
+            "delta": 0.0095804,
+            "95CI": [
+              0.00612069,
+              0.01296318
+            ]
+          },
+          "MRR": {
+            "delta": 0.00395266,
+            "95CI": [
+              0.0004733,
+              0.00802923
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.00471563,
+            "95CI": [
+              0.0008364,
+              0.00936274
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.0049798,
+            "95CI": [
+              0.00140619,
+              0.00865234
+            ]
+          }
+        }
+      },
+      "full_minus_title": {
+        "users": 12137,
+        "paired_impressions": 17420,
+        "metrics": {
+          "AUC": {
+            "delta": 0.06292088,
+            "95CI": [
+              0.05845434,
+              0.06689907
+            ]
+          },
+          "MRR": {
+            "delta": 0.03160083,
+            "95CI": [
+              0.02808056,
+              0.03554012
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.03832931,
+            "95CI": [
+              0.03406246,
+              0.04290724
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.04034387,
+            "95CI": [
+              0.03674916,
+              0.04414393
+            ]
+          }
+        }
+      }
+    },
+    "rare_clicked_subcategory": {
+      "n_impressions": 562,
+      "full_minus_subcategory_only": {
+        "users": 559,
+        "paired_impressions": 562,
+        "metrics": {
+          "AUC": {
+            "delta": 0.07458331,
+            "95CI": [
+              0.05588475,
+              0.09190155
+            ]
+          },
+          "MRR": {
+            "delta": 0.04637606,
+            "95CI": [
+              0.03349106,
+              0.05995123
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.06126417,
+            "95CI": [
+              0.04440594,
+              0.07868595
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.05785243,
+            "95CI": [
+              0.04139651,
+              0.07316326
+            ]
+          }
+        }
+      },
+      "full_minus_title": {
+        "users": 559,
+        "paired_impressions": 562,
+        "metrics": {
+          "AUC": {
+            "delta": -0.03640875,
+            "95CI": [
+              -0.05573396,
+              -0.01777215
+            ]
+          },
+          "MRR": {
+            "delta": -0.01035234,
+            "95CI": [
+              -0.02460019,
+              0.00325617
+            ]
+          },
+          "nDCG@5": {
+            "delta": -0.01384753,
+            "95CI": [
+              -0.03286848,
+              0.00418109
+            ]
+          },
+          "nDCG@10": {
+            "delta": -0.0186457,
+            "95CI": [
+              -0.03523332,
+              -0.00342057
+            ]
+          }
+        }
+      }
+    },
+    "frequent_clicked_subcategory": {
+      "n_impressions": 36014,
+      "full_minus_subcategory_only": {
+        "users": 28084,
+        "paired_impressions": 36014,
+        "metrics": {
+          "AUC": {
+            "delta": 0.01027503,
+            "95CI": [
+              0.00787371,
+              0.01263148
+            ]
+          },
+          "MRR": {
+            "delta": 0.00166268,
+            "95CI": [
+              -0.00092129,
+              0.00404018
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.0018646,
+            "95CI": [
+              -0.0009484,
+              0.00480779
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.00271147,
+            "95CI": [
+              0.00038193,
+              0.00510458
+            ]
+          }
+        }
+      },
+      "full_minus_title": {
+        "users": 28084,
+        "paired_impressions": 36014,
+        "metrics": {
+          "AUC": {
+            "delta": 0.0617252,
+            "95CI": [
+              0.05915657,
+              0.06431265
+            ]
+          },
+          "MRR": {
+            "delta": 0.03199463,
+            "95CI": [
+              0.02951176,
+              0.03443399
+            ]
+          },
+          "nDCG@5": {
+            "delta": 0.04031913,
+            "95CI": [
+              0.03746115,
+              0.04309393
+            ]
+          },
+          "nDCG@10": {
+            "delta": 0.03978376,
+            "95CI": [
+              0.03734522,
+              0.04217296
+            ]
+          }
+        }
+      }
+    }
+  },
+  "recency_baseline": {
+    "candidates": [
+      {
+        "half_life_clicks": 3.0,
+        "validation": {
+          "AUC": 0.6040056028294293,
+          "MRR": 0.2925248343481717,
+          "nDCG@5": 0.3140889999488397,
+          "nDCG@10": 0.37678413661846233
+        }
+      },
+      {
+        "half_life_clicks": 10.0,
+        "validation": {
+          "AUC": 0.6119883405038539,
+          "MRR": 0.3008857864619463,
+          "nDCG@5": 0.32463641578495056,
+          "nDCG@10": 0.38672664657993655
+        }
+      },
+      {
+        "half_life_clicks": 30.0,
+        "validation": {
+          "AUC": 0.6149355237006975,
+          "MRR": 0.30406289197571346,
+          "nDCG@5": 0.3286397242428948,
+          "nDCG@10": 0.39019740964381405
+        }
+      }
+    ],
+    "selected_half_life_clicks": 30.0,
+    "heldout_metrics": {
+      "AUC": 0.6133946899938405,
+      "MRR": 0.2863129645655579,
+      "nDCG@5": 0.3087714076346858,
+      "nDCG@10": 0.3693997254296659
+    },
+    "paired_vs_mean_full": {
+      "users": 28445,
+      "paired_impressions": 36576,
+      "metrics": {
+        "AUC": {
+          "delta": -0.00087765,
+          "95CI": [
+            -0.00147971,
+            -0.00025013
+          ]
+        },
+        "MRR": {
+          "delta": -0.0005551,
+          "95CI": [
+            -0.00134048,
+            0.00017011
+          ]
+        },
+        "nDCG@5": {
+          "delta": -0.00085057,
+          "95CI": [
+            -0.00181926,
+            4.731e-05
+          ]
+        },
+        "nDCG@10": {
+          "delta": -0.00060941,
+          "95CI": [
+            -0.00137394,
+            0.00011303
+          ]
+        }
+      }
+    },
+    "selection_warning": "Chosen on validation, but heldout had been analyzed in earlier reports. Treat as exploratory; a fresh future holdout is needed for confirmatory analysis."
+  }
+}

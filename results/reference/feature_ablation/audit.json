@@ -1,0 +1,29 @@
+{
+  "train_impressions": 156965,
+  "dev_impressions": 73152,
+  "validation_impressions": 36576,
+  "test_impressions": 36576,
+  "train_time_range": [
+    "2019-11-09 00:00:19",
+    "2019-11-14 23:59:13"
+  ],
+  "validation_time_range": [
+    "2019-11-15 00:00:01",
+    "2019-11-15 09:47:21"
+  ],
+  "test_time_range": [
+    "2019-11-15 09:47:22",
+    "2019-11-15 23:58:03"
+  ],
+  "train_dev_impression_id_overlap": 73152,
+  "validation_test_impression_id_overlap": 0,
+  "train_dev_user_overlap": 5943,
+  "train_dev_news_id_overlap": 28460,
+  "train_most_recent_before_dev_first": true,
+  "validation_last_before_test_first": true,
+  "warnings": [
+    "User/article overlap is expected in recommendation and not itself leakage",
+    "This audit does not establish absence of content or future-time leakage",
+    "Original official dev is divided internally into validation and test; not official hidden test"
+  ]
+}

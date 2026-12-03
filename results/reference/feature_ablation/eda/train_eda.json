@@ -1,0 +1,159 @@
+{
+  "provenance": "MIND-small train only",
+  "train_news": 51282,
+  "train_impressions": 156965,
+  "categories": [
+    {
+      "group": "news",
+      "clicks": 69408,
+      "candidates": 1591038,
+      "CTR": 0.043624350895453155
+    },
+    {
+      "group": "lifestyle",
+      "clicks": 26584,
+      "candidates": 655440,
+      "CTR": 0.040559013792261685
+    },
+    {
+      "group": "sports",
+      "clicks": 28181,
+      "candidates": 592226,
+      "CTR": 0.04758487469310702
+    },
+    {
+      "group": "finance",
+      "clicks": 20597,
+      "candidates": 564671,
+      "CTR": 0.03647610732621296
+    },
+    {
+      "group": "foodanddrink",
+      "clicks": 10883,
+      "candidates": 369382,
+      "CTR": 0.029462724225869156
+    },
+    {
+      "group": "entertainment",
+      "clicks": 10530,
+      "candidates": 349930,
+      "CTR": 0.030091732632240735
+    },
+    {
+      "group": "travel",
+      "clicks": 8304,
+      "candidates": 315101,
+      "CTR": 0.026353454923976758
+    },
+    {
+      "group": "health",
+      "clicks": 10863,
+      "candidates": 304088,
+      "CTR": 0.03572321170187577
+    },
+    {
+      "group": "autos",
+      "clicks": 7428,
+      "candidates": 271426,
+      "CTR": 0.02736657505176365
+    },
+    {
+      "group": "music",
+      "clicks": 15988,
+      "candidates": 269008,
+      "CTR": 0.059433176708499375
+    },
+    {
+      "group": "tv",
+      "clicks": 14544,
+      "candidates": 246462,
+      "CTR": 0.05901112544733062
+    },
+    {
+      "group": "movies",
+      "clicks": 4186,
+      "candidates": 132091,
+      "CTR": 0.03169027412919881
+    },
+    {
+      "group": "video",
+      "clicks": 4262,
+      "candidates": 93744,
+      "CTR": 0.045464243044888206
+    },
+    {
+      "group": "weather",
+      "clicks": 4582,
+      "candidates": 88646,
+      "CTR": 0.051688739480630824
+    },
+    {
+      "group": "kids",
+      "clicks": 3,
+      "candidates": 162,
+      "CTR": 0.018518518518518517
+    },
+    {
+      "group": "northamerica",
+      "clicks": 1,
+      "candidates": 29,
+      "CTR": 0.034482758620689655
+    }
+  ],
+  "history_bins": [
+    {
+      "group": "0",
+      "clicks": 4814,
+      "candidates": 120442,
+      "CTR": 0.03996944587436276
+    },
+    {
+      "group": "1-5",
+      "clicks": 30160,
+      "candidates": 756357,
+      "CTR": 0.039875349867853405
+    },
+    {
+      "group": "6-20",
+      "clicks": 75537,
+      "candidates": 1965413,
+      "CTR": 0.03843314356829837
+    },
+    {
+      "group": "21+",
+      "clicks": 125833,
+      "candidates": 3001232,
+      "CTR": 0.041927115264664645
+    }
+  ],
+  "topic_match": [
+    {
+      "group": "no_topic_match",
+      "clicks": 50972,
+      "candidates": 1764900,
+      "CTR": 0.02888095642812624
+    },
+    {
+      "group": "topic_match",
+      "clicks": 185372,
+      "candidates": 4078544,
+      "CTR": 0.045450533327579645
+    }
+  ],
+  "impressions_by_history_bin": {
+    "6-20": 55471,
+    "21+": 74548,
+    "1-5": 23708,
+    "0": 3238
+  },
+  "category_label_chi_square": {
+    "chi2": 11819.87493363175,
+    "df": 15,
+    "p_value": 0.0,
+    "note": "Observational CTR, confounded by impression exposure and candidate sampling"
+  },
+  "history_length_vs_clicked_candidate_count_spearman": {
+    "rho": 0.1790230021447764,
+    "p_value": 0.0
+  }
+}
