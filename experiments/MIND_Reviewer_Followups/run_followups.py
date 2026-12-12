@@ -125,6 +125,16 @@ def popularity_counts(rows):
 def popularity_scores(row,counts):
     return np.asarray([counts[n] for n,_ in row['candidates']],dtype=float)
 
+def sparse_scores(row,candidate_X,lookup,history_X=None):
+    """Candidate/history matrices may differ for frozen-vocabulary field masking."""
+    history_X=candidate_X if history_X is None else history_X
+    hx=[lookup[n] for n in row['history'] if n in lookup]
+    profile=sparse.csr_matrix(history_X[hx].mean(axis=0)) if hx else sparse.csr_matrix((1,history_X.shape[1]))
+    loc=[lookup.get(n,-1) for n,_ in row['candidates']]
+    scores=np.zeros(len(loc)); valid=[j for j,q in enumerate(loc) if q>=0]
+    if valid and hx:scores[valid]=(candidate_X[[loc[j] for j in valid]]@profile.T).toarray().ravel()
+    return scores
+
 def evaluate_ranker(rows,score_fn):
     arr=np.empty((len(rows),len(METRICS)))
     for i,row in enumerate(rows):
@@ -204,6 +214,7 @@ def main():
     p.add_argument('--test-behaviors',type=Path,help='Explicit future/held-back TSV; never automatically establishes freshness')
     p.add_argument('--evaluation-news',action='append',type=Path,default=[],help='Additional evaluation news TSV (repeatable); never used to fit')
     p.add_argument('--zero-history-fallback',action='store_true',help='Additional per-view train-only MostPop fallback variants')
+    p.add_argument('--metadata-sensitivity',action='store_true',help='Mask candidate/history taxonomy fields under the frozen Full vocabulary')
     p.add_argument('--bootstrap-stability',type=int,default=0,help='Opt-in larger resample count, e.g. 2000, for Monte Carlo interval sensitivity')
     p.add_argument('--pairwise-scope',choices=['primary','all'],default='primary',help='Primary = six base views, MostPop, and optional BPR; all also compares extra variants/caps')
     p.add_argument('--bpr',action='store_true',help='Fit optional train-only BPR-MF baseline')
@@ -217,6 +228,7 @@ def main():
     if a.bootstrap<1:p.error('--bootstrap must be positive')
     if a.bootstrap_stability and a.bootstrap_stability<=a.bootstrap:p.error('--bootstrap-stability must exceed --bootstrap')
     if bool(a.validation_behaviors)!=bool(a.test_behaviors):p.error('Supply both --validation-behaviors and --test-behaviors')
+    if a.metadata_sensitivity and 'full' not in a.views:p.error('--metadata-sensitivity requires full in --views')
     train_dir=root/'MINDsmall_train';dev_dir=root/'MINDsmall_dev'
     required=[train_dir/'news.tsv',train_dir/'behaviors.tsv']
     if a.validation_behaviors:required.extend([a.validation_behaviors,a.test_behaviors])
@@ -393,6 +405,25 @@ def main():
             output['costs'][kind]['inference_only_ms_per_impression_repeated']=[round(float(t),5) for t in timings]
             output['costs'][kind]['inference_only_ms_per_impression_median']=round(float(np.median(timings)),5)
             output['costs'][kind]['inference_timing_sample_impressions']=len(sample)
+            if kind=='full' and a.metadata_sensitivity:
+                # No fit: re-vectorize title text using Full's vocabulary/IDF and normalizer.
+                # This removes taxonomy tokens and boundary bigrams rather than training a title model.
+                title_X=vect.transform([view_text(all_news[nid],'title') for nid in ids]).tocsr()
+                variants=[('full_no_candidate_metadata',title_X,X),('full_no_history_metadata',X,title_X),
+                          ('full_no_metadata',title_X,title_X)]
+                for name,candidate_X,history_X in variants:
+                    split_arrays={}
+                    for split,rows in [('validation',val),('test',test)]:
+                        split_arrays[split]=evaluate_ranker(rows,
+                            lambda row:sparse_scores(row,candidate_X,lookup,history_X))
+                    register_model(name,split_arrays,{'fit':'identical frozen train-fitted Full vocabulary and IDF; no refit',
+                        'candidate_metadata_masked':name!='full_no_history_metadata',
+                        'history_metadata_masked':name!='full_no_candidate_metadata',
+                        'masking':'category/subcategory fields omitted before transform; title vectors re-normalized by frozen vectorizer',
+                        'scope':'availability sensitivity, not evidence that titles or metadata were available at impression time'})
+                output['metadata_sensitivity']={'status':'completed','frozen_reference':'full',
+                    'metadata_fields':['category','subcategory'],'variants':[v[0] for v in variants],
+                    'availability':'unverifiable from standard MIND TSV; sensitivity does not resolve temporal provenance'}
             X=None;vect=None
     print('Calculating user-cluster paired confidence intervals',flush=True)
     primary_names=['MostPop','BPR']+VIEWS
@@ -414,6 +445,10 @@ def main():
                 base=name[:-len('_mostpop_fallback')]
                 output['diagnostics']['zero_history_fallback']['comparisons'][name+'_minus_'+base]=cluster_ci(
                     test_metric[name][zero],test_metric[base][zero],users[zero],a.bootstrap,a.seed)
+    output.setdefault('metadata_sensitivity',{'status':'not_requested','availability':'unverifiable from standard MIND TSV'})
+    if a.metadata_sensitivity:
+        output['metadata_sensitivity']['comparisons']={f'{name}_minus_full':cluster_ci(test_metric[name],test_metric['full'],users,a.bootstrap,a.seed)
+            for name in output['metadata_sensitivity']['variants']}
     output['cases']={f'{a0}/{b0}':case for (a0,b0),case in actual_cases.items() if case}
     # R2 data-grounded extra case: largest rank help/hurt difference FULL vs subcategory.
     if 'full' in models and 'subcategory_only' in models:

@@ -3,8 +3,9 @@ import csv
 import tempfile
 from pathlib import Path
 import numpy as np
+from scipy import sparse
 from sklearn.metrics import roc_auc_score
-from run_followups import (metrics,cluster_ci,view_text,load_behaviors,popularity_counts,uncertainty_summary)
+from run_followups import (metrics,cluster_ci,view_text,load_behaviors,popularity_counts,uncertainty_summary,sparse_scores)
 
 class Tests(unittest.TestCase):
     def test_auc_ties(self):
@@ -40,6 +41,17 @@ class Tests(unittest.TestCase):
             train=load_behaviors(path,require_mixed_labels=False)
             self.assertEqual(len(train),3)
             self.assertEqual(popularity_counts(train),{'N1':2,'N2':1,'N3':1})
+
+    def test_candidate_and_history_metadata_can_be_masked_independently(self):
+        row={'history':['H'],'candidates':[('A',1),('B',0)]}
+        lookup={'H':0,'A':1,'B':2}
+        full=sparse.csr_matrix([[1.,1.],[1.,0.],[0.,1.]])
+        title=sparse.csr_matrix([[1.,0.],[1.,0.],[0.,0.]])
+        np.testing.assert_equal(sparse_scores(row,full,lookup),[1.,1.])
+        np.testing.assert_equal(sparse_scores(row,full,lookup,title),[1.,0.])
+        np.testing.assert_equal(sparse_scores(row,title,lookup,full),[1.,0.])
+        empty={**row,'history':[]}
+        np.testing.assert_equal(sparse_scores(empty,full,lookup),[0.,0.])
 
     def test_shared_bootstrap_outputs_all_pairs_and_larger_resample_diagnostic(self):
         a=np.asarray([[.8]*4,[.6]*4,[.9]*4])
