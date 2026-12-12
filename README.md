@@ -113,6 +113,8 @@ The first command creates `followups_results.json`, `pairwise_ci.csv`, `costs.cs
 
 For explicit chronological files, supply both `--validation-behaviors PATH` and `--test-behaviors PATH`, plus repeatable `--evaluation-news PATH` for any articles absent from training. Explicit files require strict train < validation < test boundaries; training metadata takes precedence over later versions, and unresolved candidates fail. Input/runtime metadata is exported for auditing. These checks do not establish that an assessment set was previously uninspected or that article fields existed at impression time. Mark synthetic inputs with `--synthetic`; fixture/debug outputs are not research results.
 
+The evaluator now computes train-only MostPop in the same run as every sparse view. It exports per-model intervals in `metric_ci.csv` and paired intervals in `pairwise_ci.csv`, using shared user-cluster resamples. `--pairwise-scope primary` compares base views and MostPop; `all` includes capped variants. Use `--bootstrap-stability 2000` with `--bootstrap 500` for a nested endpoint sensitivity check. The JSON includes `metric_cis`, `comparisons`, `bootstrap_stability` and `model_definitions`. These conditional intervals do not measure training-seed variance, adjust for multiple comparisons, or establish convergence.
+
 Check the archived outputs without rerunning MIND-small:
 
 ```bash
