@@ -9,6 +9,8 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 import numpy as np
+import scipy
+import sklearn
 from scipy import sparse
 from scipy.stats import rankdata
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -31,7 +33,7 @@ def parse_date(s):
         except ValueError:pass
     raise ValueError('Unknown MIND date '+s)
 
-def load_behaviors(path):
+def load_behaviors(path,require_mixed_labels=True):
     out=[]; seen=set()
     with open(path,encoding='utf-8') as f:
         for row in csv.reader(f,delimiter='\t'):
@@ -44,7 +46,7 @@ def load_behaviors(path):
                 if '-' not in item:continue
                 nid,lab=item.rsplit('-',1)
                 if lab in ('0','1'):pairs.append((nid,int(lab)))
-            if len(pairs)<2 or not 0<sum(y for _,y in pairs)<len(pairs):continue
+            if require_mixed_labels and (len(pairs)<2 or not 0<sum(y for _,y in pairs)<len(pairs)):continue
             out.append({'id':iid,'user':user,'time':parse_date(ts),'history':hist.split(),'candidates':pairs})
     return out
 
@@ -120,20 +122,48 @@ def main():
     p.add_argument('--feature-budgets',nargs='*',type=int,default=[],help='Optional capped-vocabulary matched-budget repeats')
     p.add_argument('--debug-limit',type=int,default=0,help='For smoke tests ONLY; NOT reportable')
     p.add_argument('--views',nargs='+',choices=VIEWS,default=VIEWS)
+    p.add_argument('--validation-behaviors',type=Path,help='Explicit validation TSV; requires --test-behaviors')
+    p.add_argument('--test-behaviors',type=Path,help='Explicit future/held-back TSV; never automatically establishes freshness')
+    p.add_argument('--evaluation-news',action='append',type=Path,default=[],help='Additional evaluation news TSV (repeatable); never used to fit')
+    p.add_argument('--synthetic',action='store_true',help='Mark explicitly synthetic inputs; their numbers are never research evidence')
     a=p.parse_args();root=a.data_root.expanduser().resolve();out=a.out_dir.resolve();out.mkdir(parents=True,exist_ok=True)
+    if bool(a.validation_behaviors)!=bool(a.test_behaviors):p.error('Supply both --validation-behaviors and --test-behaviors')
     train_dir=root/'MINDsmall_train';dev_dir=root/'MINDsmall_dev'
-    for d in [train_dir,dev_dir]:
-        for f in ['news.tsv','behaviors.tsv']:
-            if not (d/f).is_file():p.error(f'Missing {d/f}')
+    required=[train_dir/'news.tsv',train_dir/'behaviors.tsv']
+    if a.validation_behaviors:required.extend([a.validation_behaviors,a.test_behaviors])
+    else:required.extend([dev_dir/'news.tsv',dev_dir/'behaviors.tsv'])
+    for fp in required+a.evaluation_news:
+        if not fp.is_file():p.error(f'Missing {fp}')
     t0=time.perf_counter()
-    train_news=load_news(train_dir/'news.tsv');all_news={**train_news,**load_news(dev_dir/'news.tsv')}
-    train_behavior=load_behaviors(train_dir/'behaviors.tsv')
-    dev=load_behaviors(dev_dir/'behaviors.tsv');dev.sort(key=lambda r:(r['time'],r['id']))
-    if a.debug_limit:dev=dev[:a.debug_limit]
-    cut=len(dev)//2
-    if cut<1:raise RuntimeError('Not enough dev samples')
-    test=dev[cut:];val=dev[:cut]
-    if max(r['time'] for r in val)>min(r['time'] for r in test):raise RuntimeError('Time split incorrect')
+    train_news=load_news(train_dir/'news.tsv');all_news=dict(train_news);news_merge_audit=[]
+    # Train-first avoids silently using later versions of training article fields.
+    eval_news_files=([dev_dir/'news.tsv'] if not a.validation_behaviors else [])+a.evaluation_news
+    for fp in eval_news_files:
+        added=0;conflicts=0
+        for nid,doc in load_news(fp).items():
+            if nid in all_news:
+                conflicts+=int(doc!=all_news[nid])
+            else:all_news[nid]=doc;added+=1
+        news_merge_audit.append({'path':str(fp.resolve()),'added_items':added,'conflicting_existing_items':conflicts})
+    train_behavior=load_behaviors(train_dir/'behaviors.tsv',require_mixed_labels=False)
+    if not train_behavior:raise ValueError('No valid training behavior rows')
+    if a.validation_behaviors:
+        val=sorted(load_behaviors(a.validation_behaviors),key=lambda r:(r['time'],r['id']))
+        test=sorted(load_behaviors(a.test_behaviors),key=lambda r:(r['time'],r['id']))
+        if a.debug_limit:val=val[:a.debug_limit];test=test[:a.debug_limit]
+        if not val or not test:raise ValueError('Explicit validation and test must each have eligible impressions')
+        if max(r['time'] for r in train_behavior)>=min(r['time'] for r in val):raise ValueError('Explicit validation must be strictly after train')
+        if max(r['time'] for r in val)>=min(r['time'] for r in test):raise ValueError('Explicit test must be strictly after validation')
+        dev=val+test
+    else:
+        dev=load_behaviors(dev_dir/'behaviors.tsv');dev.sort(key=lambda r:(r['time'],r['id']))
+        if a.debug_limit:dev=dev[:a.debug_limit]
+        cut=len(dev)//2
+        if cut<1:raise RuntimeError('Not enough dev samples')
+        test=dev[cut:];val=dev[:cut]
+        if max(r['time'] for r in val)>min(r['time'] for r in test):raise RuntimeError('Time split incorrect')
+    missing_candidates={nid for row in dev for nid,_ in row['candidates'] if nid not in all_news}
+    if missing_candidates:raise ValueError(f'{len(missing_candidates)} candidate news IDs unresolved; supply complete --evaluation-news')
     ids=sorted(all_news);lookup={nid:i for i,nid in enumerate(ids)}
     users=np.array([r['user'] for r in test])
     history_len=np.array([len(r['history']) for r in test])
@@ -151,14 +181,23 @@ def main():
     actual_cases={key:{} for key in CASE_KEYS}
     # Fixed case IDs are from earlier user run. In addition select R2 by pairwise subcategory/full ranks.
     output={'protocol':{'data':'MIND-small native TSV','train_fit':'official train only',
-        'validation':'chronologically earlier half of official dev','test':'chronologically later half of official dev',
-        'debug_not_for_paper':bool(a.debug_limit),'bootstrap_cluster':'user','bootstrap':a.bootstrap,
+        'validation':'explicit chronological validation file' if a.validation_behaviors else 'chronologically earlier half of official dev',
+        'test':'explicit chronological test file; freshness not independently established' if a.test_behaviors else 'chronologically later half of official dev',
+        'scope':'exploratory; no automatic claim of untouched or single-blind evaluation',
+        'debug_not_for_paper':bool(a.debug_limit),'synthetic_not_for_paper':bool(a.synthetic or 'fixtures' in root.parts),
+        'bootstrap_cluster':'user','bootstrap':a.bootstrap,
+        'training_behavior_filter':'all deduplicated valid training rows retained, including single-class/empty candidate sets; histories retained',
+        'evaluation_behavior_filter':'deduplicated impressions with at least one positive and one negative candidate',
         'seed':a.seed,'ngram_range':[1,2],'max_features':a.max_features,
         'score':'mean-pooled TF-IDF history dot candidate'},
         'counts':{'train_news':len(train_news),'all_news':len(all_news),'train_impressions':len(train_behavior),
         'validation_impressions':len(val),'test_impressions':len(test)},'metrics':{},'costs':{},'slices':{},'comparisons':{},'cases':{},
+        'runtime_environment':{'python':platform.python_version(),'platform':platform.platform(),
+            'numpy':np.__version__,'scipy':scipy.__version__,'scikit_learn':sklearn.__version__},
         'availability_audit':{'status':'NOT verifiable from standard MIND news.tsv: publication and metadata creation timestamps absent',
         'impression_timestamps_present':True,'url_field_present':True,
+        'news_precedence':'train first, then first evaluation source containing an unseen ID; conflicting later versions ignored',
+        'news_merge_sources':news_merge_audit,
         'claim':'Do not assert article publication-time availability or full absence of temporal leakage.'}}
     test_metric={};val_metric={};models={}; saved_full=None
     budgets=[a.max_features]+[v for v in a.feature_budgets if v!=a.max_features]
@@ -255,7 +294,7 @@ def main():
     if 'full' in models and 'subcategory_only' in models:
         common=set(models['full'])&set(models['subcategory_only'])
         if common:
-            best=max(common,key=lambda key:abs(models['full'][key]-models['subcategory_only'][key]))
+            best=max(sorted(common),key=lambda key:(abs(models['full'][key]-models['subcategory_only'][key]),-key[0],key[1]))
             r=test[best[0]]
             output['r2_candidate']={'test_index':int(best[0]),'impression_id':r['id'],'clicked_id':best[1],
                  'clicked_title':all_news.get(best[1],{}).get('title',''),'timestamp':r['time'].isoformat(),
@@ -274,7 +313,8 @@ def main():
         for k,v in output['costs'].items():w.writerow({'view':k,**v})
     (out/'case_evidence.json').write_text(json.dumps({'cases':output['cases'],'r2_candidate':output.get('r2_candidate'),
       'processed_example':output.get('processed_example')},indent=2),encoding='utf-8')
-    if a.debug_limit:(out/'NOT_FOR_PAPER.txt').write_text('DEBUG TRUNCATED DEV: do not cite numbers in report\n')
+    if a.debug_limit or output['protocol']['synthetic_not_for_paper']:
+        (out/'NOT_FOR_PAPER.txt').write_text('DEBUG OR SYNTHETIC INPUT: do not cite numbers as research results\n')
     print('Saved',out/'followups_results.json',flush=True)
 
 if __name__=='__main__':main()
