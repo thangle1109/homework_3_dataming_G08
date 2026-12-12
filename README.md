@@ -122,7 +122,7 @@ python scripts/check_reference_results.py
 python scripts/make_summary.py
 ```
 
-**Reproduction scope:** smoke tests use synthetic fixtures and do **not** reproduce the research metrics. The [`results/reference/`](results/reference/) directory contains archived output from actual MIND-small runs, while large per-candidate score CSVs and MIND data are excluded. Run the experiments locally to regenerate those outputs. Details of which artifact supports each claim are in [`docs/RESULTS_PROVENANCE.md`](docs/RESULTS_PROVENANCE.md).
+**Reproduction scope:** smoke tests include unit checks, protocol-manifest checks, an end-to-end synthetic follow-up run and historical evaluator integration. They do **not** reproduce the research metrics. Synthetic runs use `--synthetic` to label their output. The [`results/reference/`](results/reference/) directory contains archived output from actual MIND-small runs, while large per-candidate score CSVs and MIND data are excluded. Run the experiments locally to regenerate research outputs. Details of which artifact supports each claim are in [`docs/RESULTS_PROVENANCE.md`](docs/RESULTS_PROVENANCE.md).
 
 ### Train-only BPR baseline
 
@@ -157,6 +157,16 @@ Repeat `--score-csv PATH` for independently trained baselines with CSV columns e
 ### Frozen evaluation execution
 
 For an unused chronological assessment, use paired `--validation-behaviors PATH --test-behaviors PATH` and repeatable `--evaluation-news PATH`, then follow [the freeze/check/evaluate workflow](docs/FRESH_HOLDOUT.md). It binds the command's data roles, code/configuration/dependency hashes and environment to a one-use execution receipt. A receipt is consumed even when a run fails. These records cannot prove blindness or prevent out-of-band reruns. MIND-large may overlap inspected MIND-small impressions; changing the dataset name or seed does not establish freshness.
+
+### Complete reviewer workflow
+
+With licensed data and a new output directory, run:
+
+```bash
+bash scripts/run_ta_followups.sh "$PWD/MIND_DATA" results/runs/ta_followups
+```
+
+The wrapper enables BPR, empty-history fallback, metadata sensitivity, feature caps and a larger-bootstrap endpoint diagnostic. Its five-epoch BPR setting is an untuned starting default; use validation selection and freeze chosen settings before assessment. Set `PYTHON` to choose the interpreter, for example `PYTHON=.venv/bin/python bash scripts/smoke_test.sh`. Bash wrappers require Bash; underlying Python commands are available on systems without it. CI uses Python 3.11; activate an environment supported by the scientific packages before running numeric tests.
 
 ## 5. Repository structure
 
