@@ -146,6 +146,10 @@ Use `--zero-history-fallback` to add separately named `<view>_mostpop_fallback` 
 
 Use `--metadata-sensitivity` with the Full view to omit category/subcategory text for candidates, histories or both under Full's already-fitted vocabulary and IDF. Transforms are renormalized without refitting. Three named variants and Full-relative paired intervals measure field sensitivity; they cannot certify when article fields became available historically.
 
+### Descriptive evaluation diagnostics
+
+The JSON includes logged validation/test composition, train-unseen candidate slices, category/history strata, standardized point comparisons and aggregate taxonomy overlap. `--category-min-impressions` controls the minimum high-history impressions per category for paired CIs, not whether category summaries are emitted. Top-five category diversity is distinct known categories divided by known-category items; novelty is the share of known top-five categories absent from known history categories. Missing categories and empty taxonomy histories have explicit eligible counts. These descriptive proxies do not measure causal effects, reader satisfaction, item freshness or human explanation quality.
+
 ## 5. Repository structure
 
 ```text

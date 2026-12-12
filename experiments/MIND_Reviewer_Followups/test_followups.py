@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy import sparse
 from sklearn.metrics import roc_auc_score
-from run_followups import (metrics,cluster_ci,view_text,load_behaviors,popularity_counts,uncertainty_summary,sparse_scores)
+from run_followups import (metrics,cluster_ci,view_text,load_behaviors,popularity_counts,uncertainty_summary,sparse_scores,top_five_quality,topic_overlap_diagnostics)
 
 class Tests(unittest.TestCase):
     def test_auc_ties(self):
@@ -64,5 +64,13 @@ class Tests(unittest.TestCase):
         self.assertAlmostEqual(pairs['full_minus_MostPop']['metrics']['nDCG@5']['delta'],.2)
         np.testing.assert_allclose(pairs['full_minus_subcategory_only']['metrics']['AUC']['95CI'],[.1,.1])
         self.assertFalse(stability['comparisons']['full_minus_MostPop']['AUC']['zero_inclusion_changed'])
+
+    def test_feed_proxies_handle_unknown_categories_and_empty_history(self):
+        news={'H':{'category':'sports'},'A':{'category':'sports'},'B':{'category':'finance'}}
+        row={'history':['H'],'candidates':[('A',1),('B',0),('UNKNOWN',0)]}
+        np.testing.assert_equal(top_five_quality(row,[3,2,1],news),[1.,.5])
+        self.assertTrue(np.isnan(top_five_quality({**row,'history':[]},[3,2,1],news)[1]))
+        overlap=topic_overlap_diagnostics([row],news)
+        self.assertEqual(overlap['category']['mean_within_impression_overlap_auc'],1.)
 
 if __name__=='__main__':unittest.main()
