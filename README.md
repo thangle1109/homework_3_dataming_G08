@@ -142,6 +142,10 @@ The fixed grid compares 0.5M/5M/20M sampled triples and selects validation nDCG@
 
 Use `--zero-history-fallback` to add separately named `<view>_mostpop_fallback` variants, including capped views. Exactly empty raw histories use training-only popularity; nonempty histories retain the original view's scores. The original sparse arms remain separately reported. Empty-history paired intervals measure whether this fallback helps; enabling it alone is not evidence of better ranking.
 
+### Frozen-vocabulary metadata sensitivity
+
+Use `--metadata-sensitivity` with the Full view to omit category/subcategory text for candidates, histories or both under Full's already-fitted vocabulary and IDF. Transforms are renormalized without refitting. Three named variants and Full-relative paired intervals measure field sensitivity; they cannot certify when article fields became available historically.
+
 ## 5. Repository structure
 
 ```text
