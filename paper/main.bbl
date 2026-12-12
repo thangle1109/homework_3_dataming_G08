@@ -1,11 +1,29 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 
-\bibitem[{Pennington et~al.(2014)Pennington, Socher, and
-  Manning}]{pennington2014glove}
-Jeffrey Pennington, Richard Socher, and Christopher~D. Manning. 2014.
-\newblock Glove: Global vectors for word representation.
-\newblock In \emph{Proceedings of EMNLP}, pages 1532--1543.
+\bibitem[{He et~al.(2020)He, Deng, Wang, Li, Zhang, and Wang}]{he2020lightgcn}
+Xiangnan He, Kuan Deng, Xiang Wang, Yan Li, Yongdong Zhang, and Meng Wang.
+  2020.
+\newblock \href {https://doi.org/10.1145/3397271.3401063} {{LightGCN}:
+  Simplifying and powering graph convolution network for recommendation}.
+\newblock In \emph{Proceedings of the 43rd International ACM SIGIR Conference
+  on Research and Development in Information Retrieval}, pages 639--648.
+
+\bibitem[{McNee et~al.(2006)McNee, Riedl, and Konstan}]{mcnee2006accurate}
+Sean~M. McNee, John Riedl, and Joseph~A. Konstan. 2006.
+\newblock \href {https://doi.org/10.1145/1125451.1125659} {Being accurate is
+  not enough: How accuracy metrics have hurt recommender systems}.
+\newblock In \emph{CHI '06 Extended Abstracts on Human Factors in Computing
+  Systems}, pages 1097--1101.
+
+\bibitem[{Rendle et~al.(2009)Rendle, Freudenthaler, Gantner, and
+  Schmidt-Thieme}]{rendle2009bpr}
+Steffen Rendle, Christoph Freudenthaler, Zeno Gantner, and Lars Schmidt-Thieme.
+  2009.
+\newblock \href {https://arxiv.org/abs/1205.2618} {{BPR}: Bayesian personalized
+  ranking from implicit feedback}.
+\newblock In \emph{Proceedings of the Twenty-Fifth Conference on Uncertainty in
+  Artificial Intelligence}, pages 452--461.
 
 \bibitem[{Wang et~al.(2018)Wang, Zhang, Xie, and Guo}]{wang2018dkn}
 Hongwei Wang, Fuzheng Zhang, Xing Xie, and Minyi Guo. 2018.

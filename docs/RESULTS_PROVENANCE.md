@@ -24,7 +24,7 @@ Primary CIs use 500 user-cluster resamples. No zero-inclusion decision changed f
 
 ## Immutable submitted evidence
 
-`paper/submitted_report.pdf` and `results/reference/` are unchanged historical artifacts. Current same-run headline estimates/CIs must not be attached to archived point estimates or mixed with archived subgroup, cap, case or recency results.
+`paper/submitted_report.pdf` and `results/reference/` are unchanged historical artifacts. `paper/main.tex` and `output/pdf/HW3_G08_revised_report.pdf` are the revision. Current same-run headline estimates/CIs must not be attached to archived point estimates or mixed with archived subgroup, cap, case or recency results.
 
 | Archived component | Source output | Original regeneration code | Status |
 | --- | --- | --- | --- |
@@ -42,4 +42,4 @@ The new run is not an exact numerical reproduction of every archived view. Full 
 
 The subsequent [controlled investigation](REPRODUCTION_INVESTIGATION.md) provides end-to-end original-source and isolated-environment tests. Original packaged HEAD and the current runner agree exactly on saved Full points; tested NumPy/SciPy/scikit-learn stacks 2.3.5/1.18.1/1.10.0, 1.26.4/1.11.4/1.3.2 and 1.24.4/1.10.1/1.3.2 all give Full nDCG@5 0.3110659. Score-rounding/arithmetic controls do not change Full rankings. Subcategory is numerically tie-sensitive, while Full's under-specified vocabulary cutoff changes representations and rankings under alternative tie policies; neither tested cutoff alternative reproduces the archived Full aggregate. This narrows the cause without claiming an unverified original environment. Evidence and current fitted-view fingerprints are in [`results/reproduction_investigation/`](../results/reproduction_investigation/); production results remain unchanged.
 
-MIND raw data, large per-candidate score exports and checkpoints are not distributed here. Timing depends on hardware and load. A feature cap does not guarantee identical actual vocabulary sizes. Impression timestamps do not establish publication or metadata-creation times. A genuinely untouched chronological holdout, controlled neural training and user-facing satisfaction/explanation measurements remain additional work. See [the future frozen-evaluation workflow](FRESH_HOLDOUT.md).
+MIND raw data, large per-candidate score exports and checkpoints are not distributed here. Timing depends on hardware and load. A feature cap does not guarantee identical actual vocabulary sizes. Impression timestamps do not establish publication or metadata-creation times. A genuinely untouched chronological holdout, controlled neural training and user-facing satisfaction/explanation measurements remain additional work. See [the feedback action map](TA_FEEDBACK_ACTIONS.md) and [future frozen-evaluation workflow](FRESH_HOLDOUT.md).

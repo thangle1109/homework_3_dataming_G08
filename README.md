@@ -3,7 +3,7 @@
 
 This repository is the **reproducibility package for our Data Mining HW03 report**, formatted as an ACL review paper. We study how news article preprocessing and representation affect **personalized top-five news ranking** on the [Microsoft News Dataset (MIND-small)](https://msnews.github.io/). The focus is a **controlled, interpretable comparison of editorial topic features**, not a newly trained neural recommender.
 
-**[Read the submitted report](paper/submitted_report.pdf)** · [Download MIND-small](https://msnews.github.io/) · [Experimental provenance](docs/RESULTS_PROVENANCE.md) · [Reproduce paper tables](docs/REPRODUCE_TABLES.md)
+**[Read the revised report](output/pdf/HW3_G08_revised_report.pdf)** · [Original submitted report](paper/submitted_report.pdf) · [TA feedback actions](docs/TA_FEEDBACK_ACTIONS.md) · [Experimental provenance](docs/RESULTS_PROVENANCE.md)
 
 **Real-data evaluation completed December 12, 2026:** licensed MIND-small archives were downloaded and verified against published SHA-256 hashes. The frozen exploratory rerun includes six sparse views, MostPop, validation-budget-selected BPR, same-run confidence intervals, and measured fallback/metadata diagnostics. Read the [result summary](results/real_data_2026-12-12/SUMMARY.md) and [aggregate results](results/real_data_2026-12-12/). The original submission and `results/reference/` remain unchanged.
 
@@ -48,7 +48,7 @@ The December 12 rerun evaluates all eight methods on the **same 36,576 later-dev
 
 The [follow-up reproduction investigation](docs/REPRODUCTION_INVESTIGATION.md) ran the original packaged script and three numerical stacks. All produce Full nDCG@5 **0.3110659** on the current inputs, ruling out the recent runner edits and the tested version downgrades as explanations. Vocabulary-cutoff and floating-point controls identify reproducibility weaknesses, but none recovers the archived Full result; the exact archived execution remains unknown.
 
-Archived recency, feature-cap, case and subgroup findings remain separately identified in the provenance documentation. Historical NAML/NRMS/DKN numbers are not controlled comparisons.
+Archived recency, feature-cap, case and subgroup findings remain separately identified in the revised report. Historical NAML/NRMS/DKN numbers are not controlled comparisons.
 
 ## 3. Dataset: download official MIND-small
 
@@ -186,7 +186,8 @@ The wrapper enables BPR, empty-history fallback, metadata sensitivity, feature c
 ## 5. Repository structure
 
 ```text
-paper/                         Submitted PDF, ACL LaTeX, references, figures
+paper/                         Original submitted PDF, revised ACL source, references, figures
+output/pdf/                    Separately compiled revised report
 experiments/
   MIND_Reviewer_Followups/     Main sparse ablation and evaluation runner
   extend_analysis.py          Dataset stats, subgroup CIs, recency experiment
@@ -194,7 +195,7 @@ results/reference/             Archived real aggregate results and case evidence
 results/real_data_2026-12-12/   Verified rerun aggregates, CIs, BPR selection and audits
 scripts/                       Reproduction, summary and data-layout checks
 tests/fixtures/                Synthetic input for software tests
-docs/                          Provenance, reproduction notes and licensing
+docs/                          Feedback action map, protocol, provenance and licensing
 .github/workflows/             CI smoke checks
 ```
 
@@ -211,14 +212,16 @@ docs/                          Provenance, reproduction notes and licensing
 
 ## 7. Paper and citation
 
-The submitted snapshot corresponding to this project is [`paper/submitted_report.pdf`](paper/submitted_report.pdf). To compile its ACL-format LaTeX source locally (with a TeX installation):
+The immutable submitted snapshot is [`paper/submitted_report.pdf`](paper/submitted_report.pdf). The revised manuscript is `paper/main.tex`, built separately as [`output/pdf/HW3_G08_revised_report.pdf`](output/pdf/HW3_G08_revised_report.pdf). To compile the revision locally with a TeX installation while preserving the original PDF:
 
 ```bash
+mkdir -p output/pdf
 cd paper
-pdflatex -interaction=nonstopmode main.tex
-bibtex main
-pdflatex -interaction=nonstopmode main.tex
-pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode -jobname=HW3_G08_revised_report main.tex
+bibtex HW3_G08_revised_report
+pdflatex -interaction=nonstopmode -jobname=HW3_G08_revised_report main.tex
+pdflatex -interaction=nonstopmode -jobname=HW3_G08_revised_report main.tex
+mv HW3_G08_revised_report.pdf ../output/pdf/HW3_G08_revised_report.pdf
 ```
 
 `CITATION.cff` provides citation metadata with author names awaiting verification. The existing MIT [`LICENSE`](LICENSE) is retained; see [`docs/LICENSING.md`](docs/LICENSING.md) for contributor and third-party scope that still needs verification. This is a **Data Mining HW03 coursework project**, not a peer-reviewed published paper. The work uses the official MIND dataset, which remains governed by Microsoft's terms.

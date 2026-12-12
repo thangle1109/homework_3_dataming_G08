@@ -10,22 +10,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study which article representations support a reader's top-five news feed, using a code-audited, leakage-conscious MIND-small evaluation. We compare popularity, history-based title TF--IDF, category-only, subcategory-only, and combined-view representations on identical impression candidates. Training uses 156,965 official-train impressions; the 73,152 development impressions are split chronologically for validation and internal holdout. On 36,576 held-out impressions, the full title+category+subcategory sparse representation yields AUC 0.6143 and nDCG@5 0.3096, compared with 0.5002/0.2057 for popularity and 0.5541/0.2701 for title-only. The full-view gain over popularity is +0.1141 AUC (95\% user-cluster bootstrap CI [0.1103,0.1184]); full exceeds subcategory-only by 0.0028 nDCG@5 (paired user-bootstrap 95\% CI [0.0001,0.0055]), a statistically supported but small gain. Train-only topic-match analysis motivates the comparison. Historical NAML/NRMS results are excluded from controlled conclusions.
+We study article representations for a five-slot news feed in an exploratory MIND-small rerun. Six train-frozen TF--IDF views, popularity and validation-selected BPR rank identical candidates. On 36,576 internally held-out development impressions, Full (title+category+subcategory) yields AUC .6156 and nDCG@5 .3111, versus .5002/.2057 for popularity, .5542/.2702 for Title and .5033/.2075 for BPR. Full exceeds Subcategory by .00441 nDCG@5 (paired user-bootstrap 95\% CI [.00191,.00706]); Full--MostPop is +.10536 [.10143,.10941]. BPR is coverage-limited: 87.71\% of test impressions have train-unseen user IDs and use popularity fallback. Frozen-vocabulary metadata masking hurts ranking; an empty-history fallback shows no demonstrated gain. The inspected holdout, unresolved differences from archived estimates and unverified metadata-time availability limit confirmation and deployment claims.
+
 \end{abstract}
 \section{Introduction}
-For a returning reader, the practical decision is which five stories to rank first among the impression's available candidates. A title can capture specific entities and terms; editorial category and subcategory labels can instead provide a coarse, low-dimensional preference signal when titles differ lexically. Our research question is: \emph{Do category and subcategory views improve history-based sparse ranking beyond title matching, and what are the observable trade-offs?} We evaluate a returning reader's top-five feed, where a higher nDCG@5 means observed clicks are ranked closer to the top, not necessarily greater user satisfaction.
+Consider a news-feed operator serving returning readers through a five-slot homepage, with an existing editorial taxonomy and limited inference resources. The operator must decide whether topic labels justify their serving cost beyond title matching. Titles capture entities and phrases; editorial labels may connect stories with different wording. Our research question is: \emph{Do category and subcategory views improve history-based sparse ranking beyond title matching, and what are the observable trade-offs?} Higher nDCG@5 places observed clicks nearer the top. A useful feed also needs topic variety, discovery beyond a reader's history, and understandable reasons; click ranking alone does not establish those outcomes or satisfaction.
 
-We contribute (i) a matched comparison of six sparse views and a popularity reference (Table~\ref{tab:main}); (ii) training-only category/history association measurements (Fig.~\ref{fig:eda}); and (iii) direct paired user-cluster intervals, full-view slice analysis, case-level sparse attributions, and measured inference costs (\S\ref{sec:analysis}). Earlier NAML/NRMS/DKN tables are historical context, not directly comparable evidence. Our application favors accurate first-five choices, assessed primarily with nDCG@5; we do not equate click ranking with a full measure of diversity or user satisfaction.
+We contribute (i) a same-run comparison of six sparse views, popularity and BPR (Table~\ref{tab:main}); (ii) paired uncertainty (Table~\ref{tab:ci}), metadata/fallback checks and sparse serving costs; and (iii) training-only topic associations plus clearly labeled archived slice, case and recency diagnostics. These support an accuracy--cost decision; reader satisfaction remains unmeasured.
 
 \section{Related Work}
-NAML combines attentive article views, including text and category metadata \citep{wu2019naml}; NRMS models news titles using self-attention \citep{wu2019nrms}; DKN enriches article representations with knowledge information \citep{wang2018dkn}. The MIND benchmark provides news, user histories and impression-level click labels \citep{wu2020mind}. Unlike architecture comparisons that can confound model and available features, our new experiments hold the scoring recipe, train split and candidate lists fixed, changing only the input views. This is a \emph{sparse lexical/metadata study}, not a reimplementation of neural attention or GloVe-based NAML \citep{pennington2014glove}.
+\textbf{Content and news.} MIND provides article content, histories and impression clicks \citep{wu2020mind}. NAML learns attentive article views \citep{wu2019naml}; NRMS uses title self-attention \citep{wu2019nrms}; DKN incorporates knowledge information \citep{wang2018dkn}. Our fixed sparse scorer isolates input-view changes instead of jointly changing representation and architecture.
+\textbf{Collaborative ranking.} BPR learns pairwise preferences from implicit interactions \citep{rendle2009bpr}; LightGCN propagates embeddings over a user--item graph \citep{he2020lightgcn}. BPR adds a collaborative reference to our view ablation; its coverage limits and the absence of matched neural runs preclude broad architecture-superiority claims.
+\textbf{Beyond accuracy.} \citet{mcnee2006accurate} distinguish recommendation accuracy from user value. We measure taxonomy diversity/novelty as offline proxies alongside cost and attribution; reader satisfaction and explanation usefulness remain untested.
 
 \section{Task Definition and Data}
 \subsection{Prediction unit and labels}
-Each instance is a candidate news item $n$ for user $u$ within a displayed impression $i$. A logged \texttt{newsID-1} is a positive observed click, while \texttt{newsID-0} is an exposed nonclick. The ranking system scores all candidates using the reader's prior history $H_u$; impression candidates stay together for evaluation. The operational decision is the top five candidates of each impression, not whether an absolute score crosses an arbitrary threshold. We do not treat nonclicks as proof of intrinsic irrelevance.
+Each instance is a candidate news item $n$ for user $u$ within displayed impression $i$. A logged \texttt{newsID-1} is an observed click; \texttt{newsID-0} is an exposed nonclick. Clicks are the available item-level response in these logs; dwell time, explicit satisfaction and later retention are unavailable. They therefore support an observed-click ranking task, not an engagement-quality claim. We preserve each impression's candidates and score them using prior history $H_u$. No absolute click threshold is needed, and nonclicks are not proof of intrinsic irrelevance.
 
 \subsection{Data source, scope, and preprocessing}
-The official MIND-small train has 156,965 impressions, 50,000 unique user IDs and 51,282 news records; the development subset has 73,152 impressions and 42,416 news records (train and development article lists can overlap). Raw \texttt{news.tsv} contains article ID, category, subcategory, title, abstract and entity fields. Raw \texttt{behaviors.tsv} contains impression ID, user, timestamp, previous clicks and labeled candidates. We parse the native headerless TSV, preserve impression candidate order, normalize article text through the TF--IDF vectorizer's tokenization/English stop words, and keep empty histories as a distinct cold-start case. In combined views, category and subcategory markers are prefixed to distinguish metadata from title words; in topic-only arms the raw label text is used. For reproducibility, view vocabularies and inverse document frequencies are fit to \emph{training news only}; all article texts used at score time are vectorized under that frozen mapping. The original NAML/NRMS code expected renamed TSV files, skipped the first headerless row, and did not directly compute labeled test metrics; our independent evaluator avoids those issues.
+The official MIND-small train has 156,965 impressions, 50,000 user IDs and 51,282 news records; dev has 73,152 impressions and 42,416 news records, with overlapping article lists. Headerless \texttt{news.tsv} supplies IDs, titles, category, subcategory, abstracts and entities; \texttt{behaviors.tsv} supplies impression/user IDs, time, history and labeled candidates. We preserve candidate order for reproducible ties and retain empty histories to expose cold-start failure. Lowercasing reduces case variants; word tokenization limits punctuation noise; English stop-word filtering reduces common-word matches. These conventional choices can discard useful wording and have not been independently optimized. Combined views prefix topic markers to separate them from title words; topic-only views use raw labels. Vocabularies and IDF fit \emph{training news only}; the mapping is frozen at scoring. The supplied metadata snapshot is assumed available for this offline comparison: appearance in an impression proves exposure, not when its taxonomy was created.
 \begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lr@{\hspace{8pt}}lr}\toprule
 Train impressions &156,965&Dev impressions&73,152\\
@@ -37,70 +40,78 @@ Held-out users &28,445&Train CTR&4.04\%\\\bottomrule
 \caption{Observed MIND-small scale. Train CTR is clicked candidate exposures divided by all exposed candidates; article-list rows overlap across splits. The 50,000 train users need not be disjoint from dev.}\label{tab:data}\end{table}
 
 \section{Exploratory Feature Analysis}
-EDA uses official training impressions only, never dev click labels. Figure~\ref{fig:eda} plots empirical candidate click-through rates (CTR), i.e., clicks divided by exposed candidates, across article categories. A topic-match check finds CTR 0.0455 when a candidate's broad category appears in prior clicks versus 0.0289 without that match (185,372/4,078,544 versus 50,972/1,764,900 candidate outcomes). Across categories, the candidate-level association is nonuniform ($\chi^2=11819.9$, 15 degrees of freedom, exploratory test). These are exposure- and selection-confounded associations; with millions of candidates even small effects are statistically detectable. They justify testing H1: topic labels can complement titles, and H2: fine subcategories can supply more discriminatory topical information than coarse categories. H3 predicts that sparse semantic proxies will be weak with no observed history. We evaluate H1--H3 with held-out controlled view changes and history slices; none is interpreted causally.
+Archived EDA uses official training impressions only, never dev click labels. Figure~\ref{fig:eda} plots empirical candidate click-through rates (CTR), i.e., clicks divided by exposed candidates, across article categories. A topic-match check finds CTR 0.0455 when a candidate's broad category appears in prior clicks versus 0.0289 without that match (185,372/4,078,544 versus 50,972/1,764,900 candidate outcomes). Across categories, the candidate-level association is nonuniform ($\chi^2=11819.9$, 15 degrees of freedom, exploratory test). These are exposure- and selection-confounded associations; with millions of candidates even small effects are statistically detectable. They justify testing H1: topic labels can complement titles, and H2: fine subcategories can supply more discriminatory topical information than coarse categories. H3 predicts that sparse semantic proxies will be weak with no observed history. We evaluate H1--H3 with held-out controlled view changes and history slices; none is interpreted causally.
 \begin{figure}[t]
 \centering\includegraphics[width=.96\columnwidth]{train_category_ctr.png}
-\caption{Training-only empirical CTR across article categories, extracted from labeled impression candidates. Exposure composition may confound differences.}\label{fig:eda}
+\caption{Archived training-only empirical CTR across article categories, extracted from labeled impression candidates. Exposure composition may confound differences.}\label{fig:eda}
 \end{figure}
 
 \section{Method}
 \subsection{Pipeline and feature construction}
-Figure~\ref{fig:pipeline} shows the executable pipeline. The feature study shares a TF--IDF recipe: lowercasing, English stop-word filtering, word 1--2 grams, and at most 50,000 features. Unigrams capture topic words; bigrams distinguish short named phrases, while the cap limits memory in the common implementation. The 1--2 gram range retains named phrases; 50,000 is a bounded-memory default, not a validated optimum. We additionally evaluate 1,000 and 5,000 feature caps. Each view maps article $n$ to sparse vector $\mathbf{x}^{(v)}_n$. The reader profile is the mean of earlier clicked article vectors, $\mathbf{h}^{(v)}_u=|H_u|^{-1}\sum_{h\in H_u}\mathbf{x}^{(v)}_h$, and candidate relevance is a sparse inner product $s_v(u,n)=\mathbf{x}^{(v)\top}_n\mathbf{h}^{(v)}_u$. Empty histories receive a zero score, so tied cold-start ranks reflect deterministic tie handling rather than personalization. Mean pooling avoids any learned attention or recency parameter and isolates the effect of input views; a recency-weighted variant is tested as an exploratory follow-up. All variants use this same scorer; no architecture or sampled negatives change across views. The score is \emph{not} a calibrated click probability.
+Figure~\ref{fig:pipeline} shows the pipeline. TF--IDF downweights corpus-common terms relative to raw counts; L2 article normalization limits title-length effects. Word unigrams retain topic words and bigrams retain short phrases, unlike unigrams alone. The 50,000-feature cap bounds memory without a validated optimum; archived 1,000/5,000 caps test sensitivity. These settings are shared conventions, not demonstrated optimal preprocessing. Each view maps article $n$ to sparse vector $\mathbf{x}^{(v)}_n$. The reader profile is $\mathbf{h}^{(v)}_u=|H_u|^{-1}\sum_{h\in H_u}\mathbf{x}^{(v)}_h$, with score $s_v(u,n)=\mathbf{x}^{(v)\top}_n\mathbf{h}^{(v)}_u$. Mean pooling avoids attention training and isolates views; archived recency pooling is tested separately. Original sparse arms return zero scores for empty histories. We separately evaluate a train-only popularity fallback, preserving the base arms. No sampled negatives change the evaluated candidate lists. Scores are uncalibrated.
 
-\textbf{View variants.} We test title (T); category (C) and subcategory (S) alone; T+C; T+S; and T+C+S. Topic-only forms expose editorial labels as a text-like sparse representation; the combined models append prefixed topic tokens to titles before shared TF--IDF processing. MostPop instead ranks by click counts from \emph{official train only}. It tests a context-free signal; title-only tests lexical personalization. C and S test the distinct contribution of editorial metadata and furnish the additional comparable baselines demanded by the rubric. We do not include abstract text in the new controlled experiment; the historical project's abstract numbers are training-only and are not evidence about held-out effects.
+\textbf{View variants.} We test title (T), category (C), subcategory (S), T+C, T+S and T+C+S. MostPop uses \emph{official-train} click counts, providing a context-free reference; title-only tests lexical personalization, and C/S isolate editorial resolution. Abstracts are excluded to keep the title-versus-taxonomy question focused and avoid longer text increasing sparse storage and serving work. This scope choice establishes neither that abstracts are inferior nor that they leak; their historical availability is also unverified. BPR supplies an independent CF reference; matched neural evaluation remains future work.
 \begin{figure*}[t]
 \centering\includegraphics[width=.97\textwidth]{pipeline_new.pdf}
-\caption{Executed study. Training-only news fit the six frozen TF--IDF view mappings and train click counts fit MostPop. Chronologically partitioned labeled development impressions supply fixed validation/held-out candidate lists; no dev labels are used in fitting.}\label{fig:pipeline}
+\caption{Original seven-arm sparse/popularity pipeline. The rerun adds BPR trained on train interactions and selected on validation; it enters the same candidate evaluation. TF--IDF mappings, popularity counts and BPR weights fit train data only.}\label{fig:pipeline}
 \end{figure*}
 
 \subsection{A fitted input example}
-For clicked article N34130 (``Kardashians ... Family Food Fight''), the fitted full-view vector includes candidate TF--IDF weights 0.179 for \texttt{celebrity}, 0.206 for \texttt{subcategory\_tv}, and 0.226 for \texttt{fight}. The corresponding history-mean weights are 0.0344, 0.0183, and 0.00716; their coordinatewise products contribute 0.00616, 0.00377, and 0.00162 to the uncalibrated dot-product score, respectively. This observed value-level attribution explains the score decomposition, but not the eventual click causally.
+For archived clicked article N34130 (``Kardashians ... Family Food Fight''), the fitted full-view vector includes candidate TF--IDF weights 0.179 for \texttt{celebrity}, 0.206 for \texttt{subcategory\_tv}, and 0.226 for \texttt{fight}. The corresponding history-mean weights are 0.0344, 0.0183, and 0.00716; their coordinatewise products contribute 0.00616, 0.00377, and 0.00162 to the uncalibrated dot-product score, respectively. This observed value-level attribution explains the score decomposition, but not the eventual click causally.
 
 \section{Experimental Setup}
 \subsection{Temporal evaluation and comparisons}
-Train contains impressions timestamped Nov.~9--14, 2019; the official dev set spans Nov.~15. Sorting development impressions by time yields 36,576 earlier validation and 36,576 later test impressions. The 50/50 choice retains equally sized diagnostics, not a tuned split; the holdout is internal to official dev, \emph{not} the hidden MIND test. All seven methods use the same labeled impression candidates and the same training period. No optimization on held-out labels is reported. The nominal selection rule is to prefer maximum validation nDCG@5 for a five-slot feed, breaking ties by AUC; Full has validation nDCG@5 of .3296, narrowly above Subcategory (.3292). However, all test-view results and feature-cap sensitivity have already been examined, so no retrospective statement of this rule is a preregistered test. We report the complete predeclared view comparison as exploratory and reserve a new prospective holdout for future confirmatory selection.
+The downloaded MIND-small files contain 156,965 train and 73,152 eligible dev impressions. Train ends Nov.~14, 2019; dev is split chronologically into 36,576 validation impressions (Nov.~15, 00:00:01--09:47:21) and 36,576 later impressions (09:47:22--23:58:03). The fixed 50/50 allocation avoids a small diagnostic tail; it is not an optimized ratio or hidden-test evaluation. Candidate lists are identical across methods. Code, inputs and selected settings were hashed before this rerun, but the same dev holdout was inspected previously: this remains \emph{exploratory}, not fresh confirmation.
+
+\textbf{BPR selection.} Unique train history/clicked-candidate positives and uniform unobserved train-catalog negatives train 32-dimensional user/item factors, with learning rate .05, L2 .01 and seed 42. Validation nDCG@5 for .5/5/20 million sampled triples is .2461/.2475/.2481; the prespecified rule selects 20M, breaking ties by AUC then smaller budget. Its 200 epochs each sample 100,000 triples, not full interaction passes; convergence is not claimed. BPR uses fixed train-user factors, unlike sparse impression-history profiles. Unknown users receive MostPop; unseen items for known users receive zero latent scores.
+
 
 \subsection{Metrics, uncertainty, and cost}
-AUC compares clicked/nonclicked candidates within an impression; the evaluator's MRR averages reciprocal ranks of \emph{all} clicked candidates within each impression (rather than only the first); this treats every observed click in a multi-click impression as a relevant outcome. nDCG@5 is primary for the five visible feed slots; nDCG@10 checks deeper ranking. We average per-impression metrics, reporting paired bootstrap 95\% intervals over 500 user-cluster resamples (28,445 held-out users). These intervals condition on the fixed vectorizer and do not quantify rerun variance. We separately measure sparse-vector fit/transform time and inference-only latency (median of three repetitions over 300 matched impressions). Process-wide peak RSS cannot be attributed to an individual view.
+AUC diagnoses click/nonclick ordering; MRR averages reciprocal ranks of \emph{all} clicks per impression. nDCG@5 discounts lower ranks in five visible slots; nDCG@10 checks deeper lists. Per-impression averaging avoids weighting large candidate lists more heavily. Shared user-cluster resamples preserve repeated impressions and supply all per-method intervals and 28 primary pairwise contrasts (28,445 users). Primary CIs use 500 resamples; a nested 2,000-resample sensitivity changes no zero-inclusion decisions across all 28 pairs and four metrics. Full--Subcategory nDCG@5 CI becomes [.00160,.00723]; this does not prove convergence. Intervals condition on fixed fitted models, exclude training-seed variance and are not multiplicity-adjusted. Inference medians use three repetitions over 300 matched impressions; peak process RSS is cumulative, not incremental model memory.
+
 
 \section{Results}
-\subsection{Matched view ablation}
-Table~\ref{tab:main} reports the first new, same-protocol controlled metadata-view comparison. The full T+C+S view achieves AUC 0.6143, versus 0.5541 for title-only and 0.5002 for MostPop. Subcategory-only is a strong resource-efficient baseline (AUC 0.6030, nDCG@5 0.3068); its top-five score is close to the full view (0.3096). Category-only is weaker (0.5970/0.2784), consistent with finer topic resolution. T+S exceeds T+C on AUC and nDCG@5. Direct paired 500-resample user-cluster bootstrap gives Full minus Subcategory $\Delta$AUC $=+.01126$ [$.00906,.01354$] and $\Delta$ nDCG@5 $=+.00278$ [$.00015,.00546$]. Thus the direction is supported, although the incremental top-five effect is small. On validation, the full-view AUC was 0.6156 and nDCG@5 was 0.3296, compared with held-out 0.6143/0.3096; the discrepancy indicates metric-specific sensitivity to the later candidate mix.
-\begin{table}[t]
-\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrr}
-\toprule
-Method/view & AUC & MRR$^*$ & nDCG@5 & nDCG@10\\\midrule
-MostPop & 0.5002 & 0.2035 & 0.2057 & 0.2707 \\
-Title & 0.5541 & 0.2555 & 0.2701 & 0.3311 \\
-Category & 0.5970 & 0.2608 & 0.2784 & 0.3416 \\
-Subcategory & 0.6030 & 0.2845 & 0.3068 & 0.3665 \\
-Title+Cat. & 0.5899 & 0.2715 & 0.2898 & 0.3523 \\
-Title+Subcat. & 0.5971 & 0.2765 & 0.2975 & 0.3578 \\
-Title+Cat.+Subcat. & 0.6143 & 0.2869 & 0.3096 & 0.3700 \\
-\bottomrule
-\end{tabular}
-\caption{Executed test results on the \emph{same 36,576} later-development impressions. Higher is better. $^*$MRR follows the multi-click averaging implementation described in \S6.2. Full = title+category+subcategory; all view methods use the same TF--IDF recipe.}\label{tab:main}
-\end{table}
+\subsection{Same-run comparisons and uncertainty}
+Table~\ref{tab:main} uses one downloaded-data rerun for all eight methods. Full attains .6156 AUC/.3111 nDCG@5; Subcategory (.6029/.3067) approaches its top-five score at lower cost. Full--MostPop nDCG@5 is +.10536 [.10143,.10941], filling the missing interval; Full--Subcategory is +.00441 [.00191,.00706], positive but modest. BPR reaches .5033/.2075; its nDCG@5 exceeds MostPop by .00183 [.00109,.00257]. Of test impressions, 32,081/36,576 (87.71\%) have train-unseen user IDs and use its popularity fallback; 420,513/1,402,898 candidate exposures (29.97\%) lack train item embeddings. This coverage-limited CF reference does not establish that collaborative models are generally inferior.
+
+Full's validation/test nDCG@5 is .3323/.3111. Mean candidate counts change from 36.58 to 38.36, train-unseen candidate exposure share from 9.60\% to 29.97\%, and candidate-item Jaccard overlap is .4783. These describe composition change, not its causal effect. The rerun supersedes archived headline estimates but is not bitwise reproduction: Full/T+C nDCG@5 differ by +.00144/+.00234; original vocabulary/IDF and software hashes are unavailable, and the cause remains unresolved. Complete intervals: \texttt{results/real\_data\_2026-12-12/}.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}\toprule
+Method & AUC [95\% CI] & MRR$^*$ & nDCG@5 [95\% CI] & nDCG@10\\\midrule
+MostPop & .5002 [.4978,.5026] & .2035 & .2057 [.2021,.2090] & .2707 \\
+BPR & .5033 [.5012,.5058] & .2054 & .2075 [.2041,.2108] & .2727 \\
+Title (T) & .5542 [.5515,.5568] & .2557 & .2702 [.2666,.2737] & .3313 \\
+Category (C) & .5970 [.5941,.5996] & .2608 & .2784 [.2745,.2820] & .3416 \\
+Subcategory (S) & .6029 [.6002,.6059] & .2844 & .3067 [.3026,.3102] & .3663 \\
+T+C & .5940 [.5911,.5973] & .2736 & .2922 [.2885,.2957] & .3543 \\
+T+S & .5974 [.5942,.6005] & .2764 & .2976 [.2936,.3012] & .3579 \\
+Full (T+C+S) & .6156 [.6127,.6189] & .2880 & .3111 [.3073,.3147] & .3713 \\
+\bottomrule\end{tabular}
+\caption{Same-run results on 36,576 later-dev impressions. CIs use 500 shared user-cluster resamples; all methods preserve original candidates. Full = T+C+S; sparse cap = 50,000. $^*$MRR averages all clicked-item reciprocal ranks. BPR uses validation-selected training budget and the declared coverage policies. All four metric CIs are in the aggregate bundle.}\label{tab:main}
+\end{table*}
 \begin{table}[t]
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrr}
-\toprule
+\begin{tabular}{lrr}\toprule
 Paired contrast & $\Delta$AUC [95\% CI] & $\Delta$nDCG@5 [95\% CI]\\\midrule
-Full $-$ MostPop & +.1141 [.1103,.1184] & \textemdash\\
-Full $-$ Subcat & +.01126 [.00906,.01354] & +.00278 [.00015,.00546]\\
-Full $-$ Title & +.06022 [.05747,.06305] & +.03949 [.03661,.04241]\\
-Subcat $-$ Cat & +.00604 [.00328,.00876] & +.02844 [.02552,.03120]\\\bottomrule
-\end{tabular}
-\caption{Paired user-cluster bootstrap CIs for 36,576 held-out impressions (500 resamples). Full--MostPop AUC interval is from the earlier reported run; nDCG@5 CI was not supplied for that contrast.}\label{tab:ci}
+Full $-$ MostPop & +.11538 [.11151,.11965] & +.10536 [.10143,.10941]\\
+Full $-$ Subcat & +.01265 [.01046,.01492] & +.00441 [.00191,.00706]\\
+Full $-$ Title & +.06139 [.05866,.06431] & +.04083 [.03800,.04364]\\
+Subcat $-$ Cat & +.00595 [.00319,.00865] & +.02825 [.02538,.03107]\\
+Full $-$ BPR & +.11224 [.10817,.11646] & +.10353 [.09968,.10745]\\
+BPR $-$ MostPop & +.00314 [.00220,.00417] & +.00183 [.00109,.00257]\\
+\bottomrule\end{tabular}
+\caption{Current-run paired differences; all intervals use the same 500 user-cluster draws and all 36,576 impressions. No carried-over interval appears here. These descriptive intervals are not multiplicity-adjusted.}\label{tab:ci}
 \end{table}
 
-\subsection{Relation to the historical neural report}
-The earlier group's AUC numbers (NAML .6837, NRMS .6815, DKN .5300) and separate NAML feature-ablation values (.6896 default; .6920 without category) do not share verified train/dev/test or candidate construction with Table~\ref{tab:main}. They are retained only as context, not included in the matched comparison. No NAML/NRMS/DKN checkpoint was newly trained in this upload. A neural-versus-sparse or neural-metadata causal conclusion remains untested.
 
 \section{Analysis}\label{sec:analysis}
 \subsection{Which view helps, and when?}
-\textbf{R1 (lexical gap).} Fine topic labels bridge title-word mismatch: Full exceeds title by +.06022 AUC [+.05747,+.06305] and +.03949 nDCG@5 [+.03661,+.04241]. \textbf{R2 (topic resolution).} Subcategory beats broad category by +.00604 AUC [+.00328,+.00876] and +.02844 nDCG@5 [+.02552,+.03120]. \textbf{R3 (history coverage).} Sparse profiles fail when prior clicks provide no relevant signal: zero-history impressions tie at AUC .5000, while unrelated-history items may also rank poorly. These results are associative, not causal; ties and impression composition affect case-level ranks.
+\textbf{Current aggregate checks.} Full--Title nDCG@5 is +.04083 [.03800,.04364] (R1); Subcategory--Category is +.02825 [.02538,.03107] (R2). In 35,442 nonempty-history impressions, mean clicked/nonclicked subcategory-overlap shares are .5165/.3417 (overlap AUC .5874): an aggregate association, not a causal explanation. After pooled category standardization, Full--Subcategory point gains are .00664 for history 21+ and .00283 otherwise. This descriptive check does not eliminate within-category composition or user confounding.
+
+\textbf{Archived slices.} Tables~\ref{tab:historynew}--\ref{tab:subgroupci} and Fig.~\ref{fig:history_auc} retain earlier exploratory diagnostics; their intervals are not the current-run Table~\ref{tab:ci} evidence. The zero-history tie is structural (R3); nonempty-history mechanisms remain hypotheses.
+
 
 \begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrr}\toprule
@@ -110,15 +121,15 @@ History & $N$ & Title AUC & Subcat AUC & Full AUC\\\midrule
 6--20 & 12,650 & .5392 & .5932 & .6074\\
 21+ & 17,420 & .5795 & .6328 & .6424\\\bottomrule
 \end{tabular}
-\caption{Held-out AUC by history length, computed for matched view scores. Full nDCG@5 is .2367/.3073/.3097/.3151 across the four bins. The zero-history scores are nonpersonalized ties.}\label{tab:historynew}\end{table}
+\caption{Archived held-out AUC by history length for matched views. Full nDCG@5 is .2367/.3073/.3097/.3151 across the four bins. The zero-history scores are nonpersonalized ties.}\label{tab:historynew}\end{table}
 
 \begin{figure}[t]
 \centering\includegraphics[width=.97\columnwidth]{history_auc.png}
-\caption{Held-out AUC under identical impression candidates, grouped by prior clicked-item count. Bars show observed aggregate scores, not confidence intervals.}\label{fig:history_auc}
+\caption{Archived held-out AUC on identical candidates, grouped by prior clicked-item count. Bars show observed aggregate scores, not confidence intervals.}\label{fig:history_auc}
 \end{figure}
-Figure~\ref{fig:history_auc} illustrates the cold-start tie. New user-cluster bootstrap intervals for Full minus Subcategory nDCG@5 are: history 0, +.0000 [.0000,.0000]; 1--5, +.0063 [-.0003,.0134]; 6--20, -.0012 [-.0054,.0036]; and 21+, +.0047 [.0008,.0094]. Only the last bin has a strictly positive interval. This observational pattern may reflect changing user and candidate composition, not an isolated effect of history length.
+In these archives, only the 21+ history Full--Subcategory interval excludes zero; this is not a causal history effect or a current-run subgroup test.
 
-Rare clicked subcategories ($N=562$) are notably harder: Subcategory-only AUC .4410/nDCG@5 .0967 versus Full .5156/.1579, compared with Full .6158/.3120 on frequent-subcategory impressions ($N=36,014$). Paired user-cluster bootstrap finds Full minus Subcategory nDCG@5 +.0613 [95\% CI .0444,.0787] in this rare-topic slice, but Full minus Title is -.0138 [-.0329,.0042]. These post-hoc subgroup intervals are descriptive, not multiplicity-adjusted or causally attributable to topic rarity.
+The archived rare-subcategory slice ($N=562$) is harder: Subcategory-only AUC .4410/nDCG@5 .0967 versus Full .5156/.1579, compared with Full .6158/.3120 on frequent-subcategory impressions ($N=36,014$). Paired user-cluster bootstrap finds Full minus Subcategory nDCG@5 +.0613 [95\% CI .0444,.0787] in this rare-topic slice, but Full minus Title is -.0138 [-.0329,.0042]. These post-hoc subgroup intervals are descriptive, not multiplicity-adjusted or causally attributable to topic rarity.
 
 \begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrr}\toprule
@@ -130,32 +141,34 @@ History 21+ &17,420& +.0047 [.0008,.0094]\\
 Rare subcategory &562& +.0613 [.0444,.0787]\\
 Frequent subcategory &36,014& +.0019 [-.0009,.0048]\\\bottomrule
 \end{tabular}
-\caption{Exploratory paired user-cluster bootstrap intervals (500 resamples); subgroups are not multiplicity-adjusted. Rarity follows the supplied follow-up experiment's definition.}\label{tab:subgroupci}\end{table}
-Table~\ref{tab:subgroupci} shows that aggregate gains mask heterogeneity: an interval excluding zero appears for history 21+ but not 1--5 or 6--20, while the rare-subcategory contrast is much larger than the frequent one. These are within-subgroup differences between scorers, not evidence that adding history or choosing a rare topic causally improves clicks. The zero-history interval is degenerate because every personalized sparse score ties without history.
+\caption{Archived exploratory user-cluster intervals (500 resamples), without multiplicity adjustment; $N$ counts impressions. Rarity uses the follow-up runner's train-frequency rule.}\label{tab:subgroupci}\end{table}
+The rare-topic contrast is larger than the frequent-topic contrast, but separate slice intervals do not test their difference. Zero-history differences are identically zero because all sparse scores tie. None of these slices identifies a causal effect of history or topic rarity.
 
 \subsection{Case-level evidence and feature attribution}
 \begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{p{.42\columnwidth}rrrr}\toprule
-Clicked item / impression & Cat & Subcat & Title & Full\\\midrule
+Clicked item / impression ID & Cat & Subcat & Title & Full\\\midrule
 Kardashians / 62851 &135&34&85&23\\
 Kate Middleton / 57964 &6&2&11&7\\
 Browns apology / 20779 &186&135&271&263\\
 College football / 3826$^\dagger$ &19&230&2&4\\\bottomrule
 \end{tabular}
-\caption{Clicked-item rank among original impression candidates (lower is better). $^\dagger$Post-hoc diagnostic selected for a contrasting R2 case, not a confirmatory test.}\label{tab:cases}\end{table}
-\textbf{R1 (help):} For Kardashian item N34130, recent history includes ``Kimye and Kids Rock Flintstone Halloween Costumes and ``John Legend clarifies Kanye West comments. Full ranks the clicked story 23 versus Title 85; the full-view score contains \texttt{celebrity} (.00616) and a TV-topic bigram (.00377). \textbf{R2 (dilution):} For Kate Middleton item N57560, recent clicked titles include ``Which Royal Wore It Best? and ``Prince Harry acknowledges tensions with William; Subcategory ranks it 2 versus Full 7, consistent with strong \texttt{lifestyleroyals} matching. A separate post-hoc football item N20477 (impression 3826) follows a history that includes ``5 bold predictions for MLB's offseason; Title ranks it 2, Subcategory 230, and Full 4, illustrating taxonomy/lexical disagreement. \textbf{R3 (coverage):} For Browns item N28682, prior titles include ``Stranger Things BLOOPER REEL, ``Meghan Markle Smudged Makeup, and a wildlife story; Title/Full rank the clicked sports story 271/263. The shared failure is insufficient topic coverage or diluted topic signals, not guaranteed user disinterest. We test a validation-selected recency-weighted profile as an exploratory follow-up (Section~\ref{sec:recency}). These observations are case-level associations, not causal explanations.
+\caption{Archived clicked-item ranks within original impressions (lower is better). Numeric row IDs identify impressions, not articles/users. All cases are illustrative; $^\dagger$adds a post-hoc contrasting R2 example. They do not estimate mechanism prevalence.}\label{tab:cases}\end{table}
+\textbf{Archived illustrations.} Kardashian article N34130 ranks 23 with Full versus 85 with Title; \texttt{celebrity} contributes .00616 to its Full score. Kate article N57560 ranks 2 with Subcategory versus 7 with Full; football article N20477 ranks 2/230/4 with Title/Subcategory/Full. More views need not improve individual ranks. Browns article N28682 follows entertainment/royal/wildlife stories and ranks 271/263 with Title/Full. Limited coverage is one possible explanation, not an identified cause. These archived examples explain score arithmetic, not prevalence or reader motives.
+
 
 \subsection{Accuracy--cost trade-off and feature budget}
 \begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrr}\toprule
 View & $d$ & Matrix MB & Infer ms/imp. & nDCG@5\\\midrule
-Category &17&1.04&.182&.2784\\
-Subcategory &354&1.18&.191&.3068\\
-Title &50k&7.72&.433&.2701\\
-Full &50k&10.55&.443&.3096\\\bottomrule
+Category &17&1.04&.101&.2784\\
+Subcategory &354&1.18&.104&.3067\\
+Title &50k&7.72&.267&.2702\\
+Full &50k&10.55&.238&.3111\\\bottomrule
 \end{tabular}
-\caption{Matched sparse inference-only medians (three runs, 300 impressions) and sparse matrix storage; MB excludes runtime objects. Times are environment-specific.}\label{tab:cost}\end{table}
-Subcategory saves approximately 57\% of measured per-impression inference latency relative to Full (0.191 vs 0.443 ms), with a .00278 deficit in held-out nDCG@5. Full needs 1.16 s to fit its vectorizer and .582 s to transform the pooled article list, versus .109/.148 s for Subcategory. These numbers favor metadata when latency/storage matter, but ignore the upstream cost of editorial labeling. The recorded process-wide peak RSS is cumulative, \emph{not} an isolated model-memory comparison. Under a 1,000-feature cap, Full achieves AUC .6161 and nDCG@5 .3123, versus .6143/.3096 at the 50,000 default; 5,000 features gives .6140/.3089. These fixed-cap sensitivity runs refute the assumption that more vocabulary is uniformly better, but do not equalize actual view information.
+\caption{Current 50,000-cap run: actual dimension, sparse article storage and inference medians (three repetitions, 300 impressions). Timings are machine-dependent; MB excludes runtime objects.}\label{tab:cost}\end{table}
+Subcategory saves about 56\% of measured inference time versus Full (.104/.238 ms), with a .00441 nDCG@5 deficit. Full fit/transform takes .700/.433 s versus .062/.078 s for Subcategory. Sparse storage is 10.55 versus 1.18 MB; cumulative peak RSS is not per-model memory. Editorial-label acquisition is unmeasured. Separately, \emph{archived} cap sensitivity gave Full nDCG@5 .3123/.3089/.3096 at 1k/5k/50k. Those inspected results were not rerun or used to select the present 50k setting.
+
 
 \subsection{Recency-weighted comparator}\label{sec:recency}
 \begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{4pt}
@@ -166,18 +179,21 @@ Recency half-life 3 & .3141 & --\\
 Recency half-life 10 & .3246 & --\\
 Recency half-life 30 & .3286 & .3088\\\bottomrule
 \end{tabular}
-\caption{Validation-only half-life comparison (units: previous clicks); only the selected recency setting is reported on the previously inspected holdout. A dash is not a missing experiment claim.}\label{tab:recency}\end{table}
-To test whether recent reading should receive more weight, we replace mean pooling with exponentially decaying weights by click position, holding the full T+C+S vocabulary, candidates, and scorer fixed. Three half-lives (3, 10, 30 prior clicks) yield validation nDCG@5 of .3141, .3246, and .3286, respectively; the best validation choice is 30. Its held-out AUC/nDCG@5 are .6134/.3088, compared with .6143/.3096 for mean-pooled Full. The paired recency-minus-mean AUC difference is -.00088 [95\% CI -.00148,-.00025], while nDCG@5 is -.00085 [-.00182,.00005]. Thus the simple recency mechanism does not demonstrate top-five improvement. Table~\ref{tab:recency} documents the validation choice. The half-life counts clicked items, not wall-clock hours; it discounts older profile entries regardless of their actual publication age. Thus this negative result addresses one simple position-based decay rule, not temporal freshness in general. Because this holdout was examined in earlier analyses, the follow-up is \emph{exploratory}, despite validation-only half-life selection.
+\caption{Archived validation-only half-life comparison (units: previous clicks); only the selected recency setting is reported on the previously inspected holdout. A dash is not a missing experiment claim.}\label{tab:recency}\end{table}
+An archived exploratory run selected a 30-click half-life from 3/10/30 on validation (Table~\ref{tab:recency}). Its held-out nDCG@5 was .3088 versus the \emph{archived} mean's .3096; paired $\Delta=-.00085$ [-.00182,.00005] does not demonstrate improvement. These are not comparisons against current Table~\ref{tab:main}. Decay counts history positions, not hours or article age, and does not test temporal freshness in general.
+
 
 \subsection{Robustness and Practical Implications}
-\textbf{Mechanism and decision.} R1 (lexical--topic complementarity) matches the Kardashian case (Title 85, Full 23); R2 (topic specificity and dilution) matches Kate (Subcategory 2, Full 7) and football (Title 2, Subcategory 230); R3 (history coverage) matches the zero-history tie and Browns miss (Full 263). Attribution is descriptive rather than causal. Overall Full improves nDCG@5 over Subcategory by only +.00278 [95\% CI .00015,.00546], but requires .443 versus .191 ms/impression and 10.55 versus 1.18 MB of sparse article storage. Resource-constrained feeds may favor Subcategory-only; when richer topical coverage matters, Full offers a small average gain. The measured cost excludes editorial-label acquisition.
+\textbf{Current sensitivity checks.} Removing taxonomy under Full's frozen vocabulary/IDF lowers nDCG@5 by -.04062 [-.04358,-.03772] for candidates, -.03867 [-.04153,-.03588] for histories, and -.04048 [-.04337,-.03764] for both. Titles are re-normalized with the frozen mapping; this is not Title-only refitting. The sensitivity quantifies reliance on metadata, not its historical availability. For 1,134 empty-history impressions, popularity fallback changes nDCG@5 by -.00524 [-.02312,.01242] versus deterministic sparse ties: no demonstrated gain.
 
-\textbf{Sensitivity and validity.} The post-hoc 1,000-feature Full model reaches nDCG@5 .3123 versus .3096 at the 50,000 default, but test-inspected cap comparisons are not prospective model selection. User-cluster confidence intervals do not account for multiple subgroup inspection, future news drift or editorial metadata availability. Impression-log presence establishes candidate exposure, not publication-time availability of all article fields. MIND \texttt{news.tsv} lacks a publication timestamp for an independent metadata-time audit. A future fresh holdout, frozen configuration, and an online utility test would be required for deployment claims.
+\textbf{Operator decision and limits.} Full's modest +.00441 [.00191,.00706] top-five gain over Subcategory costs more storage and measured inference time. Full/Subcategory top-five category diversity is .6101/.5686 (distinct known categories divided by known items; $N=36,576$), while history-category novelty is .0933/.1185 ($N=35,442$ with known history taxonomy). Thus higher click ranking need not mean more discovery. These are unadjusted descriptive proxies, not satisfaction or explanation-quality judgments. MIND lacks metadata-creation/publication timestamps; no masking result certifies availability at recommendation time. Confirmation needs unused chronological data; reader utility needs a separate study.
+
 
 \section{Conclusion and Limitations}
-A matched MIND-small experiment finds that adding editorial topic views to title matching improves held-out AUC from .5541 to .6143 and nDCG@5 from .2701 to .3096. Full also beats Subcategory-only by +.00278 nDCG@5 (paired user-cluster CI [.00015,.00546]), but this small top-five gain costs substantially more sparse storage and measured inference time. For rare clicked subcategories, Full improves on Subcategory but trails Title in top-five ranking; extra views can hurt individual ranks, and empty histories remain unpersonalized. H1 is supported descriptively by Full--Title gains; H2 by Subcategory--Category gains with individual counterexamples; H3 by tied zero-history ranking and coverage failures. An exploratory recency-weighted Full baseline selected on validation (30-click half-life) gives test nDCG@5 .3088, not an improvement over .3096 mean pooling. History-bin CIs show detectable Full--Subcategory top-five benefit only for 21+ prior clicks among the prespecified bins, while rare-topic analysis is post hoc. These results concern one deterministic sparse scorer on a previously inspected internal holdout, not neural superiority, publication-time certification, or deployment utility.
+The real-data rerun finds Full nDCG@5 .3111 versus Title .2702, MostPop .2057 and validation-selected BPR .2075 on identical held-out candidates. Same-run Full--MostPop is +.10536 [.10143,.10941]; Full--Subcategory is +.00441 [.00191,.00706], a modest gain with higher sparse serving cost. BPR's train-unseen user/item coverage limits its interpretation. Metadata masking hurts ranking, while popularity fallback does not demonstrate an empty-history gain. Topic overlap supports an associative signal; archived cases/slices and the negative recency result remain separate historical diagnostics. The rerun does not reproduce every archived point estimate bitwise, and the discrepancy is unresolved. All results concern a previously inspected internal holdout, conditional single-seed uncertainty and unverified metadata-time availability; they establish neither neural superiority nor deployment utility.
 
-\noindent\textit{AI use:} ChatGPT assisted with code auditing, evaluation scripts, figures, and manuscript editing. All reported empirical figures are derived from supplied MIND-small experiment outputs; no new neural runs or unavailable publication timestamps are claimed.
+
+\noindent\textit{AI use:} ChatGPT assisted with code, figures and manuscript editing. Headline results use the verified rerun; archived diagnostics are labeled. No neural training or metadata-time verification is claimed.
 \clearpage
 \bibliography{references}
 \end{document}
