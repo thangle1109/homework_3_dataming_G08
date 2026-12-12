@@ -128,6 +128,16 @@ python scripts/make_summary.py
 
 Enable `--bpr` in the follow-up runner to fit a seeded CPU BPR matrix-factorization baseline on training histories and clicked training candidates. Its factors, epochs, learning rate, regularization and sampled triples per epoch are configurable. Defaults are untuned starting settings. Users without a fitted embedding use train-only MostPop; unknown items receive zero latent scores for fitted users. Sparse profiles instead use the supplied impression histories, so compare their signal access and coverage carefully.
 
+### Validation-only BPR selection
+
+Choose a BPR training budget using training data and the earlier development half only:
+
+```bash
+python scripts/select_bpr.py --data-root "$PWD/MIND_DATA" --out results/runs/another_run/bpr_selection.json
+```
+
+The fixed grid compares 0.5M/5M/20M sampled triples and selects validation nDCG@5, then AUC, then the smaller budget. It never fits or scores on later-half impressions. Labels determine mixed-label eligibility before the chronological halves are formed. Use the selected configuration for assessment and a new output path; this limited search does not demonstrate convergence.
+
 ## 5. Repository structure
 
 ```text
