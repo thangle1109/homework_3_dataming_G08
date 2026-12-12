@@ -157,7 +157,7 @@ pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
 
-`CITATION.cff` provides citation metadata. See [`docs/LICENSING.md`](docs/LICENSING.md) for attribution and rights notes; no blanket code license is asserted. This is a **Data Mining HW03 coursework project**, not a peer-reviewed published paper. The work uses the official MIND dataset, which remains governed by Microsoft's terms.
+`CITATION.cff` provides citation metadata with author names awaiting verification. The existing MIT [`LICENSE`](LICENSE) is retained; see [`docs/LICENSING.md`](docs/LICENSING.md) for contributor and third-party scope that still needs verification. This is a **Data Mining HW03 coursework project**, not a peer-reviewed published paper. The work uses the official MIND dataset, which remains governed by Microsoft's terms.
 
 ## 8. Acknowledgments
 

@@ -1,7 +1,7 @@
 # Pre-push checklist
 
 - [ ] Verify all group members approve publishing their original code.
-- [ ] Identify original/upstream source licenses and group member permissions; only then add a LICENSE.
+- [ ] Verify the scope of the existing MIT `LICENSE`, original/upstream terms and group-member permissions; retain third-party notices.
 - [ ] Update verified author/maintainer names in `CITATION.cff`.
 - [ ] Review contents for credentials, personal data, access tokens, and absolute paths.
 - [ ] Confirm the source dataset's licensing rules; do not publish MIND TSVs.
