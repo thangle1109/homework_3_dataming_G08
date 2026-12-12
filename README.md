@@ -154,6 +154,10 @@ The JSON includes logged validation/test composition, train-unseen candidate sli
 
 Repeat `--score-csv PATH` for independently trained baselines with CSV columns exactly `split,impression_id,news_id,model,score`. Every imported model must cover all original candidates in both `validation` and `test`. Missing, duplicate, unexpected and nonfinite scores and built-in name collisions are rejected. Accepted models enter the same metrics, diagnostics and paired intervals. The importer cannot verify their training/tuning provenance and supplies no neural training or neural performance by itself.
 
+### Frozen evaluation execution
+
+For an unused chronological assessment, use paired `--validation-behaviors PATH --test-behaviors PATH` and repeatable `--evaluation-news PATH`, then follow [the freeze/check/evaluate workflow](docs/FRESH_HOLDOUT.md). It binds the command's data roles, code/configuration/dependency hashes and environment to a one-use execution receipt. A receipt is consumed even when a run fails. These records cannot prove blindness or prevent out-of-band reruns. MIND-large may overlap inspected MIND-small impressions; changing the dataset name or seed does not establish freshness.
+
 ## 5. Repository structure
 
 ```text
