@@ -135,14 +135,26 @@ def sparse_scores(row,candidate_X,lookup,history_X=None):
     if valid and hx:scores[valid]=(candidate_X[[loc[j] for j in valid]]@profile.T).toarray().ravel()
     return scores
 
-def evaluate_ranker(rows,score_fn):
-    arr=np.empty((len(rows),len(METRICS)))
+def top_five_quality(row,scores,news):
+    """Descriptive taxonomy diversity and novelty, not satisfaction/explanation quality."""
+    order=np.argsort(-np.asarray(scores),kind='stable')[:5]
+    cats=[news.get(row['candidates'][int(j)][0],{}).get('category','') for j in order]
+    known=[c for c in cats if c]
+    hist={news.get(n,{}).get('category','') for n in row['history']}-{''}
+    # Unknown categories are omitted rather than counted as novel categories.
+    diversity=len(set(known))/len(known) if known else np.nan
+    novelty=sum(c not in hist for c in known)/len(known) if known and hist else np.nan
+    return np.asarray([diversity,novelty],dtype=float)
+
+def evaluate_ranker(rows,score_fn,news):
+    arr=np.empty((len(rows),len(METRICS)));quality=np.empty((len(rows),2))
     for i,row in enumerate(rows):
         scores=np.asarray(score_fn(row),dtype=float)
         if scores.shape!=(len(row['candidates']),) or not np.isfinite(scores).all():
             raise ValueError('Ranker must return one finite score per candidate in original order')
         arr[i]=metrics([y for _,y in row['candidates']],scores)
-    return arr
+        quality[i]=top_five_quality(row,scores,news)
+    return arr,quality
 
 def user_bootstrap_models(arrays,users,bootstrap,seed):
     """One shared user resample supplies means and every paired contrast cheaply."""
@@ -200,6 +212,72 @@ def uncertainty_summary(arrays,users,bootstrap,seed,primary_names=None,scope='pr
                 for z,m in enumerate(METRICS)}
     return intervals,comparisons,stability
 
+def composition_summary(rows,news,train_news):
+    candidate_ids={n for row in rows for n,_ in row['candidates']}
+    candidate_count=sum(len(row['candidates']) for row in rows)
+    clicked=Counter(news.get(n,{}).get('category','unknown') for row in rows for n,y in row['candidates'] if y)
+    hist=np.asarray([len(row['history']) for row in rows])
+    return {'impressions':len(rows),'users':len({r['user'] for r in rows}),
+        'candidate_exposures':candidate_count,'unique_candidate_items':len(candidate_ids),
+        'train_unseen_candidate_exposures':sum(n not in train_news for row in rows for n,_ in row['candidates']),
+        'train_unseen_positive_exposures':sum(n not in train_news for row in rows for n,y in row['candidates'] if y),
+        'mean_candidates':candidate_count/len(rows),'mean_history_length':float(hist.mean()),
+        'zero_history_share':float(np.mean(hist==0)),'history_21plus_share':float(np.mean(hist>=21)),
+        'clicked_category_counts':dict(sorted(clicked.items()))}
+
+def topic_overlap_diagnostics(rows,news):
+    """Association of history taxonomy overlap with click, without a causal claim."""
+    output={}
+    for field in ('category','subcategory'):
+        auc=[];positive=[];negative=[]
+        for row in rows:
+            hist={news.get(n,{}).get(field,'') for n in row['history']}-{''}
+            if not hist:continue
+            yy=[y for _,y in row['candidates']]
+            scores=[float(news.get(n,{}).get(field,'') in hist) for n,_ in row['candidates']]
+            positive.append(float(np.mean([s for s,y in zip(scores,yy) if y])))
+            negative.append(float(np.mean([s for s,y in zip(scores,yy) if not y])))
+            # Binary-score AUC: P(pos=1,neg=0) + half the tied pairs.
+            auc.append(.5+.5*(positive[-1]-negative[-1]))
+        output[field]={'eligible_impressions':len(auc),
+            'mean_within_impression_overlap_auc':float(np.mean(auc)) if auc else None,
+            'mean_clicked_overlap_share':float(np.mean(positive)) if positive else None,
+            'mean_nonclicked_overlap_share':float(np.mean(negative)) if negative else None}
+    return {'scope':'Exploratory association; taxonomy overlap is a model signal, not a causal explanation',**output}
+
+def category_history_diagnostics(rows,news,arrays,bootstrap,seed,min_impressions):
+    categories=np.asarray([news.get(next(n for n,y in r['candidates'] if y),{}).get('category','unknown') for r in rows])
+    high=np.asarray([len(r['history'])>=21 for r in rows]);users=np.asarray([r['user'] for r in rows])
+    output={'scope':'Exploratory category stratification; cannot isolate a causal history effect',
+        'category_assignment':'category of first clicked candidate in original order, one stratum per impression',
+        'high_history_definition':'at least 21 raw history IDs','minimum_high_history_impressions_for_ci':min_impressions,
+        'categories':{},'common_category_standardized_point_differences':{}}
+    references=[(aa,bb) for aa,bb in [('full','subcategory_only'),('full','title')] if aa in arrays and bb in arrays]
+    eligible=[]
+    for category in sorted(set(categories)):
+        category_mask=categories==category;hi=category_mask&high;lo=category_mask&~high
+        entry={'high_history_impressions':int(hi.sum()),'other_history_impressions':int(lo.sum()),
+            'high_history_metrics':{m:grouped_metric(arr,np.flatnonzero(hi)) for m,arr in arrays.items()},
+            'other_history_metrics':{m:grouped_metric(arr,np.flatnonzero(lo)) for m,arr in arrays.items()},
+            'high_history_comparisons':{}}
+        if hi.sum()>=min_impressions:
+            for aa,bb in references:
+                entry['high_history_comparisons'][f'{aa}_minus_{bb}']=cluster_ci(arrays[aa][hi],arrays[bb][hi],users[hi],bootstrap,seed)
+        if hi.any() and lo.any():eligible.append((category_mask,hi,lo))
+        output['categories'][str(category)]=entry
+    # Both groups get the same pooled category weights; point diagnostics only.
+    total=sum(int(mask.sum()) for mask,_,_ in eligible)
+    if total:
+        for aa,bb in references:
+            result={}
+            for name,z in [('history_21plus',1),('other_history',2)]:
+                value=sum(entry[0].sum()/total*np.nanmean(arrays[aa][entry[z]]-arrays[bb][entry[z]],axis=0)
+                    for entry in eligible)
+                result[name]=dict(zip(METRICS,[float(v) for v in value]))
+            output['common_category_standardized_point_differences'][f'{aa}_minus_{bb}']=result
+    output['standardization_note']='Descriptive point differences on categories represented in both groups, weighted by their pooled impression counts; no CI or causal interpretation'
+    return output
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-root',type=Path,required=True,help='Directory containing MINDsmall_train and MINDsmall_dev')
@@ -217,6 +295,7 @@ def main():
     p.add_argument('--metadata-sensitivity',action='store_true',help='Mask candidate/history taxonomy fields under the frozen Full vocabulary')
     p.add_argument('--bootstrap-stability',type=int,default=0,help='Opt-in larger resample count, e.g. 2000, for Monte Carlo interval sensitivity')
     p.add_argument('--pairwise-scope',choices=['primary','all'],default='primary',help='Primary = six base views, MostPop, and optional BPR; all also compares extra variants/caps')
+    p.add_argument('--category-min-impressions',type=int,default=30,help='Minimum high-history impressions for category-stratified CIs')
     p.add_argument('--bpr',action='store_true',help='Fit optional train-only BPR-MF baseline')
     p.add_argument('--bpr-factors',type=int,default=32)
     p.add_argument('--bpr-epochs',type=int,default=5)
@@ -227,6 +306,7 @@ def main():
     a=p.parse_args();root=a.data_root.expanduser().resolve();out=a.out_dir.resolve();out.mkdir(parents=True,exist_ok=True)
     if a.bootstrap<1:p.error('--bootstrap must be positive')
     if a.bootstrap_stability and a.bootstrap_stability<=a.bootstrap:p.error('--bootstrap-stability must exceed --bootstrap')
+    if a.category_min_impressions<2:p.error('--category-min-impressions must be at least 2')
     if bool(a.validation_behaviors)!=bool(a.test_behaviors):p.error('Supply both --validation-behaviors and --test-behaviors')
     if a.metadata_sensitivity and 'full' not in a.views:p.error('--metadata-sensitivity requires full in --views')
     train_dir=root/'MINDsmall_train';dev_dir=root/'MINDsmall_dev'
@@ -301,25 +381,28 @@ def main():
         'news_precedence':'train first, then first evaluation source containing an unseen ID; conflicting later versions ignored',
         'news_merge_sources':news_merge_audit,
         'claim':'Do not assert article publication-time availability or full absence of temporal leakage.'}}
-    test_metric={};val_metric={};models={}
-    def register_model(name,split_arrays,definition):
+    test_metric={};val_metric={};models={};feed_quality={}
+    def register_model(name,split_arrays,split_quality,definition):
         for split,arr in split_arrays.items():
             output['metrics'].setdefault(name,{})[split]={k:round(float(np.nanmean(arr[:,j])),7) for j,k in enumerate(METRICS)}
         test_metric[name]=split_arrays['test'];val_metric[name]=split_arrays['validation']
+        feed_quality[name]={split:{key:{'mean':float(np.nanmean(q[:,j])) if np.isfinite(q[:,j]).any() else None,
+            'eligible_impressions':int(np.isfinite(q[:,j]).sum())} for j,key in enumerate(('category_diversity_at5','history_category_novelty_at5'))}
+            for split,q in split_quality.items()}
         output['model_definitions'][name]=definition
-    pop_arrays={}
+    pop_arrays={};pop_quality={}
     for split,rows in [('validation',val),('test',test)]:
-        pop_arrays[split]=evaluate_ranker(rows,lambda r:popularity_scores(r,pop))
-    register_model('MostPop',pop_arrays,{'fit':'official train history-click occurrences plus positive candidate exposures only',
+        pop_arrays[split],pop_quality[split]=evaluate_ranker(rows,lambda r:popularity_scores(r,pop),all_news)
+    register_model('MostPop',pop_arrays,pop_quality,{'fit':'official train history-click occurrences plus positive candidate exposures only',
         'scoring':'article click count; unseen items get 0; ties retain candidate order'})
     if a.bpr:
         from bpr_baseline import BPRBaseline
         bpr=BPRBaseline(factors=a.bpr_factors,epochs=a.bpr_epochs,learning_rate=a.bpr_learning_rate,
             regularization=a.bpr_regularization,samples_per_epoch=a.bpr_samples_per_epoch,seed=a.seed).fit(train_behavior)
-        bpr_arrays={}
+        bpr_arrays={};bpr_quality={}
         for split,rows in [('validation',val),('test',test)]:
-            bpr_arrays[split]=evaluate_ranker(rows,bpr.scores)
-        register_model('BPR',bpr_arrays,bpr.metadata())
+            bpr_arrays[split],bpr_quality[split]=evaluate_ranker(rows,bpr.scores,all_news)
+        register_model('BPR',bpr_arrays,bpr_quality,bpr.metadata())
     budgets=[a.max_features]+[v for v in a.feature_budgets if v!=a.max_features]
     for budget in budgets:
         for v in a.views:
@@ -331,9 +414,10 @@ def main():
             begin=time.perf_counter()
             X=vect.transform([view_text(all_news[nid],v) for nid in ids]).tocsr()
             transform=time.perf_counter()-begin
-            scoring_begin=time.perf_counter();metrics_by_split={};selected={}
+            scoring_begin=time.perf_counter();metrics_by_split={};quality_by_split={};selected={}
             for split_name,rows in [('validation',val),('test',test)]:
                 arr=np.full((len(rows),4),np.nan)
+                quality=np.full((len(rows),2),np.nan)
                 for i,r in enumerate(rows):
                     hist_ix=[lookup[n] for n in r['history'] if n in lookup]
                     profile=sparse.csr_matrix(X[hist_ix].mean(axis=0)) if hist_ix else sparse.csr_matrix((1,X.shape[1]))
@@ -344,6 +428,7 @@ def main():
                     if valid and hist_ix:scores[valid]=(X[[loc[j] for j in valid]]@profile.T).toarray().ravel()
                     yy=[y for _,y in r['candidates']]
                     arr[i]=metrics(yy,scores)
+                    quality[i]=top_five_quality(r,scores,all_news)
                     if split_name=='test':
                         # Case evidence is indexed by (impression_id, clicked ID), not by ID alone.
                         for j,(nid,label) in enumerate(r['candidates']):
@@ -361,6 +446,7 @@ def main():
                             if y:
                                 selected[(i,nid)]=rank_of(yy,scores,j)
                 metrics_by_split[split_name]=arr
+                quality_by_split[split_name]=quality
                 output['metrics'].setdefault(kind,{})[split_name]={k:round(float(np.nanmean(arr[:,j])),7) for j,k in enumerate(METRICS)}
             score_sec=time.perf_counter()-scoring_begin
             output['costs'][kind]={'fit_seconds':round(build,3),'transform_all_news_seconds':round(transform,3),
@@ -368,15 +454,17 @@ def main():
                 'vocab_size':len(vect.vocabulary_),'matrix_nonzeros':int(X.nnz),'matrix_megabytes':round((X.data.nbytes+X.indices.nbytes+X.indptr.nbytes)/1e6,3),
                 'process_peak_rss_mb_since_start':mem_mb(),
                 'note':'RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison'}
-            register_model(kind,metrics_by_split,{'fit':'official train news only',
+            register_model(kind,metrics_by_split,quality_by_split,{'fit':'official train news only',
                 'view':v,'max_features':budget,'scoring':'mean history TF-IDF dot candidate; empty history gives all-zero scores'})
             if a.zero_history_fallback:
-                fallback_arrays={}
+                fallback_arrays={};fallback_quality={}
                 for split,rows in [('validation',val),('test',test)]:
                     mask=np.asarray([not r['history'] for r in rows])
                     fallback_arrays[split]=metrics_by_split[split].copy()
                     fallback_arrays[split][mask]=pop_arrays[split][mask]
-                register_model(kind+'_mostpop_fallback',fallback_arrays,
+                    fallback_quality[split]=quality_by_split[split].copy()
+                    fallback_quality[split][mask]=pop_quality[split][mask]
+                register_model(kind+'_mostpop_fallback',fallback_arrays,fallback_quality,
                     {'base':kind,'fallback':'train-only MostPop for exactly zero raw history IDs; otherwise original sparse scores'})
             if budget==a.max_features:models[kind]=selected
             # Actual value-level example from a known test case, not a fabricated vector.
@@ -412,11 +500,11 @@ def main():
                 variants=[('full_no_candidate_metadata',title_X,X),('full_no_history_metadata',X,title_X),
                           ('full_no_metadata',title_X,title_X)]
                 for name,candidate_X,history_X in variants:
-                    split_arrays={}
+                    split_arrays={};split_quality={}
                     for split,rows in [('validation',val),('test',test)]:
-                        split_arrays[split]=evaluate_ranker(rows,
-                            lambda row:sparse_scores(row,candidate_X,lookup,history_X))
-                    register_model(name,split_arrays,{'fit':'identical frozen train-fitted Full vocabulary and IDF; no refit',
+                        split_arrays[split],split_quality[split]=evaluate_ranker(rows,
+                            lambda row:sparse_scores(row,candidate_X,lookup,history_X),all_news)
+                    register_model(name,split_arrays,split_quality,{'fit':'identical frozen train-fitted Full vocabulary and IDF; no refit',
                         'candidate_metadata_masked':name!='full_no_history_metadata',
                         'history_metadata_masked':name!='full_no_candidate_metadata',
                         'masking':'category/subcategory fields omitted before transform; title vectors re-normalized by frozen vectorizer',
@@ -431,10 +519,18 @@ def main():
         test_metric,users,a.bootstrap,a.seed,primary_names,a.pairwise_scope,a.bootstrap_stability)
     groups={'history_0':history_len==0,'history_1_5':(history_len>=1)&(history_len<=5),
             'history_6_20':(history_len>=6)&(history_len<=20),'history_21plus':history_len>=21,
-            'rare_positive_subcategory':rare,'frequent_positive_subcategory':~rare}
+            'rare_positive_subcategory':rare,'frequent_positive_subcategory':~rare,
+            'any_train_unseen_news_positive':np.asarray([any(n not in train_news and y for n,y in r['candidates']) for r in test]),
+            'any_train_unseen_interaction_positive':np.asarray([any(n not in pop and y for n,y in r['candidates']) for r in test]),
+            'any_train_unseen_news_candidate':np.asarray([any(n not in train_news for n,_ in r['candidates']) for r in test])}
+    definitions={'rare_positive_subcategory':'First clicked subcategory train positive-exposure count <= train subcategory median',
+        'frequent_positive_subcategory':'Complement of rare_positive_subcategory',
+        'any_train_unseen_news_positive':'At least one clicked candidate ID absent from train news.tsv; not necessarily new in wall-clock time',
+        'any_train_unseen_interaction_positive':'At least one clicked candidate ID absent from train history and positive candidate interactions',
+        'any_train_unseen_news_candidate':'At least one candidate ID absent from train news.tsv'}
     for group,mask in groups.items():
         ix=np.flatnonzero(mask)
-        output['slices'][group]={'n_impressions':len(ix),'definition':'Rare means train positive-count <= train subcategory median' if group.startswith('rare') else '',
+        output['slices'][group]={'n_impressions':len(ix),'definition':definitions.get(group,'Raw history-ID count bin'),
                                   'metrics':{m:grouped_metric(arr,ix) for m,arr in test_metric.items()}}
     zero=groups['history_0']
     output['diagnostics']['zero_history_fallback']={'status':'completed' if a.zero_history_fallback else 'not_requested',
@@ -449,6 +545,18 @@ def main():
     if a.metadata_sensitivity:
         output['metadata_sensitivity']['comparisons']={f'{name}_minus_full':cluster_ci(test_metric[name],test_metric['full'],users,a.bootstrap,a.seed)
             for name in output['metadata_sensitivity']['variants']}
+    output['diagnostics']['composition']={split:composition_summary(rows,all_news,train_news) for split,rows in [('validation',val),('test',test)]}
+    val_ids={n for row in val for n,_ in row['candidates']};test_ids={n for row in test for n,_ in row['candidates']}
+    output['diagnostics']['composition']['validation_test_candidate_item_jaccard']=len(val_ids&test_ids)/len(val_ids|test_ids)
+    output['diagnostics']['composition']['scope']='Descriptive logged candidate/history/category composition, not an estimate of distribution-shift causality'
+    primary_arrays={name:arr for name,arr in test_metric.items() if name in primary_names}
+    output['diagnostics']['category_history']=category_history_diagnostics(test,all_news,primary_arrays,
+        a.bootstrap,a.seed,a.category_min_impressions)
+    output['diagnostics']['topic_overlap']=topic_overlap_diagnostics(test,all_news)
+    output['diagnostics']['feed_quality']={'scope':'Descriptive taxonomy proxies; no claim about reader satisfaction, explanation quality or causal benefit',
+        'category_diversity_at5':'Distinct known categories divided by known-category items among the first min(5,candidate count) ranked candidates',
+        'history_category_novelty_at5':'Share of known top-five categories absent from known history categories; undefined for empty/unknown taxonomy histories',
+        'models':feed_quality}
     output['cases']={f'{a0}/{b0}':case for (a0,b0),case in actual_cases.items() if case}
     # R2 data-grounded extra case: largest rank help/hurt difference FULL vs subcategory.
     if 'full' in models and 'subcategory_only' in models:
