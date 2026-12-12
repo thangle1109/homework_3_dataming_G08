@@ -56,6 +56,33 @@ class ExperimentIntegrationTests(unittest.TestCase):
                 '--evaluation-news', str(self.news), '--out-dir', str(self.root / 'out'),
                 '--bootstrap', '12', '--max-features', '100', '--debug-limit', '16', '--synthetic']
 
+    def test_complete_run_exports_same_run_evidence(self):
+        command = self.command() + ['--feature-budgets', '20', '--bootstrap-stability', '24',
+                                   '--zero-history-fallback', '--metadata-sensitivity',
+                                   '--category-min-impressions', '2', '--bpr', '--bpr-factors', '4',
+                                   '--bpr-epochs', '1', '--bpr-samples-per-epoch', '32']
+        completed = subprocess.run(command, capture_output=True, text=True, timeout=90)
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        output = self.root / 'out'
+        result = json.loads((output / 'followups_results.json').read_text())
+        self.assertTrue(result['protocol']['debug_not_for_paper'])
+        self.assertTrue(result['protocol']['synthetic_not_for_paper'])
+        self.assertEqual(result['counts']['train_impressions'], 3)
+        self.assertEqual(result['counts']['test_impressions'], 4)
+        self.assertEqual(len(result['comparisons']), 28)  # 6 views + MostPop + BPR
+        self.assertIn('nDCG@5', result['comparisons']['full_minus_MostPop']['metrics'])
+        self.assertEqual(set(result['metric_cis']), set(result['metrics']))
+        self.assertEqual(result['bootstrap_stability']['status'], 'completed')
+        self.assertEqual(len(result['metadata_sensitivity']['variants']), 3)
+        self.assertIn('full_cap20', result['metrics'])
+        cold = result['slices']['history_0']['metrics']
+        self.assertEqual(cold['full']['AUC'], .5)
+        self.assertEqual(cold['full_mostpop_fallback'], cold['MostPop'])
+        self.assertTrue(result['diagnostics'])
+        self.assertIn('BPR', result['model_definitions'])
+        for filename in ['pairwise_ci.csv', 'metric_ci.csv', 'costs.csv', 'case_evidence.json', 'NOT_FOR_PAPER.txt']:
+            self.assertTrue((output / filename).is_file(), filename)
+
     def test_empty_history_fallback_matches_popularity_only_on_empty_histories(self):
         command = self.command() + ['--feature-budgets', '20', '--zero-history-fallback']
         completed = subprocess.run(command, capture_output=True, text=True, timeout=90)

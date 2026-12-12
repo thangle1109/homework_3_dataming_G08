@@ -9,7 +9,10 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from itertools import combinations
 from pathlib import Path
-import resource
+try:
+    import resource
+except ImportError:  # Windows has no standard-library peak-RSS API.
+    resource = None
 import numpy as np
 import scipy
 import sklearn
@@ -78,6 +81,7 @@ def metrics(y,s):
     return np.array([auc,mr,*nd],dtype=np.float64)
 
 def mem_mb():
+    if resource is None:return None
     v=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return round(v/(1024 if sys.platform.startswith('linux') else 1024*1024),1)
 
