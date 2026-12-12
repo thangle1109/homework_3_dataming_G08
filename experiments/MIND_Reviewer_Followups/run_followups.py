@@ -204,7 +204,13 @@ def main():
     p.add_argument('--test-behaviors',type=Path,help='Explicit future/held-back TSV; never automatically establishes freshness')
     p.add_argument('--evaluation-news',action='append',type=Path,default=[],help='Additional evaluation news TSV (repeatable); never used to fit')
     p.add_argument('--bootstrap-stability',type=int,default=0,help='Opt-in larger resample count, e.g. 2000, for Monte Carlo interval sensitivity')
-    p.add_argument('--pairwise-scope',choices=['primary','all'],default='primary',help='Primary = six base views, MostPop; all also compares extra variants/caps')
+    p.add_argument('--pairwise-scope',choices=['primary','all'],default='primary',help='Primary = six base views, MostPop, and optional BPR; all also compares extra variants/caps')
+    p.add_argument('--bpr',action='store_true',help='Fit optional train-only BPR-MF baseline')
+    p.add_argument('--bpr-factors',type=int,default=32)
+    p.add_argument('--bpr-epochs',type=int,default=5)
+    p.add_argument('--bpr-learning-rate',type=float,default=.05)
+    p.add_argument('--bpr-regularization',type=float,default=.01)
+    p.add_argument('--bpr-samples-per-epoch',type=int,default=100000)
     p.add_argument('--synthetic',action='store_true',help='Mark explicitly synthetic inputs; their numbers are never research evidence')
     a=p.parse_args();root=a.data_root.expanduser().resolve();out=a.out_dir.resolve();out.mkdir(parents=True,exist_ok=True)
     if a.bootstrap<1:p.error('--bootstrap must be positive')
@@ -268,7 +274,7 @@ def main():
         'bootstrap_cluster':'user','bootstrap':a.bootstrap,
         'bootstrap_pairwise_scope':a.pairwise_scope,'bootstrap_stability':a.bootstrap_stability,
         'uncertainty_scope':'conditional on fixed fitted models and observed users; excludes training/rerun variance and multiplicity correction',
-        'training_behavior_filter':'all deduplicated valid training rows retained, including single-class/empty candidate sets; histories count toward popularity',
+        'training_behavior_filter':'all deduplicated valid training rows retained, including single-class/empty candidate sets; histories count toward popularity/BPR',
         'evaluation_behavior_filter':'deduplicated impressions with at least one positive and one negative candidate',
         'seed':a.seed,'ngram_range':[1,2],'max_features':a.max_features,
         'score':'mean-pooled TF-IDF history dot candidate'},
@@ -293,6 +299,14 @@ def main():
         pop_arrays[split]=evaluate_ranker(rows,lambda r:popularity_scores(r,pop))
     register_model('MostPop',pop_arrays,{'fit':'official train history-click occurrences plus positive candidate exposures only',
         'scoring':'article click count; unseen items get 0; ties retain candidate order'})
+    if a.bpr:
+        from bpr_baseline import BPRBaseline
+        bpr=BPRBaseline(factors=a.bpr_factors,epochs=a.bpr_epochs,learning_rate=a.bpr_learning_rate,
+            regularization=a.bpr_regularization,samples_per_epoch=a.bpr_samples_per_epoch,seed=a.seed).fit(train_behavior)
+        bpr_arrays={}
+        for split,rows in [('validation',val),('test',test)]:
+            bpr_arrays[split]=evaluate_ranker(rows,bpr.scores)
+        register_model('BPR',bpr_arrays,bpr.metadata())
     budgets=[a.max_features]+[v for v in a.feature_budgets if v!=a.max_features]
     for budget in budgets:
         for v in a.views:
@@ -372,7 +386,7 @@ def main():
             output['costs'][kind]['inference_timing_sample_impressions']=len(sample)
             X=None;vect=None
     print('Calculating user-cluster paired confidence intervals',flush=True)
-    primary_names=['MostPop']+VIEWS
+    primary_names=['MostPop','BPR']+VIEWS
     output['metric_cis'],output['comparisons'],output['bootstrap_stability']=uncertainty_summary(
         test_metric,users,a.bootstrap,a.seed,primary_names,a.pairwise_scope,a.bootstrap_stability)
     groups={'history_0':history_len==0,'history_1_5':(history_len>=1)&(history_len<=5),

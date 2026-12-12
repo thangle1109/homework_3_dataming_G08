@@ -124,6 +124,10 @@ python scripts/make_summary.py
 
 **Reproduction scope:** smoke tests use synthetic fixtures and do **not** reproduce the research metrics. The [`results/reference/`](results/reference/) directory contains archived output from actual MIND-small runs, while large per-candidate score CSVs and MIND data are excluded. Run the experiments locally to regenerate those outputs. Details of which artifact supports each claim are in [`docs/RESULTS_PROVENANCE.md`](docs/RESULTS_PROVENANCE.md).
 
+### Train-only BPR baseline
+
+Enable `--bpr` in the follow-up runner to fit a seeded CPU BPR matrix-factorization baseline on training histories and clicked training candidates. Its factors, epochs, learning rate, regularization and sampled triples per epoch are configurable. Defaults are untuned starting settings. Users without a fitted embedding use train-only MostPop; unknown items receive zero latent scores for fitted users. Sparse profiles instead use the supplied impression histories, so compare their signal access and coverage carefully.
+
 ## 5. Repository structure
 
 ```text
