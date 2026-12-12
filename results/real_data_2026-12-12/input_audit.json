@@ -1,0 +1,141 @@
+{
+  "created_at_utc": "2026-12-11T19:01:47.708306+00:00",
+  "scope": "Aggregate verification of downloaded MIND-small inputs before model-result interpretation; no raw IDs or article content included",
+  "data_root": "MIND_DATA",
+  "split_convention": "Same eligible chronological dev half split as run_followups.py; existing holdout remains exploratory",
+  "counts": {
+    "train_news": 51282,
+    "dev_news": 42416,
+    "combined_unique_news": 65238,
+    "train_impressions": 156965,
+    "eligible_dev_impressions": 73152,
+    "validation_impressions": 36576,
+    "test_impressions": 36576,
+    "test_unique_users": 28445,
+    "train_labeled_candidate_exposures": 5843444,
+    "train_positive_candidate_exposures": 236344
+  },
+  "chronology": {
+    "train_first": "2019-11-09T00:00:19",
+    "train_last": "2019-11-14T23:59:13",
+    "validation_first": "2019-11-15T00:00:01",
+    "validation_last": "2019-11-15T09:47:21",
+    "test_first": "2019-11-15T09:47:22",
+    "test_last": "2019-11-15T23:58:03",
+    "strict_train_before_validation": true,
+    "strict_validation_before_test": true,
+    "publication_or_metadata_availability_verified": false
+  },
+  "news_union": {
+    "overlapping_news_ids": 28460,
+    "conflicting_metadata_records": 0,
+    "precedence": "train fields retained when an article ID occurs in both catalogs"
+  },
+  "article_resolution": {
+    "train": {
+      "candidate_exposures": 5843444,
+      "history_id_occurrences": 5107639,
+      "unresolved_candidate_exposures": {
+        "count": 0,
+        "denominator": 5843444,
+        "fraction": 0.0,
+        "percent": 0.0
+      },
+      "unresolved_history_id_occurrences": {
+        "count": 0,
+        "denominator": 5107639,
+        "fraction": 0.0,
+        "percent": 0.0
+      },
+      "zero_raw_history_impressions": {
+        "count": 3238,
+        "denominator": 156965,
+        "fraction": 0.02062880259930558,
+        "percent": 2.062880259930558
+      }
+    },
+    "validation": {
+      "candidate_exposures": 1338100,
+      "history_id_occurrences": 1170202,
+      "unresolved_candidate_exposures": {
+        "count": 0,
+        "denominator": 1338100,
+        "fraction": 0.0,
+        "percent": 0.0
+      },
+      "unresolved_history_id_occurrences": {
+        "count": 0,
+        "denominator": 1170202,
+        "fraction": 0.0,
+        "percent": 0.0
+      },
+      "zero_raw_history_impressions": {
+        "count": 1080,
+        "denominator": 36576,
+        "fraction": 0.02952755905511811,
+        "percent": 2.952755905511811
+      }
+    },
+    "test": {
+      "candidate_exposures": 1402898,
+      "history_id_occurrences": 1192312,
+      "unresolved_candidate_exposures": {
+        "count": 0,
+        "denominator": 1402898,
+        "fraction": 0.0,
+        "percent": 0.0
+      },
+      "unresolved_history_id_occurrences": {
+        "count": 0,
+        "denominator": 1192312,
+        "fraction": 0.0,
+        "percent": 0.0
+      },
+      "zero_raw_history_impressions": {
+        "count": 1134,
+        "denominator": 36576,
+        "fraction": 0.031003937007874016,
+        "percent": 3.1003937007874014
+      }
+    }
+  },
+  "bpr_coverage": {
+    "catalogue_definition": "Unique article IDs among all train candidates (clicked and unclicked) plus all train histories",
+    "user_definition": "Train users having at least one positive item in train history or clicked candidates",
+    "training_catalogue_items": 51282,
+    "training_users_with_positive_interactions": 50000,
+    "test_unknown_user_impressions": {
+      "count": 32081,
+      "denominator": 36576,
+      "fraction": 0.8771052055993,
+      "percent": 87.71052055993
+    },
+    "test_candidate_exposures_outside_catalogue": {
+      "count": 420513,
+      "denominator": 1402898,
+      "fraction": 0.29974595444572594,
+      "percent": 29.974595444572593
+    },
+    "test_clicked_exposures_outside_catalogue": {
+      "count": 21437,
+      "denominator": 55474,
+      "fraction": 0.3864332840610015,
+      "percent": 38.64332840610015
+    },
+    "test_impressions_with_candidate_outside_catalogue": {
+      "count": 35793,
+      "denominator": 36576,
+      "fraction": 0.9785925196850394,
+      "percent": 97.85925196850394
+    },
+    "known_user_test_candidate_exposures_outside_catalogue": {
+      "count": 52127,
+      "denominator": 174681,
+      "fraction": 0.29841253484923946,
+      "percent": 29.841253484923946
+    },
+    "unknown_user_policy": "Train-only popularity for entire impression",
+    "unknown_item_policy_for_known_user": "Zero latent score; no embedding available",
+    "interpretation": "Catalogue absence is an embedding-coverage limit, not independent evidence of article publication freshness"
+  }
+}

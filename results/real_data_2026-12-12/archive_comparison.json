@@ -1,0 +1,42 @@
+{
+  "scope": "Current verified rerun minus archived point estimates; never interpreted as an algorithmic improvement",
+  "test_metric_differences": {
+    "category_only": {
+      "AUC": 0.0,
+      "MRR": 0.0,
+      "nDCG@5": 0.0,
+      "nDCG@10": 0.0
+    },
+    "subcategory_only": {
+      "AUC": -9.38e-05,
+      "MRR": -0.0001627,
+      "nDCG@5": -0.0001903,
+      "nDCG@10": -0.0001593
+    },
+    "title": {
+      "AUC": 0.0001181,
+      "MRR": 0.0001735,
+      "nDCG@5": 9.89e-05,
+      "nDCG@10": 0.0002174
+    },
+    "title_category": {
+      "AUC": 0.0040984,
+      "MRR": 0.0021546,
+      "nDCG@5": 0.0023441,
+      "nDCG@10": 0.0020442
+    },
+    "title_subcategory": {
+      "AUC": 0.0003296,
+      "MRR": -0.0001233,
+      "nDCG@5": 8.32e-05,
+      "nDCG@10": 0.0001135
+    },
+    "full": {
+      "AUC": 0.0012938,
+      "MRR": 0.001156,
+      "nDCG@5": 0.0014439,
+      "nDCG@10": 0.0013328
+    }
+  },
+  "explanation_status": "Unresolved: archive lacks exact input/vocabulary/IDF/runtime hashes. Do not attribute to a particular library or dataset change without evidence."
+}
