@@ -1,0 +1,43 @@
+{
+  "created_at_utc": "2026-12-12T05:17:08.540015+00:00",
+  "status": "RECENT_CODE_CHANGES_RULED_OUT_FULL_ARCHIVE_CAUSE_NOT_IDENTIFIED",
+  "headline": {
+    "archived_full_ndcg5": 0.309622,
+    "rerun_full_ndcg5": 0.3110659,
+    "absolute_gap": 0.0014439
+  },
+  "established": [
+    "Original packaged HEAD and current code produce identical saved Full metrics in the current environment on the verified downloaded data.",
+    "Three tested ARM numerical stacks give the same Full point metrics and all six feature/IDF fingerprints; none reproduces the archived Full result.",
+    "Current Full rankings are invariant to tested rounding, history order, CSR sorting and mean arithmetic variants; those do not explain its gap.",
+    "Subcategory ranking changes across numerical stacks and rounding, demonstrating separate last-bit/tie sensitivity.",
+    "The archive differs at the TF-IDF representation stage: matrix nnz and sampled normalized candidate weights differ.",
+    "The 50k cutoff has 27905 features tied at frequency2 competing for17138 slots; default argsort has no stable tie policy.",
+    "Changing cutoff tie policies materially changes vocabulary/ranking, but tested stable/heapsort policies do not reproduce archived Full nDCG.",
+    "A three-feature normalization counterfactual reproduces six archived candidate weights at their saved precision; this is not proof of the original fitted vocabulary."
+  ],
+  "not_established": [
+    "Which exact package version, hardware backend, input snapshot, or executed-source difference produced the archived Full representation.",
+    "That archived Full used the tested stable/heapsort policies, or omitted exactly the three counterfactual features.",
+    "That the higher rerun score represents a model improvement or independent confirmation."
+  ],
+  "needed_for_exact_attribution": [
+    "Archived fitted vocabulary and IDF (or full fitted vectorizer)",
+    "Archived source snapshot and exact package/platform information",
+    "Original raw news/behavior file hashes or files"
+  ],
+  "production_unchanged": true,
+  "experiment_root": "results/runs/reproduction_investigation",
+  "evidence_files": [
+    "code_control.json",
+    "environment_controls.json",
+    "score_sensitivity.json",
+    "cutoff_controls.json"
+  ],
+  "diagnostic_tool_hashes": {
+    "tools/reproduction/cutoff_sorts.py": "be4ff2644811f31ae147d4c1922c83174884debdf233ecafb782c3124748f173",
+    "tools/reproduction/probe.py": "f0a87821b37d901e1c7314791e9d993e7b92052b55bd306e3462240d1234e205",
+    "tools/reproduction/replay_selection.py": "84b7bef9671efb8d76a096f89819c247b1749976f6e4d4307454958b1f7c4651",
+    "tools/reproduction/score_cutoff_sorts.py": "11237b3f74309d6daa096a2b908db09c66de4199d6541363aae1d2a5a0500004"
+  }
+}

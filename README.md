@@ -46,6 +46,8 @@ The December 12 rerun evaluates all eight methods on the **same 36,576 later-dev
 
 **Replication distinction:** current Full nDCG@5 is **0.31107**, versus archived **0.30962**; several sparse-view estimates differ modestly. The audit matched inspected scoring/settings, split rows and current metadata, but archived text-view matrix nonzero counts differ. The exact cause is unresolved because fitted-vectorizer/raw-input/software hashes were not archived. New CIs belong to the new point estimates. See [the output audit](results/real_data_2026-12-12/output_audit.json); the [original reference results](results/reference/) are preserved.
 
+The [follow-up reproduction investigation](docs/REPRODUCTION_INVESTIGATION.md) ran the original packaged script and three numerical stacks. All produce Full nDCG@5 **0.3110659** on the current inputs, ruling out the recent runner edits and the tested version downgrades as explanations. Vocabulary-cutoff and floating-point controls identify reproducibility weaknesses, but none recovers the archived Full result; the exact archived execution remains unknown.
+
 Archived recency, feature-cap, case and subgroup findings remain separately identified in the provenance documentation. Historical NAML/NRMS/DKN numbers are not controlled comparisons.
 
 ## 3. Dataset: download official MIND-small

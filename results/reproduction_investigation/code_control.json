@@ -1,0 +1,99 @@
+{
+  "purpose": "End-to-end code-causality control: original repository HEAD code with current environment and identical downloaded full MIND-small inputs",
+  "original_commit": "c854587d03bfad9be64b596cc783a368e7486f1a",
+  "original_source_sha256": "215ae6aad5f6faec3fa75c32bba25effb17d29bf599eeadcc665eb15e793cb1d",
+  "current_source_sha256": "b4656a566b90cdd38585153fcea02beb4a1c529161be08b0ef72a59ca388b1bb",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "command": [
+    ".venv/bin/python",
+    "results/runs/reproduction_investigation/code_audit/original_head_run_followups.py",
+    "--data-root",
+    "MIND_DATA",
+    "--out-dir",
+    "results/runs/reproduction_investigation/code_audit/original_head_full",
+    "--views",
+    "full",
+    "--bootstrap",
+    "2"
+  ],
+  "notes": [
+    "Bootstrap reduced to 2 only to avoid unnecessary uncertainty recomputation; point metrics and fitting/scoring inputs unchanged.",
+    "This is original packaged HEAD source, not proven identical to the source actually executed for the archived artifacts."
+  ],
+  "counts": {
+    "train_news": 51282,
+    "all_news": 65238,
+    "train_impressions": 156965,
+    "validation_impressions": 36576,
+    "test_impressions": 36576
+  },
+  "full_metrics": {
+    "original_head_current_environment": {
+      "validation": {
+        "AUC": 0.6174515,
+        "MRR": 0.3066205,
+        "nDCG@5": 0.3322617,
+        "nDCG@10": 0.3933788
+      },
+      "test": {
+        "AUC": 0.6155661,
+        "MRR": 0.2880241,
+        "nDCG@5": 0.3110659,
+        "nDCG@10": 0.3713419
+      }
+    },
+    "current_code_verified_run": {
+      "validation": {
+        "AUC": 0.6174515,
+        "MRR": 0.3066205,
+        "nDCG@5": 0.3322617,
+        "nDCG@10": 0.3933788
+      },
+      "test": {
+        "AUC": 0.6155661,
+        "MRR": 0.2880241,
+        "nDCG@5": 0.3110659,
+        "nDCG@10": 0.3713419
+      }
+    },
+    "archived_artifact": {
+      "validation": {
+        "AUC": 0.6155641,
+        "MRR": 0.3048455,
+        "nDCG@5": 0.3296175,
+        "nDCG@10": 0.3911682
+      },
+      "test": {
+        "AUC": 0.6142723,
+        "MRR": 0.2868681,
+        "nDCG@5": 0.309622,
+        "nDCG@10": 0.3700091
+      }
+    }
+  },
+  "full_matrix_nonzeros": {
+    "original_head_current_environment": 857629,
+    "current_code_verified_run": 857629,
+    "archived_artifact": 857577
+  },
+  "original_head_equals_current_reported_points": true,
+  "original_head_equals_archive_reported_points": false,
+  "original_head_runtime_seconds": 26.345,
+  "conclusion": "The original packaged HEAD script reproduces the current Full point metrics and matrix nnz exactly to saved precision in the current environment, so edits in the working-tree runner do not explain the archived-versus-current Full gap on these inputs.",
+  "AST_checks": {
+    "load_news": true,
+    "parse_date": true,
+    "view_text": true,
+    "metrics": true,
+    "rank_of": true,
+    "sparse_explain": true,
+    "main_per_impression_scoring_loop_identical_after_removing_nonmutating_quality_diagnostic": true,
+    "tfidf_constructor_AST_identical": true
+  }
+}

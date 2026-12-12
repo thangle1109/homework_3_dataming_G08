@@ -38,5 +38,12 @@
       "nDCG@10": 0.0013328
     }
   },
-  "explanation_status": "Unresolved: archive lacks exact input/vocabulary/IDF/runtime hashes. Do not attribute to a particular library or dataset change without evidence."
+  "explanation_status": "Unresolved: archive lacks exact input/vocabulary/IDF/runtime hashes. Do not attribute to a particular library or dataset change without evidence.",
+  "followup_investigation": {
+    "report": "docs/REPRODUCTION_INVESTIGATION.md",
+    "evidence": "results/reproduction_investigation/findings.json",
+    "recent_runner_edits_explain_full_gap": false,
+    "tested_numerical_stacks_reproduce_archived_full": false,
+    "exact_archived_execution_cause": "not established"
+  }
 }
