@@ -1,0 +1,274 @@
+{
+  "data": {
+    "downloaded_at_utc": "2026-12-11T18:59:09.828291+00:00",
+    "license": "Microsoft Research License Terms; user confirmed acceptance in chat before download",
+    "source": "Public Recommenders/MIND mirror referenced by recommenders-team/recommenders datasets/mind.py",
+    "files": [
+      {
+        "url": "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_train.zip",
+        "archive": "MIND_DATA/downloads/MINDsmall_train.zip",
+        "bytes": 52994575,
+        "sha256": "6ef97a271580b98ccfc4301ada55cc639423cb0576a78b8dcfcf74a4dbcc3194",
+        "published_sha256_match": true,
+        "extracted": [
+          {
+            "path": "MIND_DATA/MINDsmall_train/news.tsv",
+            "rows": 51282,
+            "bytes": 41202121,
+            "sha256": "cd49d7da275e9c405f627d75a0de9d4ec6ad43ff8a8db5d23a447591676e09d6"
+          },
+          {
+            "path": "MIND_DATA/MINDsmall_train/behaviors.tsv",
+            "rows": 156965,
+            "bytes": 92019716,
+            "sha256": "a424547c8fa17c9ea4879c2110221c2b2f2709f4f7615ede0b0d8e4765158658"
+          }
+        ]
+      },
+      {
+        "url": "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_dev.zip",
+        "archive": "MIND_DATA/downloads/MINDsmall_dev.zip",
+        "bytes": 30948560,
+        "sha256": "d6ce515dcaa6b6d47ddf0a326eebc8a31b84735ae410285c9882ca2a06eec669",
+        "published_sha256_match": true,
+        "extracted": [
+          {
+            "path": "MIND_DATA/MINDsmall_dev/news.tsv",
+            "rows": 42416,
+            "bytes": 33519092,
+            "sha256": "e5d144667558c449d16084fe6bfa01940c2f5d5785ea9f9110292bc3b94eb822"
+          },
+          {
+            "path": "MIND_DATA/MINDsmall_dev/behaviors.tsv",
+            "rows": 73152,
+            "bytes": 42838544,
+            "sha256": "b6c460e33b1a8693252ded6e626da7d3ccf78920eea2ec11889020bb7d8443ef"
+          }
+        ]
+      }
+    ]
+  },
+  "run_plan": {
+    "created_at_utc": "2026-12-11T19:00:05.093389+00:00",
+    "scope": "exploratory real-data rerun; previously inspected MIND-small dev holdout",
+    "data": "MIND-small official train/dev files from Recommenders public mirror, verified archive hashes",
+    "validation": "earlier chronological eligible dev half (time then impression ID)",
+    "assessment": "later chronological eligible dev half; do not claim untouched/blind",
+    "models": [
+      "MostPop",
+      "BPR",
+      "category_only",
+      "subcategory_only",
+      "title",
+      "title_category",
+      "title_subcategory",
+      "full"
+    ],
+    "bpr_selection": {
+      "data": "train interactions, earlier dev validation half only",
+      "factors": 32,
+      "learning_rate": 0.05,
+      "regularization": 0.01,
+      "seed": 42,
+      "sample_budgets": [
+        500000,
+        5000000,
+        20000000
+      ],
+      "rule": "maximum validation nDCG@5; then AUC; then smaller budget"
+    },
+    "evaluation": {
+      "seed": 42,
+      "bootstrap": 500,
+      "bootstrap_stability": 2000,
+      "max_features": 50000,
+      "pairwise_scope": "primary",
+      "zero_history_fallback": true,
+      "metadata_sensitivity": true,
+      "feature_budget_repeats": false
+    },
+    "limits": [
+      "single BPR initialization; user bootstrap excludes retraining variance",
+      "no new evidence of publication or metadata availability times"
+    ]
+  },
+  "evaluation_config": {
+    "purpose": "Fill missing same-run confidence intervals and validation-selected BPR results on the already inspected MIND-small internal holdout",
+    "primary_metric": "nDCG@5",
+    "primary_contrast": "full minus subcategory_only",
+    "scope": "exploratory; no fresh or single-blind holdout claim",
+    "secondary_analysis": "All other contrasts, fallback, masking and category diagnostics are descriptive and not multiplicity adjusted",
+    "bpr_selection": {
+      "candidate_index": 2,
+      "config": {
+        "factors": 32,
+        "epochs": 200,
+        "learning_rate": 0.05,
+        "regularization": 0.01,
+        "samples_per_epoch": 100000,
+        "seed": 42
+      },
+      "requested_training_samples": 20000000,
+      "validation": {
+        "AUC": 0.5459273205550679,
+        "MRR": 0.2421576444931431,
+        "nDCG@5": 0.2480858735191168,
+        "nDCG@10": 0.315802253654429
+      }
+    },
+    "bpr_selection_record_sha256": "c933f1ca82479cd9b17222525db043672becace9aad33f613fddb28866a233fd",
+    "evaluation_command": [
+      ".venv/bin/python",
+      "experiments/MIND_Reviewer_Followups/run_followups.py",
+      "--data-root",
+      "MIND_DATA",
+      "--validation-behaviors",
+      "MIND_DATA/rerun_splits/validation_behaviors.tsv",
+      "--test-behaviors",
+      "MIND_DATA/rerun_splits/heldout_behaviors.tsv",
+      "--evaluation-news",
+      "MIND_DATA/MINDsmall_dev/news.tsv",
+      "--out-dir",
+      "results/runs/real_mind_small_2026-12-12/evaluation",
+      "--bootstrap",
+      "500",
+      "--bootstrap-stability",
+      "2000",
+      "--seed",
+      "42",
+      "--max-features",
+      "50000",
+      "--pairwise-scope",
+      "primary",
+      "--zero-history-fallback",
+      "--metadata-sensitivity",
+      "--bpr",
+      "--bpr-factors",
+      "32",
+      "--bpr-epochs",
+      "200",
+      "--bpr-learning-rate",
+      "0.05",
+      "--bpr-regularization",
+      "0.01",
+      "--bpr-samples-per-epoch",
+      "100000"
+    ],
+    "expected_outputs": [
+      "results/runs/real_mind_small_2026-12-12/evaluation/followups_results.json",
+      "results/runs/real_mind_small_2026-12-12/evaluation/pairwise_ci.csv",
+      "results/runs/real_mind_small_2026-12-12/evaluation/metric_ci.csv",
+      "results/runs/real_mind_small_2026-12-12/evaluation/costs.csv",
+      "results/runs/real_mind_small_2026-12-12/evaluation/case_evidence.json"
+    ]
+  },
+  "original_manifest_sha256": "e0715fbfd57849165493c10a797759dfb951018c21b72d22519f354bf98bfa7f",
+  "evaluation_receipt": {
+    "manifest_sha256": "e0715fbfd57849165493c10a797759dfb951018c21b72d22519f354bf98bfa7f",
+    "started_at_utc": "2026-12-11T19:03:36.150716+00:00",
+    "status": "completed",
+    "evaluation_command": [
+      ".venv/bin/python",
+      "experiments/MIND_Reviewer_Followups/run_followups.py",
+      "--data-root",
+      "MIND_DATA",
+      "--validation-behaviors",
+      "MIND_DATA/rerun_splits/validation_behaviors.tsv",
+      "--test-behaviors",
+      "MIND_DATA/rerun_splits/heldout_behaviors.tsv",
+      "--evaluation-news",
+      "MIND_DATA/MINDsmall_dev/news.tsv",
+      "--out-dir",
+      "results/runs/real_mind_small_2026-12-12/evaluation",
+      "--bootstrap",
+      "500",
+      "--bootstrap-stability",
+      "2000",
+      "--seed",
+      "42",
+      "--max-features",
+      "50000",
+      "--pairwise-scope",
+      "primary",
+      "--zero-history-fallback",
+      "--metadata-sensitivity",
+      "--bpr",
+      "--bpr-factors",
+      "32",
+      "--bpr-epochs",
+      "200",
+      "--bpr-learning-rate",
+      "0.05",
+      "--bpr-regularization",
+      "0.01",
+      "--bpr-samples-per-epoch",
+      "100000"
+    ],
+    "holdout_status": "exploratory",
+    "input_correspondence": {
+      "status": "verified",
+      "scope": "standard_runner_explicit_inputs",
+      "runner": "experiments/MIND_Reviewer_Followups/run_followups.py",
+      "bound_roles": {
+        "train_behaviors": "MIND_DATA/MINDsmall_train/behaviors.tsv",
+        "train_news": "MIND_DATA/MINDsmall_train/news.tsv",
+        "validation_behaviors": "MIND_DATA/rerun_splits/validation_behaviors.tsv",
+        "validation_news": "MIND_DATA/MINDsmall_dev/news.tsv",
+        "holdout_behaviors": "MIND_DATA/rerun_splits/heldout_behaviors.tsv",
+        "holdout_news": "MIND_DATA/MINDsmall_dev/news.tsv"
+      },
+      "evaluation_news_in_order": [
+        "MIND_DATA/MINDsmall_dev/news.tsv"
+      ],
+      "score_csv_in_order": [],
+      "note": "Command input paths match frozen roles; this does not verify prior blindness, metadata timing or external-score training provenance."
+    },
+    "warning": "This receipt does not establish prior blindness or prevent external evaluations.",
+    "exit_code": 0,
+    "outputs": [
+      {
+        "role": "evaluation_output",
+        "path": "results/runs/real_mind_small_2026-12-12/evaluation/followups_results.json",
+        "bytes": 232059,
+        "sha256": "d7bc01eedc9858abd1d9864320282ae8dfa9ffcd3fb52fe8761be6ecc67a88f7"
+      },
+      {
+        "role": "evaluation_output",
+        "path": "results/runs/real_mind_small_2026-12-12/evaluation/pairwise_ci.csv",
+        "bytes": 7781,
+        "sha256": "38309c074ae6331d2bca4d5f774d658f999697cb3ca0e6bdf4fc6428fc4c767d"
+      },
+      {
+        "role": "evaluation_output",
+        "path": "results/runs/real_mind_small_2026-12-12/evaluation/metric_ci.csv",
+        "bytes": 4873,
+        "sha256": "1d27c3154482c3cfa5e48c460e48737c2045c5b6ec1cd4f4990d8a4b46dff44d"
+      },
+      {
+        "role": "evaluation_output",
+        "path": "results/runs/real_mind_small_2026-12-12/evaluation/costs.csv",
+        "bytes": 1658,
+        "sha256": "32b241de13ffdf6d0389d6b9d8d3c7697d2486b150198de9e40c76bd15835630"
+      },
+      {
+        "role": "evaluation_output",
+        "path": "results/runs/real_mind_small_2026-12-12/evaluation/case_evidence.json",
+        "bytes": 16010,
+        "sha256": "09849334b69c46e139985b451e518b2fdfea60a737655200e322003814245aa6"
+      }
+    ],
+    "missing_outputs": [],
+    "finished_at_utc": "2026-12-11T19:08:14.398233+00:00"
+  },
+  "checks": {
+    "completed": true,
+    "debug_or_synthetic": false,
+    "paired_impressions": 36576,
+    "users": 28445,
+    "primary_pairwise_contrasts": 28,
+    "all_model_intervals": 17,
+    "nonfinite_omissions": 0,
+    "raw_output_hashes_match_receipt": true
+  },
+  "public_export_note": "File paths normalized for portability. The original immutable run/manifest/receipt remain under results/runs/real_mind_small_2026-12-12; dataset files remain under ignored MIND_DATA."
+}

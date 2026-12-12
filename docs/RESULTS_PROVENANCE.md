@@ -1,26 +1,43 @@
 # Results provenance and paper correspondence
 
-| Paper component | Source output | Code to regenerate | Status |
+## Verified December 12, 2026 rerun
+
+The current headline results come from the completed frozen exploratory run in `results/runs/real_mind_small_2026-12-12/`. Its aggregate packet is [`results/real_data_2026-12-12/`](../results/real_data_2026-12-12/). The raw MIND archives and TSVs stay in ignored `MIND_DATA/`; aggregate exports omit row-level cases, article text and sampled user/article identifiers.
+
+Both downloaded archives match their published SHA-256 hashes. Input audit confirms 156,965 training impressions, 73,152 eligible dev impressions, strict chronological boundaries, 36,576 validation and 36,576 assessment impressions, 28,445 assessment users, zero unresolved article IDs and zero train/dev metadata conflicts. The heldout half was already inspected, so a frozen rerun does not make it fresh or single-blind.
+
+| Current component | Aggregate evidence | Regeneration path |
+| --- | --- | --- |
+| Eight primary methods and 17 total original/sensitivity models | `results/real_data_2026-12-12/metrics.json` | `experiments/MIND_Reviewer_Followups/run_followups.py` |
+| Per-method CIs for all four metrics | `metric_ci.csv` in that packet | Shared user bootstrap in the main runner |
+| All 28 primary pairs × four metrics | `pairwise_ci.csv` | Same fitted models, impressions and shared resamples |
+| BPR train/validation-only budget selection | `bpr_selection.json` | `scripts/select_bpr.py`; 0.5M/5M/20M triples, 20M selected |
+| User/item cold-start coverage, counts and split boundaries | `input_audit.json` | Aggregate input audit; no raw identifiers exported |
+| Fallback, frozen-vocabulary metadata masking, composition/category and feed diagnostics | `metrics.json` | Main runner, with `--zero-history-fallback --metadata-sensitivity` |
+| Source/data/config hashes and completed evaluation receipt | `provenance.json` | `scripts/freeze_protocol.py freeze/check/evaluate` |
+| Integrity and archival difference audit | `output_audit.json`, `archive_comparison.json` | Output hash, count, CI and source/split comparisons |
+| Sparse storage and machine-specific timing | `costs.csv` | Main runner's separate fit/transform/inference measurements |
+
+The missing Full–MostPop nDCG@5 difference is now **+0.10536313 [0.10142515, 0.10941079]**. Full–Subcategory is **+0.00441149 [0.00190974, 0.00706340]**. BPR nDCG@5 is **0.2075321**; validation selected 20M triples with 32 factors, learning rate 0.05, regularization 0.01 and seed 42. Its unknown-user popularity fallback applies to 87.71% of assessment impressions, so the overall result includes a substantial coverage limitation.
+
+Primary CIs use 500 user-cluster resamples. No zero-inclusion decision changed for the 28 × four primary contrasts under the nested 2,000-resample check. This measures Monte Carlo sensitivity conditional on one fitted model; it does not establish convergence, training-seed stability or future-day validity.
+
+## Immutable submitted evidence
+
+`paper/submitted_report.pdf` and `results/reference/` are unchanged historical artifacts. Current same-run headline estimates/CIs must not be attached to archived point estimates or mixed with archived subgroup, cap, case or recency results.
+
+| Archived component | Source output | Original regeneration code | Status |
 | --- | --- | --- | --- |
-| Data statistics (50k users, 156965 train, 73152 dev, candidate exposures) | `results/reference/extra_results.json` | `experiments/extend_analysis.py` | Lab MIND-small run |
-| MostPop & title baseline AUC/MRR/nDCG | `results/reference/metrics.json` | `experiments/neural_optional/evaluation/evaluate_mind.py` | Lab MIND-small run (earlier evaluator) |
-| Six-view TF-IDF and capped-view metrics | `results/reference/followups_results.json` | `experiments/MIND_Reviewer_Followups/run_followups.py` | Lab MIND-small run |
-| User-cluster paired confidence intervals | `results/reference/pairwise_ci.csv`, `results/reference/followups_results.json` | `run_followups.py` | Lab MIND-small run, 500 user bootstrap |
-| Category/history slices + subgroup CI | `results/reference/extra_results.json` | `experiments/extend_analysis.py` | Exploratory (previously inspected dev holdout) |
-| Recency baseline selected on validation | `results/reference/extra_results.json` | `experiments/extend_analysis.py` | Exploratory: half-life 30 selected among 3,10,30 |
-| Cost: fit, transform, scoring, sparse matrix | `results/reference/costs.csv` | `run_followups.py` | Machine-specific measurement; recorded machine metadata may be limited |
-| Rank / feature attribution cases | `results/reference/case_evidence.json` | `run_followups.py` | Real heldout examples; post-hoc selection |
-| Train-only feature EDA | `results/reference/feature_ablation/eda/train_eda.json` | `experiments/neural_optional/evaluation/feature_eda.py` | Lab run |
-| Protocol audit | `results/reference/feature_ablation/audit.json` | `experiments/neural_optional/evaluation/audit_protocol.py` | Lab run; no publication-time metadata |
-| Historical NAML / NRMS / DKN | Earlier student report (outside new experiments) | NAML/NRMS optional code exists; DKN not bundled | **Not reproduced; not matched** |
+| Dataset statistics | `results/reference/extra_results.json` | `experiments/extend_analysis.py` | Earlier lab MIND-small run |
+| MostPop/title baseline | `results/reference/metrics.json` | `historical_evaluation/evaluation/evaluate_mind.py` | Earlier evaluator |
+| Six-view/capped-view estimates and paired CIs | `results/reference/followups_results.json`, `pairwise_ci.csv` | `experiments/MIND_Reviewer_Followups/run_followups.py` | Archived lab output |
+| History/rare-topic subgroup CIs and recency | `results/reference/extra_results.json` | `experiments/extend_analysis.py` | Archived exploratory follow-ups |
+| Sparse timing/storage and attribution cases | `results/reference/costs.csv`, `case_evidence.json` | `run_followups.py` | Machine-specific/post-hoc evidence |
+| Train-only EDA and protocol audit | `results/reference/feature_ablation/` | `historical_evaluation/evaluation/feature_eda.py`, `audit_protocol.py` | Archived evidence; no publication timestamps |
+| Historical NAML/NRMS/DKN figures | Earlier student report outside the controlled study | Neural training/checkpoints excluded | Not reproduced or matched |
 
-## Known reproducibility limits
+## Replication differences and remaining limits
 
-1. Original train/dev TSVs are intentionally excluded for licensing and size.
-2. The originally uploaded massive candidate-score CSV files are excluded.
-3. Re-running timing will differ across machines; log CPU, RAM, versions and load.
-4. The already inspected held-out half is not an untouched prospective test for followups.
-5. Vectorizer `max_features` is a cap rather than a guarantee of equal actual vocabulary size.
-6. Article availability is verified only as appearance in logged impressions, not historical metadata creation time.
-7. Reference outputs include independent experiments; do not assume every archived
-   run shares every minor implementation detail without checking the corresponding script.
+The new run is not an exact numerical reproduction of every archived view. Full nDCG@5 is 0.31107 versus archived 0.30962; title+category is 0.29215 versus 0.28981. Category matches exactly and MostPop matches the earlier evaluator to reporting precision. The audit found matching inspected function ASTs/vectorizer settings, training rows, split rows and current metadata; archived text-view matrix nonzero counts differ. The archive lacks exact raw-input, fitted vocabulary/IDF, source-run and software hashes, so the cause is unresolved. Do not present these differences as an algorithmic improvement or attribute them to a specific library without evidence.
+
+MIND raw data, large per-candidate score exports and checkpoints are not distributed here. Timing depends on hardware and load. A feature cap does not guarantee identical actual vocabulary sizes. Impression timestamps do not establish publication or metadata-creation times. A genuinely untouched chronological holdout, controlled neural training and user-facing satisfaction/explanation measurements remain additional work. See [the future frozen-evaluation workflow](FRESH_HOLDOUT.md).
