@@ -56,6 +56,25 @@ class ExperimentIntegrationTests(unittest.TestCase):
                 '--evaluation-news', str(self.news), '--out-dir', str(self.root / 'out'),
                 '--bootstrap', '12', '--max-features', '100', '--debug-limit', '16', '--synthetic']
 
+    def test_empty_history_fallback_matches_popularity_only_on_empty_histories(self):
+        command = self.command() + ['--feature-budgets', '20', '--zero-history-fallback']
+        completed = subprocess.run(command, capture_output=True, text=True, timeout=90)
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        result = json.loads((self.root / 'out/followups_results.json').read_text())
+        cold = result['slices']['history_0']['metrics']
+        self.assertEqual(result['slices']['history_0']['n_impressions'], 1)
+        self.assertEqual(cold['full']['AUC'], .5)
+        for name in result['metrics']:
+            if name.endswith('_mostpop_fallback'):
+                base = name[:-len('_mostpop_fallback')]
+                self.assertEqual(cold[name], cold['MostPop'])
+                for group in ['history_1_5', 'history_6_20', 'history_21plus']:
+                    entry = result['slices'][group]
+                    if entry['n_impressions']:
+                        self.assertEqual(entry['metrics'][name], entry['metrics'][base])
+        self.assertIn('full_cap20_mostpop_fallback', result['metric_cis'])
+        self.assertEqual(result['diagnostics']['zero_history_fallback']['status'], 'completed')
+
     def test_explicit_overlapping_time_boundary_is_rejected(self):
         self.holdout.write_text(self.validation.read_text(), encoding='utf-8')
         completed = subprocess.run(self.command(), capture_output=True, text=True, timeout=30)

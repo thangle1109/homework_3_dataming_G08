@@ -138,6 +138,10 @@ python scripts/select_bpr.py --data-root "$PWD/MIND_DATA" --out results/runs/ano
 
 The fixed grid compares 0.5M/5M/20M sampled triples and selects validation nDCG@5, then AUC, then the smaller budget. It never fits or scores on later-half impressions. Labels determine mixed-label eligibility before the chronological halves are formed. Use the selected configuration for assessment and a new output path; this limited search does not demonstrate convergence.
 
+### Empty-history fallback
+
+Use `--zero-history-fallback` to add separately named `<view>_mostpop_fallback` variants, including capped views. Exactly empty raw histories use training-only popularity; nonempty histories retain the original view's scores. The original sparse arms remain separately reported. Empty-history paired intervals measure whether this fallback helps; enabling it alone is not evidence of better ranking.
+
 ## 5. Repository structure
 
 ```text
