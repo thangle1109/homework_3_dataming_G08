@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
-from run_followups import metrics,cluster_ci,view_text,load_behaviors
+from run_followups import metrics,cluster_ci,view_text,load_behaviors,popularity_counts,uncertainty_summary
 
 class Tests(unittest.TestCase):
     def test_auc_ties(self):
@@ -35,6 +35,20 @@ class Tests(unittest.TestCase):
             self.assertEqual(len(load_behaviors(path)),1)
             train=load_behaviors(path,require_mixed_labels=False)
             self.assertEqual(len(train),3)
+            self.assertEqual(popularity_counts(train),{'N1':2,'N2':1,'N3':1})
+
+
+    def test_shared_bootstrap_outputs_all_pairs_and_larger_resample_diagnostic(self):
+        a=np.asarray([[.8]*4,[.6]*4,[.9]*4])
+        intervals,pairs,stability=uncertainty_summary(
+            {'MostPop':a-.2,'subcategory_only':a-.1,'full':a},['U1','U1','U2'],20,42,
+            stability_bootstrap=40)
+        self.assertEqual(len(pairs),3)
+        self.assertEqual(set(intervals),{'MostPop','subcategory_only','full'})
+        self.assertEqual(stability['status'],'completed')
+        self.assertAlmostEqual(pairs['full_minus_MostPop']['metrics']['nDCG@5']['delta'],.2)
+        np.testing.assert_allclose(pairs['full_minus_subcategory_only']['metrics']['AUC']['95CI'],[.1,.1])
+        self.assertFalse(stability['comparisons']['full_minus_MostPop']['AUC']['zero_inclusion_changed'])
 
 
 if __name__=='__main__':unittest.main()

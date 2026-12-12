@@ -4,10 +4,12 @@ slices, reproducible case ranks/feature contributions, cost and evidence audit.
 Requires native headerless MIND news.tsv / behaviors.tsv. No held-out label fit.
 This is a NEW run; report numbers only after running on full MIND-small.
 """
-import argparse, csv, json, math, os, platform, resource, sys, time
+import argparse, csv, json, math, os, platform, sys, time
 from collections import Counter, defaultdict
 from datetime import datetime
+from itertools import combinations
 from pathlib import Path
+import resource
 import numpy as np
 import scipy
 import sklearn
@@ -112,6 +114,82 @@ def grouped_metric(arr,inds):
     if len(inds)==0:return None
     return {k:round(float(np.nanmean(arr[inds,j])),7) for j,k in enumerate(METRICS)}
 
+def popularity_counts(rows):
+    """Match the historical train-only MostPop definition, including history clicks."""
+    counts=Counter()
+    for row in rows:
+        counts.update(row['history'])
+        counts.update(n for n,label in row['candidates'] if label)
+    return counts
+
+def popularity_scores(row,counts):
+    return np.asarray([counts[n] for n,_ in row['candidates']],dtype=float)
+
+def evaluate_ranker(rows,score_fn):
+    arr=np.empty((len(rows),len(METRICS)))
+    for i,row in enumerate(rows):
+        scores=np.asarray(score_fn(row),dtype=float)
+        if scores.shape!=(len(row['candidates']),) or not np.isfinite(scores).all():
+            raise ValueError('Ranker must return one finite score per candidate in original order')
+        arr[i]=metrics([y for _,y in row['candidates']],scores)
+    return arr
+
+def user_bootstrap_models(arrays,users,bootstrap,seed):
+    """One shared user resample supplies means and every paired contrast cheaply."""
+    if bootstrap<1:raise ValueError('bootstrap must be positive')
+    names=list(arrays)
+    cube=np.stack([arrays[n] for n in names],axis=1)
+    good=np.isfinite(cube).all(axis=(1,2))
+    if not good.any():raise ValueError('No common finite impressions for bootstrap')
+    cube=cube[good];u=np.asarray(users)[good]
+    unique,inv=np.unique(u,return_inverse=True)
+    flat=cube.reshape(len(cube),-1)
+    sums=np.zeros((len(unique),flat.shape[1]));np.add.at(sums,inv,flat)
+    counts=np.bincount(inv,minlength=len(unique)).astype(float)
+    rng=np.random.default_rng(seed);boot=np.empty((bootstrap,len(names),len(METRICS)))
+    for j in range(bootstrap):
+        selected=rng.integers(len(unique),size=len(unique))
+        weights=np.bincount(selected,minlength=len(unique))
+        boot[j]=(weights@sums/(weights@counts)).reshape(len(names),len(METRICS))
+    return names,cube.mean(axis=0),boot,{'users':len(unique),'paired_impressions':int(good.sum()),
+        'omitted_nonfinite_impressions':int((~good).sum())}
+
+def uncertainty_summary(arrays,users,bootstrap,seed,primary_names=None,scope='primary',stability_bootstrap=0):
+    total=max(bootstrap,stability_bootstrap)
+    names,means,draws,counts=user_bootstrap_models(arrays,users,total,seed)
+    intervals={};comparisons={}
+    for i,name in enumerate(names):
+        ci=np.percentile(draws[:bootstrap,i],[2.5,97.5],axis=0)
+        intervals[name]={**counts,'metrics':{m:{'mean':round(float(means[i,z]),8),
+            '95CI':[round(float(v),8) for v in ci[:,z]]} for z,m in enumerate(METRICS)}}
+    selected=set(names if scope=='all' else (primary_names or names))
+    pairs=[(i,j) for i,j in combinations(range(len(names)),2) if names[i] in selected and names[j] in selected]
+    # Keep historical comparison orientation so consumers retain their existing keys.
+    preferred=[('full','subcategory_only'),('full','title'),('full','category_only'),
+               ('subcategory_only','category_only'),('full','MostPop')]
+    preferred_set=set(preferred)
+    for i,j in pairs:
+        if (names[j],names[i]) in preferred_set:i,j=j,i
+        ci=np.percentile(draws[:bootstrap,i]-draws[:bootstrap,j],[2.5,97.5],axis=0)
+        comparisons[f'{names[i]}_minus_{names[j]}']={**counts,'metrics':{m:{
+            'delta':round(float(means[i,z]-means[j,z]),8),
+            '95CI':[round(float(v),8) for v in ci[:,z]]} for z,m in enumerate(METRICS)}}
+    stability={'status':'not_run' if stability_bootstrap<=bootstrap else 'completed',
+        'base_resamples':bootstrap,'larger_resamples':stability_bootstrap or None,
+        'scope':'Monte Carlo sensitivity of interval endpoints; not convergence, run variance, or a fresh holdout',
+        'nested_prefix':True,'seed':seed,'comparisons':{}}
+    if stability_bootstrap>bootstrap:
+        for i,j in pairs:
+            if (names[j],names[i]) in preferred_set:i,j=j,i
+            small=np.percentile(draws[:bootstrap,i]-draws[:bootstrap,j],[2.5,97.5],axis=0)
+            large=np.percentile(draws[:,i]-draws[:,j],[2.5,97.5],axis=0)
+            stability['comparisons'][f'{names[i]}_minus_{names[j]}']={m:{
+                'base_95CI':small[:,z].tolist(),'larger_95CI':large[:,z].tolist(),
+                'endpoint_change':(large[:,z]-small[:,z]).tolist(),
+                'zero_inclusion_changed':bool((small[0,z]<=0<=small[1,z])!=(large[0,z]<=0<=large[1,z]))}
+                for z,m in enumerate(METRICS)}
+    return intervals,comparisons,stability
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-root',type=Path,required=True,help='Directory containing MINDsmall_train and MINDsmall_dev')
@@ -125,8 +203,12 @@ def main():
     p.add_argument('--validation-behaviors',type=Path,help='Explicit validation TSV; requires --test-behaviors')
     p.add_argument('--test-behaviors',type=Path,help='Explicit future/held-back TSV; never automatically establishes freshness')
     p.add_argument('--evaluation-news',action='append',type=Path,default=[],help='Additional evaluation news TSV (repeatable); never used to fit')
+    p.add_argument('--bootstrap-stability',type=int,default=0,help='Opt-in larger resample count, e.g. 2000, for Monte Carlo interval sensitivity')
+    p.add_argument('--pairwise-scope',choices=['primary','all'],default='primary',help='Primary = six base views, MostPop; all also compares extra variants/caps')
     p.add_argument('--synthetic',action='store_true',help='Mark explicitly synthetic inputs; their numbers are never research evidence')
     a=p.parse_args();root=a.data_root.expanduser().resolve();out=a.out_dir.resolve();out.mkdir(parents=True,exist_ok=True)
+    if a.bootstrap<1:p.error('--bootstrap must be positive')
+    if a.bootstrap_stability and a.bootstrap_stability<=a.bootstrap:p.error('--bootstrap-stability must exceed --bootstrap')
     if bool(a.validation_behaviors)!=bool(a.test_behaviors):p.error('Supply both --validation-behaviors and --test-behaviors')
     train_dir=root/'MINDsmall_train';dev_dir=root/'MINDsmall_dev'
     required=[train_dir/'news.tsv',train_dir/'behaviors.tsv']
@@ -168,12 +250,10 @@ def main():
     users=np.array([r['user'] for r in test])
     history_len=np.array([len(r['history']) for r in test])
     # Rarity: clicked-item SUBCATEGORY frequency in TRAIN positive candidate exposure.
-    subpos=Counter();pop=Counter()
+    subpos=Counter();pop=popularity_counts(train_behavior)
     for r in train_behavior:
-        pop.update(r['history'])
         for nid,y in r['candidates']:
             if y:
-                pop[nid]+=1
                 if nid in all_news:subpos[all_news[nid]['subcategory']]+=1
     pos_subcat=[all_news.get(next((nid for nid,y in r['candidates'] if y),''),{}).get('subcategory','') for r in test]
     threshold=int(np.median(list(subpos.values()))) if subpos else 0
@@ -186,12 +266,15 @@ def main():
         'scope':'exploratory; no automatic claim of untouched or single-blind evaluation',
         'debug_not_for_paper':bool(a.debug_limit),'synthetic_not_for_paper':bool(a.synthetic or 'fixtures' in root.parts),
         'bootstrap_cluster':'user','bootstrap':a.bootstrap,
-        'training_behavior_filter':'all deduplicated valid training rows retained, including single-class/empty candidate sets; histories retained',
+        'bootstrap_pairwise_scope':a.pairwise_scope,'bootstrap_stability':a.bootstrap_stability,
+        'uncertainty_scope':'conditional on fixed fitted models and observed users; excludes training/rerun variance and multiplicity correction',
+        'training_behavior_filter':'all deduplicated valid training rows retained, including single-class/empty candidate sets; histories count toward popularity',
         'evaluation_behavior_filter':'deduplicated impressions with at least one positive and one negative candidate',
         'seed':a.seed,'ngram_range':[1,2],'max_features':a.max_features,
         'score':'mean-pooled TF-IDF history dot candidate'},
         'counts':{'train_news':len(train_news),'all_news':len(all_news),'train_impressions':len(train_behavior),
         'validation_impressions':len(val),'test_impressions':len(test)},'metrics':{},'costs':{},'slices':{},'comparisons':{},'cases':{},
+        'model_definitions':{},'diagnostics':{},
         'runtime_environment':{'python':platform.python_version(),'platform':platform.platform(),
             'numpy':np.__version__,'scipy':scipy.__version__,'scikit_learn':sklearn.__version__},
         'availability_audit':{'status':'NOT verifiable from standard MIND news.tsv: publication and metadata creation timestamps absent',
@@ -199,7 +282,17 @@ def main():
         'news_precedence':'train first, then first evaluation source containing an unseen ID; conflicting later versions ignored',
         'news_merge_sources':news_merge_audit,
         'claim':'Do not assert article publication-time availability or full absence of temporal leakage.'}}
-    test_metric={};val_metric={};models={}; saved_full=None
+    test_metric={};val_metric={};models={}
+    def register_model(name,split_arrays,definition):
+        for split,arr in split_arrays.items():
+            output['metrics'].setdefault(name,{})[split]={k:round(float(np.nanmean(arr[:,j])),7) for j,k in enumerate(METRICS)}
+        test_metric[name]=split_arrays['test'];val_metric[name]=split_arrays['validation']
+        output['model_definitions'][name]=definition
+    pop_arrays={}
+    for split,rows in [('validation',val),('test',test)]:
+        pop_arrays[split]=evaluate_ranker(rows,lambda r:popularity_scores(r,pop))
+    register_model('MostPop',pop_arrays,{'fit':'official train history-click occurrences plus positive candidate exposures only',
+        'scoring':'article click count; unseen items get 0; ties retain candidate order'})
     budgets=[a.max_features]+[v for v in a.feature_budgets if v!=a.max_features]
     for budget in budgets:
         for v in a.views:
@@ -211,7 +304,7 @@ def main():
             begin=time.perf_counter()
             X=vect.transform([view_text(all_news[nid],v) for nid in ids]).tocsr()
             transform=time.perf_counter()-begin
-            scoring_begin=time.perf_counter();metrics_by_split={};selected={};all_scores={}
+            scoring_begin=time.perf_counter();metrics_by_split={};selected={}
             for split_name,rows in [('validation',val),('test',test)]:
                 arr=np.full((len(rows),4),np.nan)
                 for i,r in enumerate(rows):
@@ -248,7 +341,8 @@ def main():
                 'vocab_size':len(vect.vocabulary_),'matrix_nonzeros':int(X.nnz),'matrix_megabytes':round((X.data.nbytes+X.indices.nbytes+X.indptr.nbytes)/1e6,3),
                 'process_peak_rss_mb_since_start':mem_mb(),
                 'note':'RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison'}
-            test_metric[kind]=metrics_by_split['test'];val_metric[kind]=metrics_by_split['validation']
+            register_model(kind,metrics_by_split,{'fit':'official train news only',
+                'view':v,'max_features':budget,'scoring':'mean history TF-IDF dot candidate; empty history gives all-zero scores'})
             if budget==a.max_features:models[kind]=selected
             # Actual value-level example from a known test case, not a fabricated vector.
             if kind=='full':
@@ -278,10 +372,9 @@ def main():
             output['costs'][kind]['inference_timing_sample_impressions']=len(sample)
             X=None;vect=None
     print('Calculating user-cluster paired confidence intervals',flush=True)
-    refs=[('full','subcategory_only'),('full','title'),('full','category_only'),('subcategory_only','category_only')]
-    for aa,bb in refs:
-        if aa in test_metric and bb in test_metric:
-            output['comparisons'][f'{aa}_minus_{bb}']=cluster_ci(test_metric[aa],test_metric[bb],users,a.bootstrap,a.seed)
+    primary_names=['MostPop']+VIEWS
+    output['metric_cis'],output['comparisons'],output['bootstrap_stability']=uncertainty_summary(
+        test_metric,users,a.bootstrap,a.seed,primary_names,a.pairwise_scope,a.bootstrap_stability)
     groups={'history_0':history_len==0,'history_1_5':(history_len>=1)&(history_len<=5),
             'history_6_20':(history_len>=6)&(history_len<=20),'history_21plus':history_len>=21,
             'rare_positive_subcategory':rare,'frequent_positive_subcategory':~rare}
@@ -308,6 +401,10 @@ def main():
         w=csvmod.writer(f);w.writerow(['comparison','metric','delta','ci_low','ci_high'])
         for comp,c in output['comparisons'].items():
             for key,m in c['metrics'].items():w.writerow([comp,key,m['delta'],*m['95CI']])
+    with open(out/'metric_ci.csv','w',newline='') as f:
+        w=csvmod.writer(f);w.writerow(['model','metric','mean','ci_low','ci_high','users','impressions'])
+        for model,result in output['metric_cis'].items():
+            for key,m in result['metrics'].items():w.writerow([model,key,m['mean'],*m['95CI'],result['users'],result['paired_impressions']])
     with open(out/'costs.csv','w',newline='') as f:
         names=list(next(iter(output['costs'].values())).keys());w=csvmod.DictWriter(f,fieldnames=['view']+names);w.writeheader()
         for k,v in output['costs'].items():w.writerow({'view':k,**v})
