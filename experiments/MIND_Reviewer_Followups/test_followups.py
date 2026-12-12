@@ -5,26 +5,23 @@ from pathlib import Path
 import numpy as np
 from scipy import sparse
 from sklearn.metrics import roc_auc_score
-from run_followups import (metrics,cluster_ci,view_text,load_behaviors,popularity_counts,uncertainty_summary,sparse_scores,top_five_quality,topic_overlap_diagnostics)
+from run_followups import (metrics,cluster_ci,view_text,load_behaviors,popularity_counts,
+    sparse_scores,top_five_quality,uncertainty_summary,load_external_scores,topic_overlap_diagnostics)
 
 class Tests(unittest.TestCase):
     def test_auc_ties(self):
         y=[1,0,1,0,1,0];s=[0.2,0.2,0.7,0.1,0.5,0.5]
         self.assertAlmostEqual(metrics(y,s)[0],roc_auc_score(y,s))
-
     def test_all_negative(self):
         self.assertTrue(np.isnan(metrics([0,0],[1,2])).all())
-
     def test_ndcg(self):
         m=metrics([1,0,0],[3,2,1]);self.assertAlmostEqual(m[2],1.0)
-
     def test_cluster_ci(self):
         a=np.array([[.9,.9,.9,.9],[.7,.7,.7,.7],[.8,.8,.8,.8]])
         b=a-.1
         r=cluster_ci(a,b,['U1','U1','U2'],20,42)
         self.assertEqual(r['users'],2)
         self.assertAlmostEqual(r['metrics']['AUC']['delta'],.1)
-
     def test_view(self):
         d={'title':'Team Wins','category':'sports','subcategory':'football'}
         self.assertEqual(view_text(d,'full'),'Team Wins category_sports subcategory_football')
@@ -72,5 +69,26 @@ class Tests(unittest.TestCase):
         self.assertTrue(np.isnan(top_five_quality({**row,'history':[]},[3,2,1],news)[1]))
         overlap=topic_overlap_diagnostics([row],news)
         self.assertEqual(overlap['category']['mean_within_impression_overlap_auc'],1.)
+
+    def test_external_scores_require_complete_finite_unique_coverage(self):
+        rows={'validation':[{'id':'1','candidates':[('A',1),('B',0)]}],
+              'test':[{'id':'2','candidates':[('A',0),('B',1)]}]}
+        records=[[split,row['id'],nid,'Neural',float(label)] for split,values in rows.items()
+                 for row in values for nid,label in row['candidates']]
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'scores.csv'
+            def write(data):
+                with path.open('w',newline='') as stream:
+                    writer=csv.writer(stream);writer.writerow(['split','impression_id','news_id','model','score']);writer.writerows(data)
+            write(records)
+            self.assertEqual(len(load_external_scores([path],rows)['Neural']),4)
+            write(records[:-1])
+            with self.assertRaisesRegex(ValueError,'missing'):load_external_scores([path],rows)
+            write(records+[records[0]])
+            with self.assertRaisesRegex(ValueError,'duplicate'):load_external_scores([path],rows)
+            write([records[0][:-1]+['nan']]+records[1:])
+            with self.assertRaisesRegex(ValueError,'nonfinite'):load_external_scores([path],rows)
+            write([['test','unknown','A','Neural',.5]]+records[1:])
+            with self.assertRaisesRegex(ValueError,'unexpected'):load_external_scores([path],rows)
 
 if __name__=='__main__':unittest.main()

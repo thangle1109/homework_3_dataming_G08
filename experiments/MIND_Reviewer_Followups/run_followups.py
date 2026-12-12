@@ -278,6 +278,33 @@ def category_history_diagnostics(rows,news,arrays,bootstrap,seed,min_impressions
     output['standardization_note']='Descriptive point differences on categories represented in both groups, weighted by their pooled impression counts; no CI or causal interpretation'
     return output
 
+def load_external_scores(paths,split_rows):
+    """Require exact split/impression/item coverage for every external model."""
+    expected={(split,row['id'],nid) for split,rows in split_rows.items() for row in rows for nid,_ in row['candidates']}
+    models={}
+    for path in paths:
+        with Path(path).open(encoding='utf-8',newline='') as stream:
+            reader=csv.DictReader(stream)
+            if set(reader.fieldnames or [])!={'split','impression_id','news_id','model','score'}:
+                raise ValueError(f'{path}: expected CSV fields split,impression_id,news_id,model,score')
+            for line,row in enumerate(reader,2):
+                if None in row or any(value is None for value in row.values()):
+                    raise ValueError(f'{path}:{line}: malformed external score field count')
+                model=row['model'].strip();key=(row['split'],row['impression_id'],row['news_id'])
+                if not model:raise ValueError(f'{path}:{line}: empty model name')
+                if key not in expected:raise ValueError(f'{path}:{line}: unexpected external score key {key}')
+                target=models.setdefault(model,{})
+                if key in target:raise ValueError(f'{path}:{line}: duplicate external score for {model}/{key}')
+                try:value=float(row['score'])
+                except (TypeError,ValueError):raise ValueError(f'{path}:{line}: invalid external score') from None
+                if not math.isfinite(value):raise ValueError(f'{path}:{line}: nonfinite external score')
+                target[key]=value
+    for model,values in models.items():
+        missing=expected-set(values)
+        if missing:raise ValueError(f'{model}: missing {len(missing)} external candidate scores')
+    if paths and not models:raise ValueError('External score CSVs contained no models')
+    return models
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-root',type=Path,required=True,help='Directory containing MINDsmall_train and MINDsmall_dev')
@@ -303,6 +330,7 @@ def main():
     p.add_argument('--bpr-regularization',type=float,default=.01)
     p.add_argument('--bpr-samples-per-epoch',type=int,default=100000)
     p.add_argument('--synthetic',action='store_true',help='Mark explicitly synthetic inputs; their numbers are never research evidence')
+    p.add_argument('--score-csv',action='append',type=Path,default=[],help='External model scores with exact fields split,impression_id,news_id,model,score; require all candidates in both splits')
     a=p.parse_args();root=a.data_root.expanduser().resolve();out=a.out_dir.resolve();out.mkdir(parents=True,exist_ok=True)
     if a.bootstrap<1:p.error('--bootstrap must be positive')
     if a.bootstrap_stability and a.bootstrap_stability<=a.bootstrap:p.error('--bootstrap-stability must exceed --bootstrap')
@@ -313,7 +341,7 @@ def main():
     required=[train_dir/'news.tsv',train_dir/'behaviors.tsv']
     if a.validation_behaviors:required.extend([a.validation_behaviors,a.test_behaviors])
     else:required.extend([dev_dir/'news.tsv',dev_dir/'behaviors.tsv'])
-    for fp in required+a.evaluation_news:
+    for fp in required+a.evaluation_news+a.score_csv:
         if not fp.is_file():p.error(f'Missing {fp}')
     t0=time.perf_counter()
     train_news=load_news(train_dir/'news.tsv');all_news=dict(train_news);news_merge_audit=[]
@@ -382,6 +410,7 @@ def main():
         'news_merge_sources':news_merge_audit,
         'claim':'Do not assert article publication-time availability or full absence of temporal leakage.'}}
     test_metric={};val_metric={};models={};feed_quality={}
+    external_scores=load_external_scores(a.score_csv,{'validation':val,'test':test})
     def register_model(name,split_arrays,split_quality,definition):
         for split,arr in split_arrays.items():
             output['metrics'].setdefault(name,{})[split]={k:round(float(np.nanmean(arr[:,j])),7) for j,k in enumerate(METRICS)}
@@ -513,8 +542,17 @@ def main():
                     'metadata_fields':['category','subcategory'],'variants':[v[0] for v in variants],
                     'availability':'unverifiable from standard MIND TSV; sensitivity does not resolve temporal provenance'}
             X=None;vect=None
+    for name,values in external_scores.items():
+        if name in test_metric:raise ValueError(f'External model name {name!r} collides with a built-in model/variant')
+        split_arrays={};split_quality={}
+        for split,rows in [('validation',val),('test',test)]:
+            split_arrays[split],split_quality[split]=evaluate_ranker(rows,
+                lambda row:[values[(split,row['id'],nid)] for nid,_ in row['candidates']],all_news)
+        register_model(name,split_arrays,split_quality,{'type':'external precomputed scores','sources':[str(fp.resolve()) for fp in a.score_csv],
+            'coverage':'exact original candidates in validation and test; duplicate, missing, unexpected and nonfinite scores rejected',
+            'provenance_status':'training/validation selection provenance and field-time availability not independently verified; not evidence of a matched train-only fit'})
     print('Calculating user-cluster paired confidence intervals',flush=True)
-    primary_names=['MostPop','BPR']+VIEWS
+    primary_names=['MostPop','BPR']+VIEWS+list(external_scores)
     output['metric_cis'],output['comparisons'],output['bootstrap_stability']=uncertainty_summary(
         test_metric,users,a.bootstrap,a.seed,primary_names,a.pairwise_scope,a.bootstrap_stability)
     groups={'history_0':history_len==0,'history_1_5':(history_len>=1)&(history_len<=5),

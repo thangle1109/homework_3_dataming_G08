@@ -150,6 +150,10 @@ Use `--metadata-sensitivity` with the Full view to omit category/subcategory tex
 
 The JSON includes logged validation/test composition, train-unseen candidate slices, category/history strata, standardized point comparisons and aggregate taxonomy overlap. `--category-min-impressions` controls the minimum high-history impressions per category for paired CIs, not whether category summaries are emitted. Top-five category diversity is distinct known categories divided by known-category items; novelty is the share of known top-five categories absent from known history categories. Missing categories and empty taxonomy histories have explicit eligible counts. These descriptive proxies do not measure causal effects, reader satisfaction, item freshness or human explanation quality.
 
+### External baseline scores
+
+Repeat `--score-csv PATH` for independently trained baselines with CSV columns exactly `split,impression_id,news_id,model,score`. Every imported model must cover all original candidates in both `validation` and `test`. Missing, duplicate, unexpected and nonfinite scores and built-in name collisions are rejected. Accepted models enter the same metrics, diagnostics and paired intervals. The importer cannot verify their training/tuning provenance and supplies no neural training or neural performance by itself.
+
 ## 5. Repository structure
 
 ```text
