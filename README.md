@@ -111,6 +111,8 @@ bash scripts/run_extended.sh "$PWD/MIND_DATA" results/runs/extended
 
 The first command creates `followups_results.json`, `pairwise_ci.csv`, `costs.csv`, and `case_evidence.json`. The second creates `extra_results.json`. These commands may take substantially longer than smoke tests on the full dataset. Run from the repo root, or replace `$PWD/MIND_DATA` with your dataset's absolute path.
 
+For explicit chronological files, supply both `--validation-behaviors PATH` and `--test-behaviors PATH`, plus repeatable `--evaluation-news PATH` for any articles absent from training. Explicit files require strict train < validation < test boundaries; training metadata takes precedence over later versions, and unresolved candidates fail. Input/runtime metadata is exported for auditing. These checks do not establish that an assessment set was previously uninspected or that article fields existed at impression time. Mark synthetic inputs with `--synthetic`; fixture/debug outputs are not research results.
+
 Check the archived outputs without rerunning MIND-small:
 
 ```bash
