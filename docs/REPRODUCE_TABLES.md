@@ -2,7 +2,7 @@
 
 ## Current real-data tables
 
-The current real-data tables use the verified December 12, 2026 exploratory rerun in [`results/real_data_2026-12-12/`](../results/real_data_2026-12-12/):
+The revised manuscript uses the verified December 12, 2026 exploratory rerun in [`results/real_data_2026-12-12/`](../results/real_data_2026-12-12/):
 
 - Eight primary method point estimates: `metrics.json`, under `metrics[method].test`.
 - Per-method intervals for all four ranking metrics: `metric_ci.csv` (17 original/sensitivity models).
@@ -43,6 +43,6 @@ The original report and `results/reference/` remain unchanged. Retained archived
 - Historical cost and attribution evidence: `results/reference/costs.csv`, `case_evidence.json`.
 - Training EDA/audit: `results/reference/feature_ablation/`.
 
-Not every historical figure has a complete standalone regeneration script. The drawings under `paper/` are archived artifacts unless their revised caption states otherwise.
+Not every historical figure has a complete standalone regeneration script. The drawings under `paper/` are archived artifacts unless their revised caption states otherwise. The separately compiled revision is `output/pdf/HW3_G08_revised_report.pdf`; `paper/submitted_report.pdf` remains immutable.
 
 The new loader retains single-class training rows and prefers training article fields over conflicting later catalogs. On this downloaded release, old/new training row sets match and metadata conflicts are zero, so those changes do not explain the observed archive differences. The exact remaining cause is unresolved; forcing agreement with old transcribed values would conceal that limitation.

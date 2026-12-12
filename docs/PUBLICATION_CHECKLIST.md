@@ -13,3 +13,5 @@
 - [ ] Optionally supply machine info and package versions to aid timing comparisons.
 - [ ] Freeze chosen settings and code/data fingerprints before a genuinely unused holdout; retain the evaluation receipt.
 - [ ] If using MIND-large, exclude overlaps with inspected MIND-small impressions and verify chronological boundaries; the larger name alone does not establish freshness.
+- [ ] Keep the submitted PDF and archived real outputs separate from revised source and newly generated outputs.
+- [ ] Report same-run Full–MostPop nDCG@5 uncertainty and BPR/fallback/masking results only after actual data evaluation.
