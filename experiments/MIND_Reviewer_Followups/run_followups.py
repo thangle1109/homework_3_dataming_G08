@@ -203,6 +203,7 @@ def main():
     p.add_argument('--validation-behaviors',type=Path,help='Explicit validation TSV; requires --test-behaviors')
     p.add_argument('--test-behaviors',type=Path,help='Explicit future/held-back TSV; never automatically establishes freshness')
     p.add_argument('--evaluation-news',action='append',type=Path,default=[],help='Additional evaluation news TSV (repeatable); never used to fit')
+    p.add_argument('--zero-history-fallback',action='store_true',help='Additional per-view train-only MostPop fallback variants')
     p.add_argument('--bootstrap-stability',type=int,default=0,help='Opt-in larger resample count, e.g. 2000, for Monte Carlo interval sensitivity')
     p.add_argument('--pairwise-scope',choices=['primary','all'],default='primary',help='Primary = six base views, MostPop, and optional BPR; all also compares extra variants/caps')
     p.add_argument('--bpr',action='store_true',help='Fit optional train-only BPR-MF baseline')
@@ -357,6 +358,14 @@ def main():
                 'note':'RSS is process peak since start, not incremental per-view memory; rerun each view in isolation for peak comparison'}
             register_model(kind,metrics_by_split,{'fit':'official train news only',
                 'view':v,'max_features':budget,'scoring':'mean history TF-IDF dot candidate; empty history gives all-zero scores'})
+            if a.zero_history_fallback:
+                fallback_arrays={}
+                for split,rows in [('validation',val),('test',test)]:
+                    mask=np.asarray([not r['history'] for r in rows])
+                    fallback_arrays[split]=metrics_by_split[split].copy()
+                    fallback_arrays[split][mask]=pop_arrays[split][mask]
+                register_model(kind+'_mostpop_fallback',fallback_arrays,
+                    {'base':kind,'fallback':'train-only MostPop for exactly zero raw history IDs; otherwise original sparse scores'})
             if budget==a.max_features:models[kind]=selected
             # Actual value-level example from a known test case, not a fabricated vector.
             if kind=='full':
@@ -396,6 +405,15 @@ def main():
         ix=np.flatnonzero(mask)
         output['slices'][group]={'n_impressions':len(ix),'definition':'Rare means train positive-count <= train subcategory median' if group.startswith('rare') else '',
                                   'metrics':{m:grouped_metric(arr,ix) for m,arr in test_metric.items()}}
+    zero=groups['history_0']
+    output['diagnostics']['zero_history_fallback']={'status':'completed' if a.zero_history_fallback else 'not_requested',
+        'zero_history_impressions':int(zero.sum()),'comparisons':{}}
+    if a.zero_history_fallback and zero.any():
+        for name in list(test_metric):
+            if name.endswith('_mostpop_fallback'):
+                base=name[:-len('_mostpop_fallback')]
+                output['diagnostics']['zero_history_fallback']['comparisons'][name+'_minus_'+base]=cluster_ci(
+                    test_metric[name][zero],test_metric[base][zero],users[zero],a.bootstrap,a.seed)
     output['cases']={f'{a0}/{b0}':case for (a0,b0),case in actual_cases.items() if case}
     # R2 data-grounded extra case: largest rank help/hurt difference FULL vs subcategory.
     if 'full' in models and 'subcategory_only' in models:
