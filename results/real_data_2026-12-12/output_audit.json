@@ -1,0 +1,177 @@
+{
+  "audited_at_utc": "2026-12-11T19:11:34.150601+00:00",
+  "status": "PASS_CURRENT_RUN_INTEGRITY_WITH_UNRESOLVED_ARCHIVAL_DIFFERENCES",
+  "receipt_status": "completed",
+  "receipt_manifest_and_output_hashes_match": true,
+  "protocol_flags_real_and_untruncated": true,
+  "counts": {
+    "train_news": 51282,
+    "all_news": 65238,
+    "train_impressions": 156965,
+    "validation_impressions": 36576,
+    "test_impressions": 36576
+  },
+  "models": 17,
+  "primary_models": 8,
+  "pairwise_contrasts": 28,
+  "metric_ci_csv_rows": 68,
+  "pairwise_ci_csv_rows": 112,
+  "all_main_ci_users": 28445,
+  "all_main_ci_paired_impressions": 36576,
+  "all_main_ci_omitted_nonfinite_impressions": 0,
+  "all_metric_and_interval_values_finite": true,
+  "all_pairs_present_and_deltas_consistent": true,
+  "csv_json_consistent": true,
+  "bootstrap_resamples": 500,
+  "bootstrap_stability_resamples": 2000,
+  "bpr_refit_selected_config_matches": true,
+  "bpr_validation_refit_matches_selection_to_reporting_precision": true,
+  "bpr_training_samples": 20000000,
+  "archived_point_estimate_differences_current_minus_archived": {
+    "category_only": {
+      "validation": {
+        "AUC": 0.0,
+        "MRR": 0.0,
+        "nDCG@5": 0.0,
+        "nDCG@10": 0.0
+      },
+      "test": {
+        "AUC": 0.0,
+        "MRR": 0.0,
+        "nDCG@5": 0.0,
+        "nDCG@10": 0.0
+      }
+    },
+    "subcategory_only": {
+      "validation": {
+        "AUC": 0.0005384,
+        "MRR": 0.0002629,
+        "nDCG@5": 0.0002351,
+        "nDCG@10": 0.0002095
+      },
+      "test": {
+        "AUC": -9.38e-05,
+        "MRR": -0.0001627,
+        "nDCG@5": -0.0001903,
+        "nDCG@10": -0.0001593
+      }
+    },
+    "title": {
+      "validation": {
+        "AUC": -0.0001126,
+        "MRR": 0.000296,
+        "nDCG@5": 0.0002722,
+        "nDCG@10": 0.0004272
+      },
+      "test": {
+        "AUC": 0.0001181,
+        "MRR": 0.0001735,
+        "nDCG@5": 9.89e-05,
+        "nDCG@10": 0.0002174
+      }
+    },
+    "title_category": {
+      "validation": {
+        "AUC": 0.0006701,
+        "MRR": 0.0003674,
+        "nDCG@5": 0.0006667,
+        "nDCG@10": 0.0006706
+      },
+      "test": {
+        "AUC": 0.0040984,
+        "MRR": 0.0021546,
+        "nDCG@5": 0.0023441,
+        "nDCG@10": 0.0020442
+      }
+    },
+    "title_subcategory": {
+      "validation": {
+        "AUC": 0.0006599,
+        "MRR": 0.0002053,
+        "nDCG@5": 0.0007506,
+        "nDCG@10": 0.0007374
+      },
+      "test": {
+        "AUC": 0.0003296,
+        "MRR": -0.0001233,
+        "nDCG@5": 8.32e-05,
+        "nDCG@10": 0.0001135
+      }
+    },
+    "full": {
+      "validation": {
+        "AUC": 0.0018874,
+        "MRR": 0.001775,
+        "nDCG@5": 0.0026442,
+        "nDCG@10": 0.0022106
+      },
+      "test": {
+        "AUC": 0.0012938,
+        "MRR": 0.001156,
+        "nDCG@5": 0.0014439,
+        "nDCG@10": 0.0013328
+      }
+    }
+  },
+  "earlier_mostpop_test_difference": {
+    "AUC": 0.0,
+    "MRR": 4e-08,
+    "nDCG@5": 4e-08,
+    "nDCG@10": 5e-08
+  },
+  "archived_nonzero_matrix_counts": {
+    "category_only": {
+      "archived": 65237,
+      "current": 65237
+    },
+    "subcategory_only": {
+      "archived": 76585,
+      "current": 76585
+    },
+    "title": {
+      "archived": 621748,
+      "current": 621765
+    },
+    "title_category": {
+      "archived": 717215,
+      "current": 717131
+    },
+    "title_subcategory": {
+      "archived": 716892,
+      "current": 716738
+    },
+    "full": {
+      "archived": 857577,
+      "current": 857629
+    }
+  },
+  "archival_discrepancy_investigation": {
+    "changed_primary_view_test_points": [
+      "subcategory_only",
+      "title",
+      "title_category",
+      "title_subcategory",
+      "full"
+    ],
+    "category_only_matches_archived": true,
+    "old_and_new_train_rows_identical_on_downloaded_data": true,
+    "explicit_split_rows_match_archived_repository_half_split_convention": true,
+    "old_and_new_news_loader_objects_identical_on_downloaded_data": true,
+    "train_dev_metadata_conflicts": 0,
+    "unchanged_function_ASTs": [
+      "load_news",
+      "view_text",
+      "metrics",
+      "rank_of",
+      "sparse_explain"
+    ],
+    "tfidf_constructor_configuration_AST_unchanged": true,
+    "proven_conclusion": "Several text-view sparse matrix nonzero counts and point estimates differ from archived artifacts despite matched inspected source components, counts, split convention and zero metadata conflicts. This rerun is not an exact numeric reproduction.",
+    "unverified_hypotheses": [
+      "Software-version-sensitive vocabulary cutoff/tie selection",
+      "Floating-point ordering of mathematically tied sparse scores",
+      "Original archived run differed from packaged source or raw input snapshot"
+    ],
+    "limitation": "Archive lacks fitted vocabulary/IDF, raw-input hashes, runtime library versions and source-run hashes, so the exact cause cannot be established from bundled artifacts. No full-model rerun or holdout-driven tuning was used for this audit."
+  }
+}

@@ -11,3 +11,5 @@
 - [ ] Compare regenerated metrics against archived `results/reference/` outputs.
 - [ ] Do not conflate test-selected cap sensitivity with preregistered validation selection.
 - [ ] Optionally supply machine info and package versions to aid timing comparisons.
+- [ ] Freeze chosen settings and code/data fingerprints before a genuinely unused holdout; retain the evaluation receipt.
+- [ ] If using MIND-large, exclude overlaps with inspected MIND-small impressions and verify chronological boundaries; the larger name alone does not establish freshness.

@@ -62,14 +62,16 @@ def main():
     args=ap.parse_args(); args.out_dir.mkdir(parents=True,exist_ok=True)
     root=args.data_root
     train_news=load_news(root/'MINDsmall_train/news.tsv')
-    news_all={**train_news,**load_news(root/'MINDsmall_dev/news.tsv')}
-    train=load_behaviors(root/'MINDsmall_train/behaviors.tsv')
+    news_all={**load_news(root/'MINDsmall_dev/news.tsv'),**train_news}
+    train=load_behaviors(root/'MINDsmall_train/behaviors.tsv',require_mixed_labels=False)
     dev=sorted(load_behaviors(root/'MINDsmall_dev/behaviors.tsv'),key=lambda r:(r['time'],r['id']))
     if args.debug_limit:train=train[:args.debug_limit];dev=dev[:args.debug_limit]
     val,test=dev[:len(dev)//2],dev[len(dev)//2:]
     if not val or not test:raise ValueError('Not enough validation/test impressions')
     report={'protocol':{'fitted_on':'train news only','validation':'earlier dev half','heldout':'later dev half (previously examined; exploratory)',
-      'seed':args.seed,'user_bootstrap':args.bootstrap,'max_features':args.max_features,'debug':bool(args.debug_limit)},
+      'seed':args.seed,'user_bootstrap':args.bootstrap,'max_features':args.max_features,'debug':bool(args.debug_limit),
+      'news_precedence':'train article fields take precedence over dev duplicates',
+      'training_behavior_filter':'all valid deduplicated rows including single-class candidate sets'},
       'statistics':compute_stats(train,dev,train_news,news_all),'subgroup_ci':{},'recency_baseline':{}}
     ids=sorted(news_all);lookup={n:i for i,n in enumerate(ids)}
     users=np.array([r['user'] for r in test]);hist=np.array([len(r['history']) for r in test])

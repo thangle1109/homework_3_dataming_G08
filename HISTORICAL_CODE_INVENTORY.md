@@ -16,7 +16,7 @@ This package contains the existing public HW03 repository and **unchanged copies
 
 ## Reproduction note
 
-Run commands below from the repository root on Windows (CMD or Git Bash), replacing `MIND_DATA` with the extracted Microsoft MIND-small directory. These require the normal Python dependencies for the archived scripts.
+Run the Python commands below from the repository root, replacing `MIND_DATA` with the extracted Microsoft MIND-small directory. Bash wrappers elsewhere in the package require Bash (for example, macOS/Linux or Windows with an appropriate Bash environment). Historical scripts have not all been tested on Windows; use the listed Python commands without assuming cross-platform validation.
 
 ```bash
 python historical_evaluation/run_mind.py --data-root MIND_DATA --out-dir results/rerun_baselines
@@ -27,4 +27,4 @@ python historical_evaluation/evaluation/smoke_test.py
 
 Main follow-up code already present in the repository: `experiments/MIND_Reviewer_Followups/run_followups.py` and `experiments/extend_analysis.py`. Its saved reference outputs are under `results/reference/`.
 
-**Limitations:** Historical scripts may have different metric conventions or preprocessing defaults than later follow-up scripts. The submitted report's precise quantitative match has not been re-executed on the full MIND-small dataset in this environment. No newly written figure generator or unified code runner has been added. `original_source/` third-party model code and neural architecture training scripts are intentionally excluded from the Public package.
+**Limitations:** Historical scripts may have different metric conventions or preprocessing defaults than later follow-up scripts. A real MIND-small follow-up rerun was completed on the current inputs; it differs from the archived sparse-view estimates, so exact agreement with the submitted report has not been established. The historical scripts remain unchanged; TA-feedback improvements are in the main follow-up runner, not these recovered files. `original_source/` third-party model code and neural architecture training scripts are intentionally excluded from the public package.
